@@ -1,0 +1,143 @@
+from __future__ import annotations
+
+import csv
+import json
+import re
+from pathlib import Path
+
+from .models import SPIProfile
+
+
+def resolve_tables(reference_dir: Path) -> tuple[Path, Path]:
+    if reference_dir.exists():
+        s1 = reference_dir / "Sia_et_al_Salmonella_pathogenicity_islands_tableS1.csv"
+        s2 = reference_dir / "Sia_et_al_Salmonella_pathogenicity_islands_tableS2.csv"
+        if s1.exists() and s2.exists():
+            return s1, s2
+        else:
+            raise FileNotFoundError(f"No SPI reference tables found in {reference_dir}")
+    else:
+        raise FileNotFoundError(f"Directory {reference_dir} does not exist")
+
+
+def _parse_range(
+    value: str, length: bool
+) -> tuple[int | float | None, int | float | None]:
+    numbers = [float(number) for number in re.findall(r"\d+(?:\.\d+)?", value)]
+    if len(numbers) < 2:
+        return None, None
+    if length:
+        if "-" in value and re.search(r"\bkb\b", value, re.IGNORECASE):
+            numbers = [number * 1000 for number in numbers]
+        return int(numbers[0]), int(numbers[-1])
+    return numbers[0], numbers[-1]
+
+
+def _aliases(value: str) -> tuple[str, ...]:
+    aliases: set[str] = set()
+    for part in re.split(r"[,;/]|\bor\b", value, flags=re.IGNORECASE):
+        part = re.sub(r"\([^)]*\)", " ", part)
+        part = re.sub(
+            r"\b(tRNA-like sequence|tRNA|transfer-messenger RNA)\b",
+            "",
+            part,
+            flags=re.IGNORECASE,
+        )
+        part = re.sub(r"\s+", " ", part).strip()
+        if part:
+            aliases.add(part)
+    return tuple(sorted(aliases))
+
+
+def load_profiles(reference_dir: Path) -> list[SPIProfile]:
+    s1, s2 = resolve_tables(reference_dir)
+    with s1.open("r", newline="", encoding="utf-8-sig") as handle:
+        s1_rows = list(csv.DictReader(handle))
+    with s2.open("r", newline="", encoding="utf-8-sig") as handle:
+        s2_rows = list(csv.DictReader(handle))
+
+    proteins: dict[str, list[str]] = {}
+    homologs: dict[str, list[str]] = {}
+    for row in s2_rows:
+        spi = row["SPI"].strip()
+        proteins.setdefault(spi, []).append(row["Protein"].strip())
+        homolog = row.get("Homolog protein", "").strip()
+        if homolog:
+            homologs.setdefault(spi, []).append(homolog)
+
+    profiles: list[SPIProfile] = []
+    for row in s1_rows:
+        spi = row["SPI"].strip()
+        length_min, length_max = _parse_range(row["Approximate size"], True)
+        gc_min, gc_max = _parse_range(row["% GC"], False)
+        profiles.append(
+            SPIProfile(
+                spi=spi,
+                insertion_sites=_aliases(row.get("Insertion sites", "")),
+                length_min=length_min,
+                length_max=length_max,
+                gc_min=gc_min,
+                gc_max=gc_max,
+                proteins=tuple(sorted(set(proteins.get(spi, [])))),
+                homologs=tuple(sorted(set(homologs.get(spi, [])))),
+                species=row.get("Species", ""),
+                subspecies=row.get("Subspecies", ""),
+                serovars=row.get("Serovar", ""),
+                source_text=row.get("Insertion sites", ""),
+            )
+        )
+
+    return profiles
+
+
+def _profile_to_dict(profile: SPIProfile) -> dict:
+    """Convert an SPIProfile to a JSON-serializable dictionary."""
+    return {
+        "spi": profile.spi,
+        "insertion_sites": list(profile.insertion_sites),
+        "length_min": profile.length_min,
+        "length_max": profile.length_max,
+        "gc_min": profile.gc_min,
+        "gc_max": profile.gc_max,
+        "proteins": list(profile.proteins),
+        "homologs": list(profile.homologs),
+        "species": profile.species,
+        "subspecies": profile.subspecies,
+        "serovars": profile.serovars,
+        "source_text": profile.source_text,
+    }
+
+
+def _dict_to_profile(data: dict) -> SPIProfile:
+    """Convert a dictionary back to an SPIProfile."""
+    return SPIProfile(
+        spi=data["spi"],
+        insertion_sites=tuple(data["insertion_sites"]),
+        length_min=data["length_min"],
+        length_max=data["length_max"],
+        gc_min=data["gc_min"],
+        gc_max=data["gc_max"],
+        proteins=tuple(data["proteins"]),
+        homologs=tuple(data["homologs"]),
+        species=data["species"],
+        subspecies=data["subspecies"],
+        serovars=data["serovars"],
+        source_text=data["source_text"],
+    )
+
+
+def save_profiles(profiles: list[SPIProfile], output_path: Path) -> None:
+    """Save parsed SPI profiles to a JSON file."""
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    data = [_profile_to_dict(profile) for profile in profiles]
+    with output_path.open("w", encoding="utf-8") as handle:
+        json.dump(data, handle, indent=2)
+
+
+def load_profiles_from_disk(profiles_path: Path) -> list[SPIProfile]:
+    """Load pre-parsed SPI profiles from a JSON file."""
+    if not profiles_path.exists():
+        raise FileNotFoundError(f"Profiles file not found: {profiles_path}")
+    with profiles_path.open("r", encoding="utf-8") as handle:
+        data = json.load(handle)
+    return [_dict_to_profile(item) for item in data]

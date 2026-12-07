@@ -1,0 +1,19 @@
+# pyproject ignores
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# pixi environments
+.pixi/*
+!.pixi/config.toml
+pixi.lock
+
+# project-specific files
+tests/*.tsv
+tests/*.json
+tests/*.gff
+data/tables/*
+data/genomes/*.fna.fai
+data/genomes/*.fai

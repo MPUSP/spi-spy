@@ -1,0 +1,38 @@
+[project]
+authors = [{ name = "m-jahn", email = "jahn@mpusp.mpg.de" }]
+dependencies = [
+    "pandas>=2.0",
+    "ruff>=0.17.6,<0.18",
+    "biopython>=1.88,<2",
+    "bcbio-gff>=0.7.1,<0.8"
+]
+name = "spi-spy"
+requires-python = ">= 3.11"
+version = "0.1.0"
+
+[build-system]
+build-backend = "hatchling.build"
+requires = ["hatchling"]
+
+[project.scripts]
+spi-spy = "spi_spy.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/spi_spy"]
+
+[tool.hatch.build.targets.wheel.force-include]
+"data" = "src/spi_spy/data"
+
+[tool.pixi.workspace]
+channels = ["conda-forge"]
+platforms = ["linux-64"]
+
+[tool.pixi.pypi-dependencies]
+spi_spy = { path = ".", editable = true }
+
+[tool.pixi.tasks]
+check = { cmd = "ruff check src tests" }
+format = { cmd = "ruff format --diff src tests" }
+tests = { cmd = "pytest tests" }
+parse = { cmd = "spi-spy parse --reference-dir data/tables --output data/profiles/profiles.json" }
+scan = { cmd = "spi-spy scan --fasta data/genomes/genomic.fna --gff data/genomes/genomic.gff --format gff tsv json --output tests/result" }
