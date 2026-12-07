@@ -2,6 +2,7 @@
 
 SPI-Spy is a computational tool for detection of _Salmonella_ Pathogenicity Islands (SPIs).
 
+[![Test](https://github.com/MPUSP/spi-spy/actions/workflows/testing.yml/badge.svg)](https://github.com/MPUSP/spi-spy/actions/workflows/testing.yml)
 ![GitHub last commit](https://img.shields.io/github/last-commit/MPUSP/spi-spy)
 
 ## Background
