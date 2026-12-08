@@ -1,0 +1,27 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Python: spi-spy (pixi)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "spi_spy.cli",
+      "args": ["scan", "--fasta", "data/genomes/genomic.fna", "--gff", "data/genomes/genomic.gff", "--output", "tests/result"],
+      "jinja": false,
+      "justMyCode": true,
+      "console": "integratedTerminal",
+      "envFile": "${workspaceFolder}/.vscode/.env.debug"
+    },
+    {
+      "name": "Python: spi-spy parse (pixi)",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "spi_spy.cli",
+      "args": ["parse", "--reference-dir", "data/tables", "--output", "data/profiles/profiles.json"],
+      "jinja": false,
+      "justMyCode": true,
+      "console": "integratedTerminal",
+      "envFile": "${workspaceFolder}/.vscode/.env.debug"
+    }
+  ]
+}
