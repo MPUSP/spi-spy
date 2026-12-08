@@ -16,47 +16,41 @@ screening of known _Salmonella_ pathogenicity islands. It is based on the data c
 
 Input GFF records are converted to:
 
-- genes and their `Name`, `gene`, `locus_tag`, and `product`
-- tRNAs and their names/aliases
-- CDS features and their parent genes
-- contig and strand coordinates
+- single features (CDS, tRNAs, ncRNAs, pseudogenes)
+- each with their corresponding `Name`, `gene`, `locus_tag`, and `product` if available
+- contig and strand coordinate information
 
-GFF annotation is used to match gene names to known SPIs and their associated features.
+The GFF annotation is used to match gene names to known SPIs and their associated features.
 
 ### Detection by anchors
 
-For all currently known SPIs, the tool searches for candidate regions in the genome based on insertion-site features, flanking tRNAs, and homologous proteins.
+For all currently known SPIs, the tool searches for candidate regions in the genome based on insertion-site features including tRNAs and homologous proteins.
 
-Candidate anchors are searched in two ways:
+Candidate anchors are searched using the following approach:
 
 1. Search GFF for exact known insertion-site genes, tRNAs, or locus tags.
-2. Search GFF and FASTA-derived CDS names for exact or conservative homolog
-   matches to known SPI member proteins.
+2. Construct candidate intervals from matching anchor pairs, make a guess if just one anchor is found
+3. Filter intervals based on matching target criteria (length range, GC, range, enclosed virulence genes)
 
-An insertion site can produce a pair of flanking anchors, a single anchor, or
-an interval around an anchor if the second side is absent.
+### Detection by virulence genes
 
-### Detection by genome sequence
+SPI candidates are filtered and possibly refined by --among others-- the virulence genes that are located within their boundaries.
 
-For each contig:
-
-- GC content is calculated for candidate windows and their neighboring windows using a 100 bp interval (or custom length)
-- Intervals that fall within the reference size range are identified
-- Candidate intervals are expanded only when GFF boundaries provide a defensible gene start or end
-
-Candidate intervals will be clipped to contig boundaries. Circular contigs will
-be examined with wrap-around support.
+1. Virulence genes are matched by name, locus-tag or other aliases
+2. Virulence genes are matched by sequence embeddings (not yet implemented)
+3. The more complete the set of enclosed virulence factors is, the higher the score
 
 ### Output
 
-For each candidate SPI, a number of features are reported.
+For each candidate SPI, a number of features is reported.
 
-- exact gene-name match count and fraction
-- S2 protein match count and fraction
-- homolog match count and fraction
+- SPI candidate length (absolute and percent of reference)
+- GC content of candidate interval and flanks
+- gene-name match count and fraction
 - unmatched SPI proteins
-- extra candidate genes
+- insertion anchors (e.g. typical tRNA sites)
 - quality metrics: precision and recall
+- combined score and confidence class
 
 For output format, the user can specify any or all of:
 

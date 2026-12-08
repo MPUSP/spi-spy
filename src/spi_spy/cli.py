@@ -9,7 +9,7 @@ from pathlib import Path
 import pandas as pd
 
 from .io import write_gff
-from .references import load_profiles, load_profiles_from_disk, save_profiles
+from .references import load_profiles_from_disk, parse_profiles, save_profiles
 from .scanner import scan_genome
 
 
@@ -126,8 +126,8 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.command == "parse":
         try:
-            profiles = load_profiles(args.reference_dir.expanduser().resolve())
-            logger.info(f"Loaded profiles from {args.reference_dir}.")
+            profiles = parse_profiles(args.reference_dir.expanduser().resolve())
+            logger.info(f"Parsed SPI profiles from {args.reference_dir}.")
             save_profiles(profiles, args.output.expanduser().resolve())
             logger.info(f"Saved parsed profiles in JSON format to {args.output}.")
             return 0
@@ -143,15 +143,18 @@ def main(argv: list[str] | None = None) -> int:
                 profiles=profiles,
                 fasta=str(args.fasta.expanduser().resolve()),
                 gff=str(args.gff.expanduser().resolve()) if args.gff else None,
-                gc_window=args.gc_window,
                 neighbor_window=args.neighbor_window,
                 length_tolerance=args.length_tolerance,
                 minimum_confidence=args.minimum_confidence,
-                include_fasta_only=args.include_fasta_only,
                 top=args.top,
             )
             logger.info(f"Scan completed for genome {args.fasta}.")
-            logger.info(f"Detected {len(result.candidates)} candidates.")
+            logger.info(f"Detected {len(result.candidates)} SPI candidate(s):")
+            for candidate in result.candidates:
+                logger.info(
+                    f"  {candidate.candidate_id} ({candidate.spi}) - "
+                    f"{candidate.confidence} confidence, score={candidate.score:.2f}"
+                )
             if args.output is None:
                 output_prefix = Path("-")
                 logger.info(

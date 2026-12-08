@@ -1,10 +1,14 @@
 [
   {
     "spi": "SPI-1",
-    "insertion_sites": [
-      "flhA",
-      "mutS"
-    ],
+    "insertion_sites": {
+      "site_1": [
+        "fhlA"
+      ],
+      "site_2": [
+        "mutS"
+      ]
+    },
     "length_min": 40000,
     "length_max": 43000,
     "gc_min": 42.0,
@@ -83,14 +87,18 @@
     "species": "S. bongori, S. enterica",
     "subspecies": "I, II, IIIa, IIIb, IV, VI",
     "serovars": "All serovars",
-    "source_text": "flhA, mutS"
+    "source_text": "fhlA, mutS"
   },
   {
     "spi": "SPI-2",
-    "insertion_sites": [
-      "pykf",
-      "val"
-    ],
+    "insertion_sites": {
+      "site_1": [
+        "val"
+      ],
+      "site_2": [
+        "pykf"
+      ]
+    },
     "length_min": 39000,
     "length_max": 40000,
     "gc_min": 43.0,
@@ -178,11 +186,15 @@
   },
   {
     "spi": "SPI-3",
-    "insertion_sites": [
-      "eamA",
-      "selC",
-      "yicL"
-    ],
+    "insertion_sites": {
+      "site_1": [
+        "selC"
+      ],
+      "site_2": [
+        "eamA",
+        "yicL"
+      ]
+    },
     "length_min": 17000,
     "length_max": 36000,
     "gc_min": 47.0,
@@ -215,10 +227,14 @@
   },
   {
     "spi": "SPI-4",
-    "insertion_sites": [
-      "ssb1",
-      "yjcB"
-    ],
+    "insertion_sites": {
+      "site_1": [
+        "ssb1"
+      ],
+      "site_2": [
+        "yjcB"
+      ]
+    },
     "length_min": 23000,
     "length_max": 27000,
     "gc_min": 37.0,
@@ -243,10 +259,14 @@
   },
   {
     "spi": "SPI-5",
-    "insertion_sites": [
-      "copS",
-      "serT"
-    ],
+    "insertion_sites": {
+      "site_1": [
+        "serT"
+      ],
+      "site_2": [
+        "copS"
+      ]
+    },
     "length_min": 6000,
     "length_max": 8000,
     "gc_min": 43.0,
@@ -274,11 +294,15 @@
   },
   {
     "spi": "SPI-6",
-    "insertion_sites": [
-      "aspV",
-      "sinR",
-      "yafV"
-    ],
+    "insertion_sites": {
+      "site_1": [
+        "aspV"
+      ],
+      "site_2": [
+        "sinR",
+        "yafV"
+      ]
+    },
     "length_min": 47000,
     "length_max": 59000,
     "gc_min": 52.0,
@@ -381,11 +405,15 @@
   },
   {
     "spi": "SPI-7",
-    "insertion_sites": [
-      "VOC",
-      "helix-turn-helix",
-      "pheU"
-    ],
+    "insertion_sites": {
+      "site_1": [
+        "pheU"
+      ],
+      "site_2": [
+        "VOC",
+        "helix-turn-helix"
+      ]
+    },
     "length_min": 133000,
     "length_max": 134000,
     "gc_min": 49.0,
@@ -547,10 +575,14 @@
   },
   {
     "spi": "SPI-8",
-    "insertion_sites": [
-      "lysR",
-      "pheV"
-    ],
+    "insertion_sites": {
+      "site_1": [
+        "pheV"
+      ],
+      "site_2": [
+        "lysR"
+      ]
+    },
     "length_min": 6000,
     "length_max": 8000,
     "gc_min": 38.0,
@@ -571,10 +603,13 @@
   },
   {
     "spi": "SPI-9",
-    "insertion_sites": [
-      "smpb",
-      "ssrA"
-    ],
+    "insertion_sites": {
+      "site_1": [
+        "smpb",
+        "ssrA"
+      ],
+      "site_2": []
+    },
     "length_min": 16000,
     "length_max": 17000,
     "gc_min": 57.0,
@@ -597,10 +632,14 @@
   },
   {
     "spi": "SPI-10",
-    "insertion_sites": [
-      "HNH endonuclease",
-      "leuX"
-    ],
+    "insertion_sites": {
+      "site_1": [
+        "leuX"
+      ],
+      "site_2": [
+        "HNH endonuclease"
+      ]
+    },
     "length_min": 32,
     "length_max": 33,
     "gc_min": 46.0,
@@ -636,14 +675,16 @@
   },
   {
     "spi": "SPI-11",
-    "insertion_sites": [
-      "S. bongori)",
-      "S. diarizonae",
-      "arg",
-      "autotransporter domain (S. arizonae",
-      "icd",
-      "kdsA"
-    ],
+    "insertion_sites": {
+      "site_1": [
+        "arg"
+      ],
+      "site_2": [
+        "autotransporter domain",
+        "icd",
+        "kdsA"
+      ]
+    },
     "length_min": 6000,
     "length_max": 14000,
     "gc_min": 40.0,
@@ -672,10 +713,14 @@
   },
   {
     "spi": "SPI-12",
-    "insertion_sites": [
-      "narP",
-      "pro"
-    ],
+    "insertion_sites": {
+      "site_1": [
+        "pro"
+      ],
+      "site_2": [
+        "narP"
+      ]
+    },
     "length_min": 6000,
     "length_max": 16000,
     "gc_min": 40.0,
@@ -708,11 +753,15 @@
   },
   {
     "spi": "SPI-13",
-    "insertion_sites": [
-      "gsp",
-      "gss",
-      "pheV"
-    ],
+    "insertion_sites": {
+      "site_1": [
+        "pheV"
+      ],
+      "site_2": [
+        "gsp",
+        "gss"
+      ]
+    },
     "length_min": 25000,
     "length_max": 26000,
     "gc_min": 48.0,
@@ -754,12 +803,16 @@
   },
   {
     "spi": "SPI-14",
-    "insertion_sites": [
-      "PQQ-dependent sugar dehydrogenase",
-      "bssR",
-      "yliH",
-      "yliI"
-    ],
+    "insertion_sites": {
+      "site_1": [
+        "bssR",
+        "yliH"
+      ],
+      "site_2": [
+        "PQQ-dependent sugar dehydrogenase",
+        "yliI"
+      ]
+    },
     "length_min": 7000,
     "length_max": 9000,
     "gc_min": 41.0,
@@ -785,10 +838,14 @@
   },
   {
     "spi": "SPI-15",
-    "insertion_sites": [
-      "DUF1460 domain",
-      "glyU"
-    ],
+    "insertion_sites": {
+      "site_1": [
+        "glyU"
+      ],
+      "site_2": [
+        "DUF1460 domain"
+      ]
+    },
     "length_min": 5000,
     "length_max": 7000,
     "gc_min": 49.0,
@@ -808,11 +865,15 @@
   },
   {
     "spi": "SPI-16",
-    "insertion_sites": [
-      "Cu+2 binding protein",
-      "argU",
-      "sensor protein"
-    ],
+    "insertion_sites": {
+      "site_1": [
+        "argU"
+      ],
+      "site_2": [
+        "Cu+2 binding protein",
+        "sensor protein"
+      ]
+    },
     "length_min": 4000,
     "length_max": 5000,
     "gc_min": 42.0,
@@ -834,10 +895,14 @@
   },
   {
     "spi": "SPI-17",
-    "insertion_sites": [
-      "argW",
-      "pgtE"
-    ],
+    "insertion_sites": {
+      "site_1": [
+        "argW"
+      ],
+      "site_2": [
+        "pgtE"
+      ]
+    },
     "length_min": 5000,
     "length_max": 6000,
     "gc_min": 38.0,
@@ -859,10 +924,14 @@
   },
   {
     "spi": "SPI-18",
-    "insertion_sites": [
-      "hdeB",
-      "osmC"
-    ],
+    "insertion_sites": {
+      "site_1": [
+        "osmC"
+      ],
+      "site_2": [
+        "hdeB"
+      ]
+    },
     "length_min": 2000,
     "length_max": 3000,
     "gc_min": 39.0,
@@ -881,11 +950,15 @@
   },
   {
     "spi": "SPI-19",
-    "insertion_sites": [
-      "cold shock protein",
-      "mocA",
-      "serX"
-    ],
+    "insertion_sites": {
+      "site_1": [
+        "serX"
+      ],
+      "site_2": [
+        "cold shock protein",
+        "mocA"
+      ]
+    },
     "length_min": 35000,
     "length_max": 45000,
     "gc_min": 53.0,
@@ -951,9 +1024,12 @@
   },
   {
     "spi": "SPI-20",
-    "insertion_sites": [
-      "aspV"
-    ],
+    "insertion_sites": {
+      "site_1": [
+        "aspV"
+      ],
+      "site_2": []
+    },
     "length_min": 33000,
     "length_max": 34000,
     "gc_min": 53.0,
@@ -1013,9 +1089,12 @@
   },
   {
     "spi": "SPI-21",
-    "insertion_sites": [
-      "thrW"
-    ],
+    "insertion_sites": {
+      "site_1": [
+        "thrW"
+      ],
+      "site_2": []
+    },
     "length_min": 55000,
     "length_max": 56000,
     "gc_min": 49.0,
@@ -1098,10 +1177,14 @@
   },
   {
     "spi": "SPI-22",
-    "insertion_sites": [
-      "merR",
-      "val"
-    ],
+    "insertion_sites": {
+      "site_1": [
+        "val"
+      ],
+      "site_2": [
+        "merR"
+      ]
+    },
     "length_min": 19000,
     "length_max": 20000,
     "gc_min": 55.0,
@@ -1145,10 +1228,14 @@
   },
   {
     "spi": "SPI-23",
-    "insertion_sites": [
-      "asn",
-      "xerC"
-    ],
+    "insertion_sites": {
+      "site_1": [
+        "asn"
+      ],
+      "site_2": [
+        "xerC"
+      ]
+    },
     "length_min": 36000,
     "length_max": 37000,
     "gc_min": 38.0,
@@ -1206,10 +1293,14 @@
   },
   {
     "spi": "SPI-24",
-    "insertion_sites": [
-      "xseA",
-      "yfgJ"
-    ],
+    "insertion_sites": {
+      "site_1": [
+        "xseA"
+      ],
+      "site_2": [
+        "yfgJ"
+      ]
+    },
     "length_min": 25000,
     "length_max": 26000,
     "gc_min": 47.0,

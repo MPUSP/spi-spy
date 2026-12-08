@@ -33,9 +33,9 @@ def _parse_range(
     return numbers[0], numbers[-1]
 
 
-def _aliases(value: str) -> tuple[str, ...]:
+def _aliases(value: str) -> list[str]:
     aliases: set[str] = set()
-    for part in re.split(r"[,;/]|\bor\b", value, flags=re.IGNORECASE):
+    for part in re.split(r"[;/]|\bor\b", value, flags=re.IGNORECASE):
         part = re.sub(r"\([^)]*\)", " ", part)
         part = re.sub(
             r"\b(tRNA-like sequence|tRNA|transfer-messenger RNA)\b",
@@ -46,10 +46,18 @@ def _aliases(value: str) -> tuple[str, ...]:
         part = re.sub(r"\s+", " ", part).strip()
         if part:
             aliases.add(part)
-    return tuple(sorted(aliases))
+    return sorted(aliases)
 
 
-def load_profiles(reference_dir: Path) -> list[SPIProfile]:
+def _insertion_sites(value: str) -> dict[str, list[str]]:
+    site_1, separator, site_2 = value.partition(",")
+    return {
+        "site_1": _aliases(site_1),
+        "site_2": _aliases(site_2) if separator else [],
+    }
+
+
+def parse_profiles(reference_dir: Path) -> list[SPIProfile]:
     s1, s2 = resolve_tables(reference_dir)
     with s1.open("r", newline="", encoding="utf-8-sig") as handle:
         s1_rows = list(csv.DictReader(handle))
@@ -73,7 +81,7 @@ def load_profiles(reference_dir: Path) -> list[SPIProfile]:
         profiles.append(
             SPIProfile(
                 spi=spi,
-                insertion_sites=_aliases(row.get("Insertion sites", "")),
+                insertion_sites=_insertion_sites(row.get("Insertion sites", "")),
                 length_min=length_min,
                 length_max=length_max,
                 gc_min=gc_min,
@@ -94,7 +102,7 @@ def _profile_to_dict(profile: SPIProfile) -> dict:
     """Convert an SPIProfile to a JSON-serializable dictionary."""
     return {
         "spi": profile.spi,
-        "insertion_sites": list(profile.insertion_sites),
+        "insertion_sites": profile.insertion_sites,
         "length_min": profile.length_min,
         "length_max": profile.length_max,
         "gc_min": profile.gc_min,
@@ -112,7 +120,9 @@ def _dict_to_profile(data: dict) -> SPIProfile:
     """Convert a dictionary back to an SPIProfile."""
     return SPIProfile(
         spi=data["spi"],
-        insertion_sites=tuple(data["insertion_sites"]),
+        insertion_sites={
+            site: list(aliases) for site, aliases in data["insertion_sites"].items()
+        },
         length_min=data["length_min"],
         length_max=data["length_max"],
         gc_min=data["gc_min"],

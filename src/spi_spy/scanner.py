@@ -1,75 +1,28 @@
 from __future__ import annotations
 
+import logging
+
 from .io import read_fasta, read_gff
 from .models import Candidate, Feature, ScanResult, SPIProfile, normalize_name
 
 
-def gc_percent(sequence: str) -> float:
-    usable = sum(base in "ACGT" for base in sequence.upper())
-    if usable == 0:
-        return 0.0
-    gc = sum(base in "GC" for base in sequence.upper())
-    return 100.0 * gc / usable
+def gc_percent(sequence: str, start: int = 0, end: int | None = None) -> float:
+    if end is None:
+        end = len(sequence)
+    subseq = sequence[start:end]
+    gc = (subseq.count("C") + subseq.count("G")) / len(subseq) if subseq else 0.0
+    return 100.0 * gc
 
 
-def _gc_prefix(sequence: str) -> tuple[list[int], list[int]]:
-    gc_prefix = [0]
-    acgt_prefix = [0]
-    for base in sequence.upper():
-        gc_prefix.append(gc_prefix[-1] + (1 if base in "GC" else 0))
-        acgt_prefix.append(acgt_prefix[-1] + (1 if base in "ACGT" else 0))
-    return gc_prefix, acgt_prefix
-
-
-def _gc_from_prefix(prefix: tuple[list[int], list[int]], start: int, end: int) -> float:
-    gc_prefix, acgt_prefix = prefix
-    gc = gc_prefix[end] - gc_prefix[start]
-    acgt = acgt_prefix[end] - acgt_prefix[start]
-    if acgt == 0:
-        return 0.0
-    return 100.0 * gc / acgt
-
-
-def _neighbor_gc_from_prefix(
-    prefix: tuple[list[int], list[int]],
-    start: int,
-    end: int,
-    length: int,
-    sequence_length: int,
-) -> float:
-    left = max(0, start - length)
-    right = min(sequence_length, end + length)
-    gc_prefix, acgt_prefix = prefix
-    gc = (gc_prefix[start] - gc_prefix[left]) + (gc_prefix[right] - gc_prefix[end])
-    acgt = (acgt_prefix[start] - acgt_prefix[left]) + (
-        acgt_prefix[right] - acgt_prefix[end]
-    )
-    return 100.0 * gc / acgt if acgt else 0.0
-
-
-def _nearest_neighbor_gc(sequence: str, start: int, end: int, window: int) -> float:
-    left = max(0, start - window)
-    right = min(len(sequence), end + window)
-    region = sequence[left:start] + sequence[end:right]
-    return gc_percent(region)
-
-
-def _feature_matches(
-    profile: SPIProfile, features: list[Feature]
-) -> tuple[list[Feature], list[str]]:
-    aliases = {normalize_name(alias) for alias in profile.insertion_sites}
+def _feature_matches(site: list[str], features: list[Feature]) -> list[Feature]:
     matches: list[Feature] = []
-    trna: list[str] = []
+    site_names = {normalize_name(name) for name in site}
     for feature in features:
-        names = {normalize_name(feature.name), normalize_name(feature.locus_tag)}
-        names.discard("")
-        if names & aliases:
+        fnames = {normalize_name(feature.name), normalize_name(feature.locus_tag)}
+        fnames.discard("")
+        if fnames & site_names:
             matches.append(feature)
-            if feature.feature_type == "tRNA" or feature.name.lower().endswith(
-                ("U", "X", "V", "T", "W")
-            ):
-                trna.append(feature.name or feature.locus_tag)
-    return matches, trna
+    return matches
 
 
 def _candidate_intervals(
@@ -77,47 +30,36 @@ def _candidate_intervals(
     contig: str,
     sequence: str,
     features: list[Feature],
-    include_fasta_only: bool,
     length_tolerance: float,
 ) -> list[tuple[int, int, list[str], list[str]]]:
-    anchors, trnas = _feature_matches(
-        profile, [f for f in features if f.contig == contig]
-    )
+
+    site_features = [
+        _feature_matches(
+            profile.insertion_sites[site],
+            [feature for feature in features if feature.contig == contig],
+        )
+        for site in ("site_1", "site_2")
+    ]
     intervals: list[tuple[int, int, list[str], list[str]]] = []
+
     minimum = profile.length_min or 1000
     maximum = profile.length_max or minimum
-    anchor_names = [feature.name or feature.locus_tag for feature in anchors]
-
-    for anchor in anchors:
-        anchor_start = anchor.start - 1
-        for length in {minimum, (minimum + maximum) // 2, maximum}:
-            start = max(0, anchor_start - length // 2)
-            end = min(len(sequence), start + length)
-            if end - start < length:
-                start = max(0, end - length)
-                end = min(len(sequence), start + length)
-            intervals.append((int(start), int(end), anchor_names, trnas))
-
-    if len(anchors) >= 2:
-        ordered = sorted(anchors, key=lambda feature: feature.start)
-        start = max(0, ordered[0].start - 1)
-        end = min(len(sequence), ordered[-1].end)
-        if (
-            minimum * (1 - length_tolerance)
-            <= end - start
-            <= maximum * (1 + length_tolerance)
-        ):
-            intervals.append((int(start), int(end), anchor_names, trnas))
-
-    if include_fasta_only:
-        for length in {minimum, (minimum + maximum) // 2, maximum}:
-            stride = max(1000, length // 4)
-            for center in range(
-                int(length // 2), int(len(sequence) - length // 2), int(stride)
+    for first in site_features[0]:
+        for second in site_features[1]:
+            start = min(first.start, second.start)
+            end = max(first.end, second.end)
+            if not (
+                minimum * (1 - length_tolerance)
+                <= end - start
+                <= maximum * (1 + length_tolerance)
             ):
-                intervals.append(
-                    (int(center - length // 2), int(center + length // 2), [], [])
-                )
+                continue
+            anchor_names = [
+                first.name or first.locus_tag,
+                second.name or second.locus_tag,
+            ]
+            intervals.append((start, end, anchor_names, []))
+
     return intervals
 
 
@@ -182,52 +124,60 @@ def scan_genome(
     profiles: list[SPIProfile],
     fasta: str,
     gff: str | None = None,
-    gc_window: int = 100,
     neighbor_window: int = 5000,
     length_tolerance: float = 0.20,
     minimum_confidence: str = "weak",
-    include_fasta_only: bool = False,
     top: int | None = None,
 ) -> ScanResult:
+
+    # logger setup
+    logging.basicConfig(
+        level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s - %(message)s"
+    )
+    logger = logging.getLogger(__name__)
+
     if minimum_confidence not in {"insufficient", "weak", "moderate", "strong"}:
         raise ValueError(
             "minimum_confidence must be insufficient, weak, moderate, or strong"
         )
 
     records = read_fasta(fasta)
-    features: list[Feature] = []
-    if gff:
-        features, _ = read_gff(gff)
-    warnings: list[str] = []
+    logger.info(f"Parsed {len(records)} contigs from FASTA.")
+
+    # TODO: check GFF earlier at CLI level, then remove this check
     if gff is None:
-        warnings.append(
+        raise ValueError(
             "GFF not supplied: integration-site and protein evidence unavailable"
         )
-        include_fasta_only = True
+
+    features, circular = read_gff(gff)
+    logger.info(
+        f"Parsed {len(features)} features from {len(circular)} regions from GFF."
+    )
+
+    circular_contigs = {k for k, v in circular.items() if v}
+    if circular_contigs:
+        logger.info(f"Circular contigs: {circular_contigs}")
 
     candidates: list[Candidate] = []
     confidence_rank = {"insufficient": 0, "weak": 1, "moderate": 2, "strong": 3}
+
     for contig, sequence in records.items():
-        gc_prefix = _gc_prefix(sequence)
         for profile in profiles:
             intervals = _candidate_intervals(
                 profile,
                 contig,
                 sequence,
                 features,
-                include_fasta_only,
                 length_tolerance,
             )
             for start, end, anchor_names, trna_names in intervals:
                 length = end - start
-                candidate_gc = _gc_from_prefix(gc_prefix, start, end)
-                neighbor_gc = _neighbor_gc_from_prefix(
-                    gc_prefix,
-                    start,
-                    end,
-                    neighbor_window,
-                    len(sequence),
-                )
+                candidate_gc = gc_percent(sequence, start, end)
+                neighbor_gc = (
+                    gc_percent(sequence, start - neighbor_window, start)
+                    + gc_percent(sequence, end, end + neighbor_window)
+                ) / 2
                 gc_delta = candidate_gc - neighbor_gc
 
                 mid_length = None
@@ -277,10 +227,10 @@ def scan_genome(
                 if reference_count:
                     protein_recall = len(matched_genes) / reference_count
                     if protein_recall >= 0.5:
-                        evidence["S2 protein recall >= 50%"] = 25.0
+                        evidence["protein recall >= 50%"] = 25.0
                         score += 25.0
                     elif protein_recall > 0:
-                        evidence["partial S2 protein match"] = 10.0
+                        evidence["partial protein match"] = 10.0
                         score += 10.0
 
                 if score >= 55 and (anchor_names or gene_recall >= 0.5):
@@ -331,11 +281,8 @@ def scan_genome(
     return ScanResult(
         candidates=tuple(candidates),
         parameters={
-            "gc_window": gc_window,
             "neighbor_window": neighbor_window,
             "length_tolerance": length_tolerance,
             "minimum_confidence": minimum_confidence,
-            "include_fasta_only": include_fasta_only,
         },
-        warnings=tuple(warnings),
     )

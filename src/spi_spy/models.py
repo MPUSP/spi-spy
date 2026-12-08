@@ -1,4 +1,5 @@
 from dataclasses import asdict, dataclass, field
+from re import sub
 from typing import Any
 
 
@@ -17,7 +18,7 @@ class Feature:
 @dataclass(frozen=True)
 class SPIProfile:
     spi: str
-    insertion_sites: tuple[str, ...]
+    insertion_sites: dict[str, list[str]]
     length_min: int | float | None
     length_max: int | float | None
     gc_min: float | None
@@ -64,18 +65,14 @@ class Candidate:
 class ScanResult:
     candidates: tuple[Candidate, ...]
     parameters: dict[str, Any]
-    warnings: tuple[str, ...] = ()
 
     def as_dict(self) -> dict[str, Any]:
         return {
             "candidates": [candidate.as_dict() for candidate in self.candidates],
             "parameters": self.parameters,
-            "warnings": list(self.warnings),
         }
 
 
 def normalize_name(value: str) -> str:
-    import re
-
-    value = re.sub(r"\([^)]*\)", " ", value.lower())
-    return re.sub(r"[^a-z0-9]+", "", value)
+    value = sub(r"\([^)]*\)", " ", value.lower())
+    return sub(r"[^a-z0-9]+", "", value)
