@@ -47,7 +47,6 @@ class Candidate:
     gc_delta: float
     length_ratio: float | None
     insertion_site_matches: tuple[str, ...]
-    flanking_trna_matches: tuple[str, ...]
     matched_genes: tuple[str, ...]
     unmatched_reference_genes: tuple[str, ...]
     gene_match_count: int

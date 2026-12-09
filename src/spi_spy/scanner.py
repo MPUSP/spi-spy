@@ -31,7 +31,7 @@ def _candidate_intervals(
     sequence: str,
     features: list[Feature],
     length_tolerance: float,
-) -> list[tuple[int, int, list[str], list[str]]]:
+) -> list[tuple[int, int, list[str]]]:
 
     site_features = [
         _feature_matches(
@@ -40,7 +40,8 @@ def _candidate_intervals(
         )
         for site in ("site_1", "site_2")
     ]
-    intervals: list[tuple[int, int, list[str], list[str]]] = []
+    
+    intervals: list[tuple[int, int, list[str]]] = []
 
     minimum = profile.length_min or 1000
     maximum = profile.length_max or minimum
@@ -58,7 +59,7 @@ def _candidate_intervals(
                 first.name or first.locus_tag,
                 second.name or second.locus_tag,
             ]
-            intervals.append((start, end, anchor_names, []))
+            intervals.append((start, end, anchor_names))
 
     return intervals
 
@@ -171,7 +172,7 @@ def scan_genome(
                 features,
                 length_tolerance,
             )
-            for start, end, anchor_names, trna_names in intervals:
+            for start, end, anchor_names in intervals:
                 length = end - start
                 candidate_gc = gc_percent(sequence, start, end)
                 neighbor_gc = (
@@ -259,7 +260,6 @@ def scan_genome(
                         round(length_ratio, 3) if length_ratio is not None else None
                     ),
                     insertion_site_matches=tuple(anchor_names),
-                    flanking_trna_matches=tuple(trna_names),
                     matched_genes=tuple(matched_genes),
                     unmatched_reference_genes=tuple(unmatched_genes),
                     gene_match_count=len(matched_genes),

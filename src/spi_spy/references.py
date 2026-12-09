@@ -37,12 +37,18 @@ def _aliases(value: str) -> list[str]:
     aliases: set[str] = set()
     for part in re.split(r"[;/]|\bor\b", value, flags=re.IGNORECASE):
         part = re.sub(r"\([^)]*\)", " ", part)
-        part = re.sub(
-            r"\b(tRNA-like sequence|tRNA|transfer-messenger RNA)\b",
-            "",
-            part,
-            flags=re.IGNORECASE,
-        )
+        trna_pattern = r"\b(tRNA-like sequence|tRNA|transfer-messenger RNA)\b"
+        if re.findall(trna_pattern, part, re.IGNORECASE):
+            part = re.sub(
+                trna_pattern,
+                "",
+                part,
+                flags=re.IGNORECASE,
+            )
+            part = re.sub(r"\s+", " ", part).strip()
+            if len(part) == 3:
+                for suffix in ["T", "U", "V", "W", "X", "Y", "Z"]:
+                    aliases.add(part + suffix)
         part = re.sub(r"\s+", " ", part).strip()
         if part:
             aliases.add(part)

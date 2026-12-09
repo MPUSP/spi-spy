@@ -93,7 +93,14 @@
     "spi": "SPI-2",
     "insertion_sites": {
       "site_1": [
-        "val"
+        "val",
+        "valT",
+        "valU",
+        "valV",
+        "valW",
+        "valX",
+        "valY",
+        "valZ"
       ],
       "site_2": [
         "pykf"
@@ -677,7 +684,14 @@
     "spi": "SPI-11",
     "insertion_sites": {
       "site_1": [
-        "arg"
+        "arg",
+        "argT",
+        "argU",
+        "argV",
+        "argW",
+        "argX",
+        "argY",
+        "argZ"
       ],
       "site_2": [
         "autotransporter domain",
@@ -715,7 +729,14 @@
     "spi": "SPI-12",
     "insertion_sites": {
       "site_1": [
-        "pro"
+        "pro",
+        "proT",
+        "proU",
+        "proV",
+        "proW",
+        "proX",
+        "proY",
+        "proZ"
       ],
       "site_2": [
         "narP"
@@ -1179,7 +1200,14 @@
     "spi": "SPI-22",
     "insertion_sites": {
       "site_1": [
-        "val"
+        "val",
+        "valT",
+        "valU",
+        "valV",
+        "valW",
+        "valX",
+        "valY",
+        "valZ"
       ],
       "site_2": [
         "merR"
@@ -1230,7 +1258,14 @@
     "spi": "SPI-23",
     "insertion_sites": {
       "site_1": [
-        "asn"
+        "asn",
+        "asnT",
+        "asnU",
+        "asnV",
+        "asnW",
+        "asnX",
+        "asnY",
+        "asnZ"
       ],
       "site_2": [
         "xerC"

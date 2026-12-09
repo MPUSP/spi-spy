@@ -83,7 +83,6 @@ def candidate_dataframe(result) -> pd.DataFrame:
         "gc_delta",
         "length_ratio",
         "insertion_site_matches",
-        "flanking_trna_matches",
         "gene_match_count",
         "reference_gene_count",
         "gene_recall",
@@ -96,7 +95,6 @@ def candidate_dataframe(result) -> pd.DataFrame:
     for candidate in result.candidates:
         row = candidate.as_dict()
         row["insertion_site_matches"] = ";".join(candidate.insertion_site_matches)
-        row["flanking_trna_matches"] = ";".join(candidate.flanking_trna_matches)
         row["matched_genes"] = ";".join(candidate.matched_genes)
         row["unmatched_reference_genes"] = ";".join(candidate.unmatched_reference_genes)
         row["rule_evidence"] = json.dumps(candidate.rule_evidence, sort_keys=True)
