@@ -32,7 +32,7 @@ def test_insertion_sites_are_grouped_into_two_alias_lists():
         "site_2": ["eamA", "yicL"],
     }
     assert profiles["SPI-11"].insertion_sites == {
-        "site_1": ["arg"],
+        "site_1": ["argT", "argU", "argV", "argW", "argX", "argY", "argZ"],
         "site_2": ["autotransporter domain", "icd", "kdsA"],
     }
     assert profiles["SPI-20"].insertion_sites == {

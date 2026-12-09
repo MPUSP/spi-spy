@@ -89,7 +89,6 @@ def candidate_dataframe(result) -> pd.DataFrame:
         "gene_precision",
         "matched_genes",
         "unmatched_reference_genes",
-        "rule_evidence",
     ]
     rows: list[dict] = []
     for candidate in result.candidates:
@@ -97,7 +96,6 @@ def candidate_dataframe(result) -> pd.DataFrame:
         row["insertion_site_matches"] = ";".join(candidate.insertion_site_matches)
         row["matched_genes"] = ";".join(candidate.matched_genes)
         row["unmatched_reference_genes"] = ";".join(candidate.unmatched_reference_genes)
-        row["rule_evidence"] = json.dumps(candidate.rule_evidence, sort_keys=True)
         rows.append({field: row[field] for field in fields})
     return pd.DataFrame(rows, columns=fields)
 
@@ -140,7 +138,7 @@ def main(argv: list[str] | None = None) -> int:
             result = scan_genome(
                 profiles=profiles,
                 fasta=str(args.fasta.expanduser().resolve()),
-                gff=str(args.gff.expanduser().resolve()) if args.gff else None,
+                gff=str(args.gff.expanduser().resolve()),
                 neighbor_window=args.neighbor_window,
                 length_tolerance=args.length_tolerance,
                 minimum_confidence=args.minimum_confidence,

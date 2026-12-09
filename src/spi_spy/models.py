@@ -1,4 +1,4 @@
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass
 from re import sub
 from typing import Any
 
@@ -53,7 +53,6 @@ class Candidate:
     reference_gene_count: int
     gene_recall: float
     gene_precision: float
-    rule_evidence: dict[str, float] = field(default_factory=dict)
     source: str = "rule"
 
     def as_dict(self) -> dict[str, Any]:

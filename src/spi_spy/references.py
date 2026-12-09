@@ -49,6 +49,7 @@ def _aliases(value: str) -> list[str]:
             if len(part) == 3:
                 for suffix in ["T", "U", "V", "W", "X", "Y", "Z"]:
                     aliases.add(part + suffix)
+                continue
         part = re.sub(r"\s+", " ", part).strip()
         if part:
             aliases.add(part)

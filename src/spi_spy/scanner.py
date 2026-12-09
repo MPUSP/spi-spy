@@ -40,12 +40,29 @@ def _candidate_intervals(
         )
         for site in ("site_1", "site_2")
     ]
-    
+
     intervals: list[tuple[int, int, list[str]]] = []
 
     minimum = profile.length_min or 1000
     maximum = profile.length_max or minimum
+
     for first in site_features[0]:
+        if not site_features[1]:
+            site_features[1] = [
+                Feature(
+                    contig=contig,
+                    start=int(first.end + maximum),
+                    end=int(first.end + maximum + 1),
+                    name="custom-downstream-anchor",
+                ),
+                Feature(
+                    contig=contig,
+                    start=int(first.start - maximum - 1),
+                    end=int(first.start - maximum),
+                    name="custom-upstream-anchor",
+                ),
+            ]
+
         for second in site_features[1]:
             start = min(first.start, second.start)
             end = max(first.end, second.end)
@@ -124,7 +141,7 @@ def _deduplicate_candidates(candidates: list[Candidate]) -> list[Candidate]:
 def scan_genome(
     profiles: list[SPIProfile],
     fasta: str,
-    gff: str | None = None,
+    gff: str,
     neighbor_window: int = 5000,
     length_tolerance: float = 0.20,
     minimum_confidence: str = "weak",
@@ -144,12 +161,6 @@ def scan_genome(
 
     records = read_fasta(fasta)
     logger.info(f"Parsed {len(records)} contigs from FASTA.")
-
-    # TODO: check GFF earlier at CLI level, then remove this check
-    if gff is None:
-        raise ValueError(
-            "GFF not supplied: integration-site and protein evidence unavailable"
-        )
 
     features, circular = read_gff(gff)
     logger.info(
@@ -266,7 +277,6 @@ def scan_genome(
                     reference_gene_count=reference_count,
                     gene_recall=round(gene_recall, 3),
                     gene_precision=round(gene_precision, 3),
-                    rule_evidence=evidence,
                 )
                 if (
                     confidence_rank[candidate.confidence]

@@ -93,7 +93,6 @@
     "spi": "SPI-2",
     "insertion_sites": {
       "site_1": [
-        "val",
         "valT",
         "valU",
         "valV",
@@ -684,7 +683,6 @@
     "spi": "SPI-11",
     "insertion_sites": {
       "site_1": [
-        "arg",
         "argT",
         "argU",
         "argV",
@@ -729,7 +727,6 @@
     "spi": "SPI-12",
     "insertion_sites": {
       "site_1": [
-        "pro",
         "proT",
         "proU",
         "proV",
@@ -1200,7 +1197,6 @@
     "spi": "SPI-22",
     "insertion_sites": {
       "site_1": [
-        "val",
         "valT",
         "valU",
         "valV",
@@ -1258,7 +1254,6 @@
     "spi": "SPI-23",
     "insertion_sites": {
       "site_1": [
-        "asn",
         "asnT",
         "asnU",
         "asnV",
