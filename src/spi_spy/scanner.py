@@ -4,6 +4,7 @@ import logging
 
 from .io import read_fasta, read_gff
 from .models import Candidate, Feature, ScanResult, SPIProfile, normalize_name
+from .refine import deduplicate_candidates
 
 
 def gc_percent(sequence: str, start: int = 0, end: int | None = None) -> float:
@@ -126,15 +127,6 @@ def _protein_matches(
     return matched, unmatched
 
 
-def _deduplicate_candidates(candidates: list[Candidate]) -> list[Candidate]:
-    best: dict[tuple[str, str, int, int], Candidate] = {}
-    for candidate in candidates:
-        key = (candidate.spi, candidate.contig, candidate.start, candidate.end)
-        if key not in best or candidate.score > best[key].score:
-            best[key] = candidate
-    return sorted(best.values(), key=lambda c: (-c.score, c.spi, c.contig, c.start))
-
-
 def scan_genome(
     profiles: list[SPIProfile],
     fasta: str,
@@ -194,7 +186,7 @@ def scan_genome(
                 if profile.length_min is not None and profile.length_max is not None:
                     mid_length = (profile.length_min + profile.length_max) / 2
                 length_ratio = length / mid_length if mid_length else 1.0
-                
+
                 # determine GC diff between candidate and profile
                 mid_gc = None
                 if profile.gc_min is not None and profile.gc_max is not None:
@@ -253,12 +245,13 @@ def scan_genome(
                 ):
                     candidates.append(candidate)
 
-    candidates = _deduplicate_candidates(candidates)
+    candidates, alternative = deduplicate_candidates(candidates)
     if top is not None:
         candidates = candidates[:top]
 
     return ScanResult(
         candidates=tuple(candidates),
+        alternative=tuple(alternative),
         parameters={
             "neighbor_window": neighbor_window,
             "length_tolerance": length_tolerance,

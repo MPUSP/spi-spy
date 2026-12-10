@@ -1,4 +1,5 @@
 import json
+from dataclasses import replace
 from pathlib import Path
 
 import pandas as pd
@@ -6,12 +7,76 @@ import pytest
 
 from spi_spy.cli import main
 from spi_spy.io import read_fasta, read_gff
+from spi_spy.models import Candidate
 from spi_spy.references import load_profiles_from_disk, parse_profiles, save_profiles
+from spi_spy.refine import deduplicate_candidates
 from spi_spy.scanner import gc_percent, scan_genome
 
 ROOT = Path(__file__).resolve().parents[1]
 FASTA = ROOT / "data" / "genomes" / "genomic.fna"
 GFF = ROOT / "data" / "genomes" / "genomic.gff"
+
+
+@pytest.fixture
+def candidate():
+    return Candidate(
+        candidate_id="first",
+        spi="SPI-1",
+        confidence="strong",
+        score=0.9,
+        contig="chr1",
+        start=1,
+        end=100,
+        strand="+",
+        length=100,
+        gc_percent=50,
+        flanking_gc_percent=50,
+        gc_delta=0,
+        length_ratio=1,
+        insertion_site_matches=(),
+        matched_genes=("a", "b", "c"),
+        unmatched_reference_genes=(),
+        gene_match_count=3,
+        reference_gene_count=3,
+        gene_recall=1,
+        gene_precision=1,
+    )
+
+
+def test_deduplicate_spi_and_contig_specific(candidate):
+    alt = replace(
+        candidate,
+        candidate_id="alternative",
+        spi="SPI-1",
+        start=51,
+        end=150,
+        score=0.9,
+        gene_match_count=2,
+        matched_genes=("a", "b"),
+    )
+    other_contig = replace(candidate, candidate_id="other", contig="chr2")
+    best, alternative = deduplicate_candidates([candidate, alt, other_contig])
+    assert best == [
+        candidate,
+        other_contig,
+    ]
+    assert alternative == [alt]
+
+
+def test_deduplicate_with_mutiple_overlaps(candidate):
+    middle = replace(candidate, candidate_id="middle", start=51, end=150, score=0.8)
+    last = replace(candidate, candidate_id="last", start=101, end=200, score=0.7)
+    best, alternative = deduplicate_candidates([last, middle, candidate])
+    assert best == [candidate, middle]
+    assert alternative == [last]
+
+
+def test_deduplicate_for_same_score_prefer_longer(candidate):
+    contained = replace(candidate, candidate_id="contained", start=2, end=98)
+    shifted = replace(candidate, candidate_id="shifted", start=5, end=104)
+    best, alternative = deduplicate_candidates([candidate, contained, shifted])
+    assert best == [candidate]
+    assert alternative == [contained, shifted]
 
 
 def test_reference_tables_cover_24_spis():

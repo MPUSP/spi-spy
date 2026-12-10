@@ -40,6 +40,12 @@ SPI candidates are filtered and possibly refined by --among others-- the virulen
 2. Virulence genes are matched by sequence embeddings (not yet implemented)
 3. The more complete the set of enclosed virulence factors is, the higher the score
 
+Overlapping candidates on the same contig are treated as redundant when their
+shared sequence covers at least 50% of the shorter interval. Candidates are
+selected greedily by the number of matching profile genes, with score as a
+tie-breaker; only candidates that overlap a selected candidate are removed.
+This applies across SPI profiles.
+
 ### Output
 
 For each candidate SPI, a number of features is reported.
@@ -60,12 +66,44 @@ For output format, the user can specify any or all of:
 
 ### Confidence classes
 
-- **strong**: multiple independent evidence classes, especially anchors plus
-  a substantial protein match
-- **moderate**: anchoring or protein evidence plus size/GC support
-- **weak**: only size/GC or one partial evidence category
-- **insufficient**: FASTA-only evidence with no integration-site or protein
-  support
+- **strong**: score >= 0.85 and gene recall >= 0.5
+- **moderate**: score >= 0.65 and gene recall >= 0.25
+- **weak**: score >= 0.5 and gene recall > 0
+- **insufficient**: all other cases
+
+### All CLI parameters
+
+The SPI-Spy command-line interface (CLI) provides two subcommands. Use
+`spi-spy --help` or `spi-spy <subcommand> --help` to display help.
+
+#### `spi-spy scan`
+
+Scans a genome for SPI candidates.
+
+| Parameter              | Description                                             | Default                       |
+| ---------------------- | ------------------------------------------------------- | ----------------------------- |
+| `--fasta`              | Input genome FASTA file. Required.                      | None                          |
+| `--gff`                | Input GFF3/GFF annotation.                              | None                          |
+| `--profiles`           | Parsed SPI profiles JSON file.                          | `data/profiles/profiles.json` |
+| `--output`             | Output file prefix; Extensions are added automatically. | Standard output               |
+| `--format`             | One or more output formats: `tsv`, `json`, `gff`.       | `tsv`                         |
+| `--top`                | Maximum number of candidates to report.                 | No limit                      |
+| `--gc-window`          | Accepted by the parser, but currently unused.           | `100`                         |
+| `--neighbor-window`    | Length of flanking regions for GC calculation.          | `5000`                        |
+| `--length-tolerance`   | Tolerance for profile's minimum and maximum lengths.    | `0.20`                        |
+| `--minimum-confidence` | Minimum confidence, e.g. `insufficient`.                | `weak`                        |
+| `--include-fasta-only` | Flag accepted by the parser, but currently unused.      | Off                           |
+| `-h`, `--help`         | Show subcommand help and exit.                          | —                             |
+
+#### `spi-spy parse`
+
+Parses the [Sia et al., 2025](https://www.sciencedirect.com/science/article/pii/S0966842X25000381) reference tables to construct SPI profiles.
+
+| Parameter         | Description                           | Default                       |
+| ----------------- | ------------------------------------- | ----------------------------- |
+| `--reference-dir` | Directory containing SPI CSV tables.  | `data/tables`                 |
+| `--output`        | Path to save parsed profiles as JSON. | `data/profiles/profiles.json` |
+| `-h`, `--help`    | Show subcommand help and exit.        | —                             |
 
 ## Structure
 

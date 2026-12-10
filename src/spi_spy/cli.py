@@ -151,6 +151,15 @@ def main(argv: list[str] | None = None) -> int:
                     f"  {candidate.candidate_id} ({candidate.spi}) - "
                     f"{candidate.confidence} confidence, score={candidate.score:.2f}"
                 )
+            if result.alternative:
+                logger.info(
+                    f"A total of {len(result.alternative)} alternative SPI candidate(s) were removed as they exceed the overlap threshold:"
+                )
+                for candidate in result.alternative:
+                    logger.info(
+                        f"  {candidate.candidate_id} ({candidate.spi}) - "
+                        f"{candidate.confidence} confidence, score={candidate.score:.2f}"
+                    )
             if args.output is None:
                 output_prefix = Path("-")
                 logger.info(

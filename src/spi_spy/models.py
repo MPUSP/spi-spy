@@ -61,11 +61,13 @@ class Candidate:
 @dataclass(frozen=True)
 class ScanResult:
     candidates: tuple[Candidate, ...]
+    alternative: tuple[Candidate, ...]
     parameters: dict[str, Any]
 
     def as_dict(self) -> dict[str, Any]:
         return {
             "candidates": [candidate.as_dict() for candidate in self.candidates],
+            "alternative": [candidate.as_dict() for candidate in self.alternative],
             "parameters": self.parameters,
         }
 
