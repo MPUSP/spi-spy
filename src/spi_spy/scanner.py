@@ -103,29 +103,26 @@ def _enclosed_features(
 def _protein_matches(
     profile: SPIProfile, features: list[Feature]
 ) -> tuple[list[str], list[str]]:
-    references = list(dict.fromkeys(profile.proteins + profile.homologs))
     feature_names: set[str] = set()
     for feature in features:
-        for value in (feature.name, feature.locus_tag, feature.product):
+        for value in (feature.name, feature.locus_tag):
             normalized = normalize_name(value)
             if normalized:
                 feature_names.add(normalized)
 
     matched: list[str] = []
     unmatched: list[str] = []
-    for reference in references:
-        reference_name = normalize_name(reference)
-        if reference_name and any(
-            reference_name == name
-            or (
-                len(reference_name) >= 4
-                and (reference_name in name or name in reference_name)
-            )
-            for name in feature_names
-        ):
-            matched.append(reference)
+    for reference in profile.proteins:
+        refs = [normalize_name(r) for r in reference]
+        ref_hit: str | None = None
+        for ref in refs:
+            if ref and ref in feature_names:
+                ref_hit = ref
+            break
+        if ref_hit:
+            matched.append(ref_hit)
         else:
-            unmatched.append(reference)
+            unmatched.append(refs[0])
     return matched, unmatched
 
 
@@ -192,64 +189,36 @@ def scan_genome(
                 ) / 2
                 gc_delta = candidate_gc - neighbor_gc
 
+                # determine length diff between candidate and profile
                 mid_length = None
                 if profile.length_min is not None and profile.length_max is not None:
                     mid_length = (profile.length_min + profile.length_max) / 2
-                length_ratio = length / mid_length if mid_length else None
+                length_ratio = length / mid_length if mid_length else 1.0
+                
+                # determine GC diff between candidate and profile
+                mid_gc = None
+                if profile.gc_min is not None and profile.gc_max is not None:
+                    mid_gc = (profile.gc_min + profile.gc_max) / 2
+                gc_ratio = candidate_gc / mid_gc if mid_gc else 1.0
 
                 enclosed = _enclosed_features(features, contig, start, end)
                 matched_genes, unmatched_genes = _protein_matches(profile, enclosed)
-                reference_count = len(set(profile.proteins + profile.homologs))
-                gene_recall = (
-                    len(matched_genes) / reference_count if reference_count else 0.0
-                )
-                gene_precision = len(matched_genes) / max(
-                    1, len(matched_genes) + len(enclosed)
-                )
+                gene_recall = len(matched_genes) / len(profile.proteins)
+                gene_precision = len(matched_genes) / max(1, len(enclosed))
 
-                evidence: dict[str, float] = {}
-                score = 0.0
-                if len(anchor_names) >= 2:
-                    evidence["two insertion/flanking anchors"] = 35.0
-                    score += 35.0
-                elif len(anchor_names) == 1:
-                    evidence["one insertion/flanking anchor"] = 20.0
-                    score += 20.0
-                if profile.length_min is not None and profile.length_max is not None:
-                    if profile.length_min <= length <= profile.length_max:
-                        evidence["length in profile range"] = 15.0
-                        score += 15.0
-                    elif (
-                        profile.length_min * (1 - length_tolerance)
-                        <= length
-                        <= profile.length_max * (1 + length_tolerance)
-                    ):
-                        evidence["length near profile range"] = 7.0
-                        score += 7.0
-                if (
-                    profile.gc_min is not None
-                    and profile.gc_max is not None
-                    and profile.gc_min <= candidate_gc <= profile.gc_max
-                ):
-                    evidence["GC in profile range"] = 15.0
-                    score += 15.0
-                if abs(gc_delta) >= 2.0:
-                    evidence["GC differs from neighboring region"] = 8.0
-                    score += 8.0
-                if reference_count:
-                    protein_recall = len(matched_genes) / reference_count
-                    if protein_recall >= 0.5:
-                        evidence["protein recall >= 50%"] = 25.0
-                        score += 25.0
-                    elif protein_recall > 0:
-                        evidence["partial protein match"] = 10.0
-                        score += 10.0
+                score: float = 0.0
+                score = (
+                    (1 - abs(1 - length_ratio))
+                    + (1 - abs(1 - gc_ratio))
+                    + gene_recall
+                    + gene_precision
+                ) / 4
 
-                if score >= 55 and (anchor_names or gene_recall >= 0.5):
+                if score >= 0.85 and (gene_recall >= 0.5):
                     confidence = "strong"
-                elif score >= 35:
+                elif score >= 0.65 and (gene_recall >= 0.25):
                     confidence = "moderate"
-                elif anchor_names or gene_recall > 0:
+                elif score >= 0.5 and gene_recall > 0:
                     confidence = "weak"
                 else:
                     confidence = "insufficient"
@@ -274,7 +243,7 @@ def scan_genome(
                     matched_genes=tuple(matched_genes),
                     unmatched_reference_genes=tuple(unmatched_genes),
                     gene_match_count=len(matched_genes),
-                    reference_gene_count=reference_count,
+                    reference_gene_count=len(profile.proteins),
                     gene_recall=round(gene_recall, 3),
                     gene_precision=round(gene_precision, 3),
                 )

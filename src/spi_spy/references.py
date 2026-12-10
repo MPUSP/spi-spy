@@ -71,14 +71,14 @@ def parse_profiles(reference_dir: Path) -> list[SPIProfile]:
     with s2.open("r", newline="", encoding="utf-8-sig") as handle:
         s2_rows = list(csv.DictReader(handle))
 
-    proteins: dict[str, list[str]] = {}
-    homologs: dict[str, list[str]] = {}
+    proteins: dict[str, list[list]] = {}
     for row in s2_rows:
         spi = row["SPI"].strip()
-        proteins.setdefault(spi, []).append(row["Protein"].strip())
-        homolog = row.get("Homolog protein", "").strip()
-        if homolog:
-            homologs.setdefault(spi, []).append(homolog)
+        prot_names = [row["Protein"].strip()]
+        homolog_names = row["Homolog protein"].strip().split(", ")
+        if homolog_names[0]:
+            prot_names += homolog_names
+        proteins.setdefault(spi, []).append(prot_names)
 
     profiles: list[SPIProfile] = []
     for row in s1_rows:
@@ -93,8 +93,7 @@ def parse_profiles(reference_dir: Path) -> list[SPIProfile]:
                 length_max=length_max,
                 gc_min=gc_min,
                 gc_max=gc_max,
-                proteins=tuple(sorted(set(proteins.get(spi, [])))),
-                homologs=tuple(sorted(set(homologs.get(spi, [])))),
+                proteins=proteins.get(spi, []),
                 species=row.get("Species", ""),
                 subspecies=row.get("Subspecies", ""),
                 serovars=row.get("Serovar", ""),
@@ -115,7 +114,6 @@ def _profile_to_dict(profile: SPIProfile) -> dict:
         "gc_min": profile.gc_min,
         "gc_max": profile.gc_max,
         "proteins": list(profile.proteins),
-        "homologs": list(profile.homologs),
         "species": profile.species,
         "subspecies": profile.subspecies,
         "serovars": profile.serovars,
@@ -134,8 +132,7 @@ def _dict_to_profile(data: dict) -> SPIProfile:
         length_max=data["length_max"],
         gc_min=data["gc_min"],
         gc_max=data["gc_max"],
-        proteins=tuple(data["proteins"]),
-        homologs=tuple(data["homologs"]),
+        proteins=data["proteins"],
         species=data["species"],
         subspecies=data["subspecies"],
         serovars=data["serovars"],

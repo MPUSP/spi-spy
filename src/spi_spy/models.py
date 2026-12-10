@@ -23,8 +23,7 @@ class SPIProfile:
     length_max: int | float | None
     gc_min: float | None
     gc_max: float | None
-    proteins: tuple[str, ...]
-    homologs: tuple[str, ...]
+    proteins: list[list[str]]
     species: str = ""
     subspecies: str = ""
     serovars: str = ""
