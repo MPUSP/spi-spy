@@ -1,15 +1,12 @@
 from __future__ import annotations
 
-from io import StringIO
 from pathlib import Path
+from urllib.parse import quote
 
-from BCBio import GFF
+import pyranges1 as pr
 from Bio import SeqIO
-from Bio.Seq import Seq
-from Bio.SeqFeature import FeatureLocation, SeqFeature
-from Bio.SeqRecord import SeqRecord
 
-from .models import Feature
+from .models import Feature, ScanResult
 
 
 def read_fasta(path: str) -> dict[str, str]:
@@ -25,92 +22,84 @@ def read_gff(path: str) -> tuple[list[Feature], dict[str, bool]]:
     features: list[Feature] = []
     circular: dict[str, bool] = {}
 
-    with open(path, "r") as gff_file:
-        default_sources = [
-            {"RefSeq": tp}
-            for tp in [
-                "tRNA",
-                "CDS",
-                "tmRNA",
-                "ncRNA",
-                "pseudogene",
-                "region",
-            ]
-        ]
-        gff_source_type = []
-        for i in default_sources:
-            gff_source_type += list(i.items())
-        limits = {"gff_source_type": gff_source_type}
-        for rec in GFF.parse(gff_file, limit_info=limits):
-            for feat in rec.features:
-                if feat.type == "region":
-                    circular[rec.id] = (
-                        feat.qualifiers.get("Is_circular", "")[0].lower() == "true"
-                    )
-                    continue
+    # import gff as pyranges1 object
+    gff = pr.read_gff3(path)
 
-                features.append(
-                    Feature(
-                        contig=rec.id,
-                        start=int(feat.location.start),
-                        end=int(feat.location.end),
-                        strand="+" if feat.location.strand == 1 else "-",
-                        feature_type=feat.type,
-                        name=feat.qualifiers.get("gene", [""])[0],
-                        locus_tag=feat.qualifiers.get("locus_tag", [""])[0],
-                        product=feat.qualifiers.get("product", [""])[0] or "",
-                    )
-                )
-        return features, circular
+    # filter only relevant source Feature types
+    gff_filtered = gff[
+        (gff.Source.isin(["RefSeq", "GenBank"]))
+        & (gff.Feature.isin(["CDS", "tRNA", "tmRNA", "ncRNA", "pseudogene", "region"]))
+    ]
 
-
-def write_gff(result, path=None) -> str:
-    contigs: dict[str, list] = {}
-    for candidate in result.candidates:
-        if candidate.contig not in contigs:
-            contigs[candidate.contig] = []
-        contigs[candidate.contig].append(candidate)
-
-    records = []
-    for contig_id, candidates in sorted(contigs.items()):
-        # Create a SeqRecord for this contig (without sequence data)
-        rec = SeqRecord(seq=Seq(""), id=contig_id, description="")
-
-        # Create features from candidates
-        features = []
-        for candidate in sorted(candidates, key=lambda c: c.start):
-            # Convert strand representation: '+' or '-' to 1 or -1
-            strand = 1 if candidate.strand == "+" else -1
-
-            # Build qualifiers with candidate information
-            qualifiers: dict[str, bool] = {}
-            for key, value in candidate.as_dict().items():
-                if key == "candidate_id":
-                    qualifiers["ID"] = value
-                    qualifiers["Name"] = value
-                else:
-                    qualifiers[key] = value
-
-            # Create the feature
-            feature = SeqFeature(
-                FeatureLocation(candidate.start, candidate.end, strand=strand),
-                type="SPI_candidate",
-                qualifiers=qualifiers,
+    for _, row in gff_filtered.iterrows():
+        if row.Feature == "region":
+            circular[row["Chromosome"]] = row["Is_circular"].lower() == "true"
+            continue
+        if row.Feature in ["CDS", "tmRNA", "ncRNA", "tRNA"]:
+            gene_name = (
+                row.gene if row.gene and type(row.gene) is str else row.locus_tag
             )
-            features.append(feature)
+        else:
+            gene_name = row.Name if row.Name and type(row.Name) is str else row.ID
 
-        rec.features = features
-        records.append(rec)
+        features.append(
+            Feature(
+                contig=row.Chromosome,
+                start=int(row.Start),
+                end=int(row.End),
+                strand=row.Strand,
+                feature_type=row.Feature,
+                name=gene_name,
+                locus_tag=row.locus_tag,
+                product=(
+                    row.get("product", "")
+                    if type(row.get("product", "")) is str
+                    else ""
+                ),
+            )
+        )
+    return features, circular
 
-    # Write to file or string
+
+def write_gff(result: ScanResult, path: str | Path | None = None) -> str:
+    rows = []
+    for candidate in sorted(result.candidates, key=lambda c: (c.contig, c.start)):
+        values = candidate.as_dict()
+        attributes = {"ID": values.pop("candidate_id"), "Name": candidate.candidate_id}
+        values.pop("source")
+        values.pop("score")
+        attributes.update(sorted(values.items()))
+
+        # PyRanges does not escape GFF3 attribute values itself.
+        encoded = []
+        for key, value in attributes.items():
+            items = value if isinstance(value, tuple) else (value,)
+            encoded.append(
+                f"{key}=" + ",".join(quote(str(item), safe=": /") for item in items)
+            )
+        rows.append(
+            {
+                "Chromosome": candidate.contig,
+                "Start": candidate.start - 1,
+                "End": candidate.end,
+                "Source": candidate.source,
+                "Feature": "SPI_candidate",
+                "Score": candidate.score,
+                "Strand": candidate.strand,
+                "Attributes": ";".join(encoded),
+            }
+        )
+
+    text = "##gff-version 3\n"
+    if rows:
+        body = pr.PyRanges(rows).to_gff3(map_cols={"attribute": "Attributes"})
+        if body is None:
+            raise RuntimeError("PyRanges did not return GFF3 text")
+        text += body
+
     if path is not None:
         path = Path(path).expanduser().resolve()
         path.parent.mkdir(parents=True, exist_ok=True)
-        with open(path, "w", encoding="utf-8") as handle:
-            GFF.write(records, handle)
+        path.write_text(text, encoding="utf-8")
         return str(path)
-    else:
-        # Write to string buffer
-        output = StringIO()
-        GFF.write(records, output)
-        return output.getvalue()
+    return text

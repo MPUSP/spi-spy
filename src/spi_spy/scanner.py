@@ -149,11 +149,11 @@ def scan_genome(
         )
 
     records = read_fasta(fasta)
-    logger.info(f"Parsed {len(records)} contigs from FASTA.")
+    logger.info(f"Imported {len(records)} contigs from FASTA.")
 
     features, circular = read_gff(gff)
     logger.info(
-        f"Parsed {len(features)} features from {len(circular)} regions from GFF."
+        f"Imported {len(features)} features from {len(circular)} regions from GFF."
     )
 
     circular_contigs = {k for k, v in circular.items() if v}
