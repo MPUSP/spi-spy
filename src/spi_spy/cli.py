@@ -53,7 +53,10 @@ def build_parser() -> argparse.ArgumentParser:
         help="Output prefix for TSV, JSON or GFF files",
     )
     scan.add_argument(
-        "--format", choices=["tsv", "json", "gff"], nargs="+", default=["tsv"]
+        "--format",
+        choices=["tsv", "json", "gff"],
+        nargs="+",
+        default=["tsv", "json", "gff"],
     )
     scan.add_argument("--top", type=int)
     scan.add_argument("--gc-window", type=int, default=100)
@@ -65,6 +68,11 @@ def build_parser() -> argparse.ArgumentParser:
         default="weak",
     )
     scan.add_argument("--include-fasta-only", action="store_true")
+    scan.add_argument(
+        "--plot",
+        action="store_true",
+        help="save an interactive HTML plot for each candidate (requires --output and --gff)",
+    )
     return parser
 
 
@@ -119,6 +127,12 @@ def main(argv: list[str] | None = None) -> int:
 
     parser = build_parser()
     args = parser.parse_args(argv)
+    if (
+        args.command == "scan"
+        and args.plot
+        and (args.output is None or args.gff is None)
+    ):
+        parser.error("--plot requires both --output and --gff")
 
     if args.command == "parse":
         try:
@@ -168,6 +182,14 @@ def main(argv: list[str] | None = None) -> int:
             else:
                 output_prefix = args.output.expanduser().resolve()
                 output_prefix.parent.mkdir(parents=True, exist_ok=True)
+
+            if args.plot:
+                from .plotting import plot_candidates
+
+                for path in plot_candidates(
+                    result.candidates, args.gff.expanduser().resolve(), output_prefix
+                ):
+                    logger.info(f"Saved candidate plot to {path}.")
 
             if not any(fmt in args.format for fmt in ("json", "tsv", "gff")):
                 logger.error(f"Unsupported format: {args.format}")

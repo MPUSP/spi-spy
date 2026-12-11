@@ -6,7 +6,7 @@
       "type": "debugpy",
       "request": "launch",
       "module": "spi_spy.cli",
-      "args": ["scan", "--fasta", "data/genomes/genomic.fna", "--gff", "data/genomes/genomic.gff", "--output", "tests/result"],
+      "args": ["scan", "--fasta", "data/genomes/genomic.fna", "--gff", "data/genomes/genomic.gff", "--output", "tests/result", "--plot"],
       "jinja": false,
       "justMyCode": true,
       "console": "integratedTerminal",

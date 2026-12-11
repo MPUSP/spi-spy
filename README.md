@@ -64,6 +64,14 @@ For output format, the user can specify any or all of:
 - `json` - JSON format
 - `gff` - GFF format (e.g. importable in gene browsers)
 
+GFF candidate coordinates are 1-based and inclusive, matching the reported
+candidate start and end.
+
+With `--plot`, each reported candidate also gets an interactive HTML plot of
+the candidate and all GFF features overlapping it or its 2,000 bp flanks.
+Plots use the [`Pyrangeyes`](https://github.com/pyranges/pyrangeyes) package to export interactive HTML plots in HTML format (`<output>.spi-001.html`). This option
+requires both `--gff` and `--output`; alternative candidates are not plotted.
+
 ### Confidence classes
 
 - **strong**: score >= 0.85 and gene recall >= 0.5
@@ -93,6 +101,7 @@ Scans a genome for SPI candidates.
 | `--length-tolerance`   | Tolerance for profile's minimum and maximum lengths.    | `0.20`                        |
 | `--minimum-confidence` | Minimum confidence, e.g. `insufficient`.                | `weak`                        |
 | `--include-fasta-only` | Flag accepted by the parser, but currently unused.      | Off                           |
+| `--plot`               | Save plots for each SPI; requires `--gff`/`--output`.   | Off                           |
 | `-h`, `--help`         | Show subcommand help and exit.                          | —                             |
 
 #### `spi-spy parse`
