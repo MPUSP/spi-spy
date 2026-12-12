@@ -2,6 +2,7 @@
 
 SPI-Spy is a computational tool for detection of _Salmonella_ Pathogenicity Islands (SPIs).
 
+[![Test](https://github.com/MPUSP/spi-spy/actions/workflows/testing.yml/badge.svg)](https://github.com/MPUSP/spi-spy/actions/workflows/testing.yml)
 ![GitHub last commit](https://img.shields.io/github/last-commit/MPUSP/spi-spy)
 
 ## Background
@@ -15,47 +16,47 @@ screening of known _Salmonella_ pathogenicity islands. It is based on the data c
 
 Input GFF records are converted to:
 
-- genes and their `Name`, `gene`, `locus_tag`, and `product`
-- tRNAs and their names/aliases
-- CDS features and their parent genes
-- contig and strand coordinates
+- single features (CDS, tRNAs, ncRNAs, pseudogenes)
+- each with their corresponding `Name`, `gene`, `locus_tag`, and `product` if available
+- contig and strand coordinate information
 
-GFF annotation is used to match gene names to known SPIs and their associated features.
+The GFF annotation is used to match gene names to known SPIs and their associated features.
 
 ### Detection by anchors
 
-For all currently known SPIs, the tool searches for candidate regions in the genome based on insertion-site features, flanking tRNAs, and homologous proteins.
+For all currently known SPIs, the tool searches for candidate regions in the genome based on insertion-site features including tRNAs and homologous proteins.
 
-Candidate anchors are searched in two ways:
+Candidate anchors are searched using the following approach:
 
 1. Search GFF for exact known insertion-site genes, tRNAs, or locus tags.
-2. Search GFF and FASTA-derived CDS names for exact or conservative homolog
-   matches to known SPI member proteins.
+2. Construct candidate intervals from matching anchor pairs, make a guess if just one anchor is found
+3. Filter intervals based on matching target criteria (length range, GC, range, enclosed virulence genes)
 
-An insertion site can produce a pair of flanking anchors, a single anchor, or
-an interval around an anchor if the second side is absent.
+### Detection by virulence genes
 
-### Detection by genome sequence
+SPI candidates are filtered and possibly refined by --among others-- the virulence genes that are located within their boundaries.
 
-For each contig:
+1. Virulence genes are matched by name, locus-tag or other aliases
+2. Virulence genes are matched by sequence embeddings (not yet implemented)
+3. The more complete the set of enclosed virulence factors is, the higher the score
 
-- GC content is calculated for candidate windows and their neighboring windows using a 100 bp interval (or custom length)
-- Intervals that fall within the reference size range are identified
-- Candidate intervals are expanded only when GFF boundaries provide a defensible gene start or end
-
-Candidate intervals will be clipped to contig boundaries. Circular contigs will
-be examined with wrap-around support.
+Overlapping candidates on the same contig are treated as redundant when their
+shared sequence covers at least 50% of the shorter interval. Candidates are
+selected greedily by the number of matching profile genes, with score as a
+tie-breaker; only candidates that overlap a selected candidate are removed.
+This applies across SPI profiles.
 
 ### Output
 
-For each candidate SPI, a number of features are reported.
+For each candidate SPI, a number of features is reported.
 
-- exact gene-name match count and fraction
-- S2 protein match count and fraction
-- homolog match count and fraction
+- SPI candidate length (absolute and percent of reference)
+- GC content of candidate interval and flanks
+- gene-name match count and fraction
 - unmatched SPI proteins
-- extra candidate genes
+- insertion anchors (e.g. typical tRNA sites)
 - quality metrics: precision and recall
+- combined score and confidence class
 
 For output format, the user can specify any or all of:
 
@@ -63,14 +64,55 @@ For output format, the user can specify any or all of:
 - `json` - JSON format
 - `gff` - GFF format (e.g. importable in gene browsers)
 
+GFF candidate coordinates are 1-based and inclusive, matching the reported
+candidate start and end.
+
+With `--plot`, each reported candidate also gets an interactive HTML plot of
+the candidate and all GFF features overlapping it or its 2,000 bp flanks.
+Plots use the [`Pyrangeyes`](https://github.com/pyranges/pyrangeyes) package to export interactive HTML plots in HTML format (`<output>.spi-001.html`). This option
+requires both `--gff` and `--output`; alternative candidates are not plotted.
+
 ### Confidence classes
 
-- **strong**: multiple independent evidence classes, especially anchors plus
-  a substantial protein match
-- **moderate**: anchoring or protein evidence plus size/GC support
-- **weak**: only size/GC or one partial evidence category
-- **insufficient**: FASTA-only evidence with no integration-site or protein
-  support
+- **strong**: score >= 0.85 and gene recall >= 0.5
+- **moderate**: score >= 0.65 and gene recall >= 0.25
+- **weak**: score >= 0.5 and gene recall > 0
+- **insufficient**: all other cases
+
+### All CLI parameters
+
+The SPI-Spy command-line interface (CLI) provides two subcommands. Use
+`spi-spy --help` or `spi-spy <subcommand> --help` to display help.
+
+#### `spi-spy scan`
+
+Scans a genome for SPI candidates.
+
+| Parameter              | Description                                             | Default                       |
+| ---------------------- | ------------------------------------------------------- | ----------------------------- |
+| `--fasta`              | Input genome FASTA file. Required.                      | None                          |
+| `--gff`                | Input GFF3/GFF annotation.                              | None                          |
+| `--profiles`           | Parsed SPI profiles JSON file.                          | `data/profiles/profiles.json` |
+| `--output`             | Output file prefix; Extensions are added automatically. | Standard output               |
+| `--format`             | One or more output formats: `tsv`, `json`, `gff`.       | `tsv`                         |
+| `--top`                | Maximum number of candidates to report.                 | No limit                      |
+| `--gc-window`          | Accepted by the parser, but currently unused.           | `100`                         |
+| `--neighbor-window`    | Length of flanking regions for GC calculation.          | `5000`                        |
+| `--length-tolerance`   | Tolerance for profile's minimum and maximum lengths.    | `0.20`                        |
+| `--minimum-confidence` | Minimum confidence, e.g. `insufficient`.                | `weak`                        |
+| `--include-fasta-only` | Flag accepted by the parser, but currently unused.      | Off                           |
+| `--plot`               | Save plots for each SPI; requires `--gff`/`--output`.   | Off                           |
+| `-h`, `--help`         | Show subcommand help and exit.                          | —                             |
+
+#### `spi-spy parse`
+
+Parses the [Sia et al., 2025](https://www.sciencedirect.com/science/article/pii/S0966842X25000381) reference tables to construct SPI profiles.
+
+| Parameter         | Description                           | Default                       |
+| ----------------- | ------------------------------------- | ----------------------------- |
+| `--reference-dir` | Directory containing SPI CSV tables.  | `data/tables`                 |
+| `--output`        | Path to save parsed profiles as JSON. | `data/profiles/profiles.json` |
+| `-h`, `--help`    | Show subcommand help and exit.        | —                             |
 
 ## Structure
 

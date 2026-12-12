@@ -4,7 +4,9 @@ dependencies = [
     "pandas>=2.0",
     "ruff>=0.17.6,<0.18",
     "biopython>=1.88,<2",
-    "bcbio-gff>=0.7.1,<0.8"
+    "pytest>=9.2.0,<10",
+    "pyranges1>=1.5.1,<2",
+    "pyrangeyes[plotly,matplotlib]>=0.4.1,<0.5",
 ]
 name = "spi-spy"
 requires-python = ">= 3.11"
@@ -35,4 +37,4 @@ check = { cmd = "ruff check src tests" }
 format = { cmd = "ruff format --diff src tests" }
 tests = { cmd = "pytest tests" }
 parse = { cmd = "spi-spy parse --reference-dir data/tables --output data/profiles/profiles.json" }
-scan = { cmd = "spi-spy scan --fasta data/genomes/genomic.fna --gff data/genomes/genomic.gff --format gff tsv json --output tests/result" }
+scan = { cmd = "spi-spy scan --fasta data/genomes/genomic.fna --gff data/genomes/genomic.gff --format gff tsv json --output tests/result --plot" }

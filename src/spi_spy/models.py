@@ -1,4 +1,5 @@
-from dataclasses import asdict, dataclass, field
+from dataclasses import asdict, dataclass
+from re import sub
 from typing import Any
 
 
@@ -17,13 +18,12 @@ class Feature:
 @dataclass(frozen=True)
 class SPIProfile:
     spi: str
-    insertion_sites: tuple[str, ...]
+    insertion_sites: dict[str, list[str]]
     length_min: int | float | None
     length_max: int | float | None
     gc_min: float | None
     gc_max: float | None
-    proteins: tuple[str, ...]
-    homologs: tuple[str, ...]
+    proteins: list[list[str]]
     species: str = ""
     subspecies: str = ""
     serovars: str = ""
@@ -46,14 +46,12 @@ class Candidate:
     gc_delta: float
     length_ratio: float | None
     insertion_site_matches: tuple[str, ...]
-    flanking_trna_matches: tuple[str, ...]
     matched_genes: tuple[str, ...]
     unmatched_reference_genes: tuple[str, ...]
     gene_match_count: int
     reference_gene_count: int
     gene_recall: float
     gene_precision: float
-    rule_evidence: dict[str, float] = field(default_factory=dict)
     source: str = "rule"
 
     def as_dict(self) -> dict[str, Any]:
@@ -63,19 +61,17 @@ class Candidate:
 @dataclass(frozen=True)
 class ScanResult:
     candidates: tuple[Candidate, ...]
+    alternative: tuple[Candidate, ...]
     parameters: dict[str, Any]
-    warnings: tuple[str, ...] = ()
 
     def as_dict(self) -> dict[str, Any]:
         return {
             "candidates": [candidate.as_dict() for candidate in self.candidates],
+            "alternative": [candidate.as_dict() for candidate in self.alternative],
             "parameters": self.parameters,
-            "warnings": list(self.warnings),
         }
 
 
 def normalize_name(value: str) -> str:
-    import re
-
-    value = re.sub(r"\([^)]*\)", " ", value.lower())
-    return re.sub(r"[^a-z0-9]+", "", value)
+    value = sub(r"\([^)]*\)", " ", value.lower())
+    return sub(r"[^a-z0-9]+", "", value)

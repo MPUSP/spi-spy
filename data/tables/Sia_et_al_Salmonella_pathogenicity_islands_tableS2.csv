@@ -1,0 +1,568 @@
+SPI,Protein,Homolog protein,Localisation,Genbank Function,Function,Group,"Detected in all respective SPIs",Reference
+SPI-1,YgbA,,Cytoplasm,nitrous oxide-stimulated promoter family protein,Encodes an HP required for growth during nitrosative stress,Unclassified,,[S47-S50]
+SPI-1,SitA,,Inner membrane,fur regulated Salmonella iron/manganese ABC transporter substrate-binDing protein,Mn2+/Fe2+ transporter,Transporter,,[S47-S51]
+SPI-1,SitB,,Inner membrane,fur regulated Salmonella iron/manganese ABC transporter substrate-binDing protein,Mn2+/Fe2+ transporter,Transporter,,[S47-S52]
+SPI-1,SitC,,Inner membrane,fur regulated Salmonella iron/manganese ABC transporter substrate-binDing protein,Mn2+/Fe2+ transporter,Transporter,,[S47-S52]
+SPI-1,SitD,,Inner membrane,fur regulated Salmonella iron/manganese ABC transporter substrate-binDing protein,Mn2+/Fe2+ transporter,Transporter,,[S47-S52]
+SPI-1,AvrA,YopJ,Cytoplasm,T3SS effector protein,Anti-inflammatory effector that promotes and control the infLux of polymorphonuclear neutrophils,T3SSSPI-1 invasin effector,,"[S48, S49, S52, S53]"
+SPI-1,SprB,,Cytoplasm,AraC-family invasion transcriptional regulator,Regulates gene expression and binds HilD and SiiA,Regulator,,"[S48, S49, S52, S54, S55]"
+SPI-1,HilC,SirC,Cytoplasm,AraC-family invasion transcriptional regulator,Positively regulates HilA expression,Regulator,,"[S48-S50, S52, S55]"
+SPI-1,OrgC,,Cytoplasm,T3SS effector protein,Represses SPI-1 virulence genes and has been thought to associated with the expression of HilA,Unclassified,,"[S49, S52, S56, S57]"
+SPI-1,OrgB,SctL,Cytoplasm,T3SS effector protein for flagellar biosynthesis and oxygen-regulated invasion,"Forms part of the sorting platform ATPase compLex, which dictates the sequence in which the effector proteins are secreted into the host cell",T3SSSPI-1 core component,,"[S48, S49, S52, S57]"
+SPI-1,OrgA,SctK,Cytoplasm,oxygen-regulated invasion protein,"Forms part of the sorting platform within the cytoplasmic compLex, which dictates the sequence in which the effector proteins are secreted into the host cell",T3SSSPI-1 core component,,"[S48, S49, S52, S57]"
+SPI-1,PrgK,SctJ,Inner membrane,cell invasion protein,"Forms the lower inner ring, which is part of main component of the base",T3SSSPI-1 core component,,"[S48, S49, S52, S58-S60]"
+SPI-1,PrgJ,SctI,Inner/Outer membrane,T3SS inner rod protein for invasion,"Forms an inner rod that anchors the needle compLex, which is part of main component of the base and serves as a channel between the bacterial cytoplasm and host cell membrane.",T3SSSPI-1 core component,,"[S48, S49, S52, S58]"
+SPI-1,PrgI,"YscF, SctF",Inner/Outer membrane,T3SS needle filament protein PrgI,"Together with SipD, forms a channel that facilitates the release of substrate effector proteins from the needle tip to the host cell.",T3SSSPI-1 core component,,"[S48, S49, S52, S61]"
+SPI-1,PrgH,"EprH, SctD",Inner membrane,T3SS for cell invasion,"Forms the outer lower ring of T3SS-1, which is part of main component of the base",T3SSSPI-1 core component,,"[S48, S49, S52, S58-S60]"
+SPI-1,HilD,,Cytoplasm,AraC-family invasion transcriptional regulator,Positively regulates HilA expression,Regulator,,"[S48-S50, S55]"
+SPI-1,HilA,,Cytoplasm,T3SS transcriptional activator and invasion protein regulator,"Activates and regulates transrcRiption genes, such as sprB, invF and sicA",Regulator,,[S48-S50]
+SPI-1,IagB,HilB,Outer membrane,T3SS for cell invasion,Facilitates the needle compLex progress through the peptidoglycan layer,Unclassified,,"[S49, S62]"
+SPI-1,SptP,StpA,Cytoplasm,T3SS GTPase-activating protein,Disrupts the actin cytoskeleton of the bacterial cell and mediates host cytoskeleton recovery postinfection.,T3SSSPI-1 invasin effector,,"[S48, S49, S63]"
+SPI-1,SicP,,Cytoplasm,Chaperone (associated with virulence),Chaperone protein for SptP,Chaperone,,"[S48, S49]"
+SPI-1,IacP,,Cytoplasm,acyl carrier protein,"Regulates the translocation of T3SS-1 effectors, and promotes the expression of SopB, SopA and SopD.",Regulator,,"[S49, S64]"
+SPI-1,SipA,SspA,Cytoplasm,T3SS cell invasion protein,Promotes and controls the infLux of polymorphonuclear neutrophils.,T3SSSPI-1 invasin effector,,"[S48, S49, S53]"
+SPI-1,SipD,SctA,Inner/Outer membrane,T3SS cell invasion protein,A translocon that acts together with PrgI to form a channel that facilitates the release of substrate effector proteins from the needle tip to the host cell.,Translocon,,"[S48, S49, S52, S61]"
+SPI-1,SipC,SctB,Inner/Outer membrane,T3SS cell invasion protein,Translocon that facilitates the extension of the channel formed by sipD between Salmonella and the host cell.,Translocon,,"[S49, S52, S65]"
+SPI-1,SipB,SctE,Inner/Outer membrane,T3SS cell invasion protein,Translocon that facilitates the extension of the channel formed by sipD between Salmonella and the host cell.,Translocon,,"[S49, S52, S65]"
+SPI-1,SpaT,SicA,Cytoplasm,T3SS surface presentation of antigens associated with virulence,"Chaperone protein that forms a compLex with invF to timely control the expression SopB, SptP, SopE, SopE2 and STM1239.",Chaperone,,"[S49, S66]"
+SPI-1,SpaS,SctU,Inner membrane,T3SS surface presentation of antigens associated with virulence,Forms the export apparatus at the structural base of the needle compLex. Required for the secretion of SsaI,T3SSSPI-1 core component,,"[S48, S49, S52, S60, S67, S68]"
+SPI-1,SpaR,SctT,Inner membrane,T3SS surface presentation of antigens associated with virulence,Forms the export apparatus at the structural base of the needle compLex,T3SSSPI-1 core component,,"[S48, S49, S52, S60, S67, S68]"
+SPI-1,SpaQ,SctS,Inner membrane,T3SS surface presentation of antigens associated with virulence,Forms the export apparatus at the structural base of the needle compLex,T3SSSPI-1 core component,,"[S48, S49, S52, S60, S67, S68]"
+SPI-1,SpaP,SctR,Inner membrane,T3SS surface presentation of antigens associated with virulence,Forms the export apparatus at the structural base of the needle compLex,T3SSSPI-1 core component,,"[S48, S49, S52, S60, S67, S68]"
+SPI-1,SpaO,SctQ,Cytoplasm,T3SS surface presentation of antigens protein (associated with type III secretion and virulence),Forms the C ring compLex,T3SSSPI-1 core component,,"[S48, S49, S57]"
+SPI-1,SpaN,"InvJ, SctP",Cytoplasm,T3SS surface presentation of antigens associated with virulence,Controls the length of the needle compLex.,T3SSSPI-1 core component,,"[S48, S49, S52, S69]"
+SPI-1,SpaM,"InvI, SctO",Cytoplasm,T3SS surface presentation of antigens associated with virulence,"Forms part of the sorting platform ATPase compLex, which dictates the sequence in which the effector proteins are secreted into the host cell",T3SSSPI-1 core component,,"[S48, S49, S52, S69]"
+SPI-1,SpaL,"InvC, SctN",Cytoplasm,T3SS surface presentation of antigens associated with virulence,"Forms part of the sorting platform ATPase compLex, which dictates the sequence in which the effector proteins are secreted into the host cell",T3SSSPI-1 core component,,"[S49, S52, S57, S67, S70]"
+SPI-1,SpaK,"InvB, BsaR",Cytoplasm,T3SS surface presentation of antigens associated with virulence,"Chaperone protein for SopA, which stimulates an inflammatory response in the intestine",Chaperone,,"[S48, S49]"
+SPI-1,InvA,SctV,Inner membrane,T3SS invasion protein,Forms the export apparatus at the structural base of the needle compLex,T3SSSPI-1 core component,,"[S48, S49, S52, S60, S67, S68]"
+SPI-1,InvE,SctW,Cytoplasm,T3SS gatekeeper invasion protein,"Forms part of the sorting platform ATPase compLex, which dictates the sequence in which the effector proteins are secreted into the host cell. Faciliates the translocation of effector proteins into host cells",T3SSSPI-1 core component,,"[S52, S71]"
+SPI-1,InvG,SctC,Outer membrane,T3SS invasion protein,"Forms the upper ring of T3SS-1, which is part of main component of the base, and facilitates the secretion T3SS-1 proteins",T3SSSPI-1 core component,,"[S48, S49, S59]"
+SPI-1,InvF,,Cytoplasm,AraC family transcriptional regulator invasion protein,"Together with SicA, acts to timely control and activate the expression SopB, SptP, SopE, SopE2 and STM1239.",Regulator,,"[S49, S66]"
+SPI-1,InvH,,Outer membrane,T3SS invasion lipoprotein,Required for Salmonella attachment to host cell and localisation of invG,T3SSSPI-1 core component,,"[S49, S72]"
+SPI-2,Orf48,PuuP,Unknown,APC family permease,Unknown function,Unclassified,,"[S73, S74]"
+SPI-2,Orf32 (hydrolase),laaA,Unknown,proline iminopeptidase-family hydrolase,Unknown function,Unclassified,,"[S73, S74]"
+SPI-2,Orf245 (glutamine amidoTransferase),,Cytoplasm,glutamine amidotransferase,Unknown function,Unclassified,,"[S73, S74]"
+SPI-2,Orf408 (deoR),"RbsK, PfkB",Unknown,PfkB family carbohydrate kinase,Unknown function,Unclassified,,"[S73, S74]"
+SPI-2,TtrA,,Cytoplasm,Tetrathionate reductase subunit A precursor,Required for tetrathionate respIration. Forms part of the ttr cluSter.,Bacterial fitness,,"[S75, S76]"
+SPI-2,TtrB,,Cytoplasm,"tetrathionate reductase compLex, subunit B",Required for tetrathionate respIration. Forms part of the ttr cluSter.,Bacterial fitness,,"[S75, S76]"
+SPI-2,TtrC,,Cytoplasm,"tetrathionate reductase compLex, subunit C",Required for tetrathionate respIration; Anchors ttrA and ttrB to the peRiplasm. Forms part of the ttr cluSter.,Bacterial fitness,,"[S75, S76]"
+SPI-2,TtrR,,Cytoplasm,tetrathionate reductase compLex: response regulator,Forms a two-component regulatory syStem with ttrS required for the transcription of the ttrBCA operon. Forms part of the ttr cluSter.,Bacterial fitness,,"[S75, S76]"
+SPI-2,TtrS,FixL,Cytoplasm,Tetrathionate sensor histiDine kinase,Forms a two-component regulatory syStem with ttrR required for the transcription of the ttrBCA operon. Forms part of the ttr cluSter.,Bacterial fitness,,"[S75, S76]"
+SPI-2,FumD,"YdhZ, Orf70",Unknown,fumarate hydratase,Unknown function,Unclassified,,[S74]
+SPI-2,MlrB,"Orf319, YbgA",Cytoplasm,transcriptional regulator,Intramacrophage proliferation,Unclassified,,[S77]
+SPI-2,Orf242 (merR family),YcgE,Unknown,HTH-type transcriptional regulator,Unknown function,Unclassified,,[S74]
+SPI-2,SsrB,,Cytoplasm,two component system response regulator: transcriptional activator,Forms a two-component regulatory syStem with ssrA that mediates Salmonella survival and replication.,Regulator/Intracellular survival,,"[S78, S79]"
+SPI-2,SsrA,SpiR,Cytoplasm,hybrid sensor histiDine kinase/response regulator,Forms a two-component regulatory syStem with ssrA that mediates Salmonella survival and replication.,Regulator/Intracellular survival,,"[S78, S79]"
+SPI-2,SsaB,"SpiC, SctW",Cytoplasm,T3SS chaperone protein,"Forms part of the sorting platform ATPase compLex, which dictates the sequence in which the effector proteins are secreted into the host cell",T3SSSPI-2 core component,,[S79-S81]
+SPI-2,SsaC,SctC,Outer membrane,SPI-2 type III secretion system protein,"Forms the upper ring of T3SS-2, which is part of main component of the base, and facilitates the secretion T3SS-2 proteins",T3SSSPI-2 core component,,[S79-S83]
+SPI-2,SsaD,SctD,Inner membrane,EscD/YscD/HrpQ family T3SS inner membrane ring protein,"Forms the outer lower ring of T3SS-2, which is part of main component of the base",T3SSSPI-2 core component,,"[S79, S81, S82]"
+SPI-2,SsaE,,Cytoplasm,EscE/YscE/SsaE family T3SS needle protein co-chaperone,Chaperone,Chaperone,,"[S79, S84]"
+SPI-2,SseA,,Cytoplasm,T3SS chaperone,Chaperone protein that stabilise and faciliates the secretion of translocon proteins,Chaperone,,"[S79, S85, S86]"
+SPI-2,SseB,SctA,Inner/Outer membrane,T3SS translocon protein,Filament protein. Required for the translocation of effetctor proteins across the membrane,Translocon,,"[S79, S87, S88]"
+SPI-2,SscA,,Cytoplasm,CesD/SycD/LcrH family type III secretion system chaperone,Chaperone protein that stabilise and faciliates the secretion of translocon proteins,Chaperone,,"[S79, S84, S86]"
+SPI-2,SseC,SctE,Inner/Outer membrane,T3SS translocon protein,Required for the translocation of effetctor proteins across the membrane,Translocon,,"[S79, S81, S87, S89]"
+SPI-2,SseD,SctB,Inner/Outer membrane,T3SS translocon protein,Required for the translocation of effetctor proteins across the membrane,Translocon,,"[S79, S81, S87, S89]"
+SPI-2,SseE,,Cytoplasm,secretion system effector,Unknown function,T3SSSPI-2 invasin effector,,"[S79, S90, S91]"
+SPI-2,SscB,,Cytoplasm,SycD/LcrH family type III secretion system chaperone,"Chaperone protein that stabilise and faciliates the secretion of translocon proteins, such as SseF",Chaperone,,"[S79, S84, S92]"
+SPI-2,SseF,,Cytoplasm,secretion system effector,Facilitates intracellular replication and acts as gatekeeper,T3SSSPI-2 invasin effector,,"[S79, S84, S92]"
+SPI-2,SseG,,Cytoplasm,putative pathogenicity island effector protein,"Facilitates the secretion T3SS-2 proteins, acts as gatekeeper. ",T3SSSPI-2 invasin effector,,"[S79, S90]"
+SPI-2,SsaG,SctF,Inner/outer membrane,type III secretion system needle filament subunit,Needle protein. Required for SsaI secretion,T3SSSPI-2 core component,,"[S79, S81, S88]"
+SPI-2,SsaH,"EscG, YscG",Cytoplasm,EscG/YscG/SsaH family type III secretion system needle protein co-chaperone,Needle protein. Required for SsaI secretion,T3SSSPI-2 core component,,"[S79, S88]"
+SPI-2,SsaI,"EscI, YscI, HrpB, SctI",Inner/outer membrane,EscI/YscI/HrpB family type III secretion system inner rod protein,"Forms an inner rod that anchors the needle compLex, which is part of main component of the base. Plays a role in filament formation",T3SSSPI-2 core component,,"[S79, S81, S88, S93]"
+SPI-2,SsaJ,SctJ,Inner membrane,EscJ/YscJ/HrcJ family type III secretion inner membrane ring protein,"Forms the lower inner ring, which is part of main component of the base. Exhibits enzymatic activity and works in conjunction with sifA to regulate  endosomal compartments",T3SSSPI-2 core component,,"[S79, S81, S82, S94]"
+SPI-2,SsaK,"YscL, FliH, SctL",Cytoplasm,T3SS apparatus protein,"Forms part of the sorting platform ATPase compLex, which dictates the sequence in which the effector proteins are secreted into the host cell",T3SSSPI-2 core component,,"[S79, S81, S82, S84]"
+SPI-2,SsaL,SctW,Cytoplasm,T3SS apparatus protein,"Forms part of the sorting platform ATPase compLex, which dictates the sequence in which the effector proteins are secreted into the host cell. Facilitates the secretion T3SS-2 proteins, acts as gatekeeper",T3SSSPI-2 core component,,"[S79, S81, S84, S86]"
+SPI-2,SsaM,SctW,Cytoplasm,T3SS apparatus protein,"Forms part of the sorting platform ATPase compLex, which dictates the sequence in which the effector proteins are secreted into the host cell. Facilitates the secretion T3SS-2 proteins, acts as gatekeeper",T3SSSPI-2 core component,,"[S79, S81, S86]"
+SPI-2,SsaV,SctV,Inner membrane,T3SS apparatus protein,Forms the export apparatus at the structural base of the needle compLex. Required for the translocation of effetctor proteins across the membrane and effector protein secretion,T3SSSPI-2 core component,,"[S79, S81, S82, S89]"
+SPI-2,SsaN,"InvC, YscN, EscN, SctN",Cytoplasm,EscN/YscN/HrcN family type III secretion system ATPase,"Forms part of the sorting platform ATPase compLex, which dictates the sequence in which the effector proteins are secreted into the host cell; Facilitates effector translocation efficiency",T3SSSPI-2 core component,,"[S79, S81, S82, S84, S95]"
+SPI-2,SsaO,SctO,Cytoplasm,T3SS apparatus protein,"Forms part of the sorting platform ATPase compLex, which dictates the sequence in which the effector proteins are secreted into the host cell",T3SSSPI-2 core component,,"[S79, S81]"
+SPI-2,SsaP,"YscP, SctP",Cytoplasm,SPI-2 type III secretion system apparatus protein,Controls the length of the needle compLex. Required for the secretion of SsaI and substrate switch to SseB,T3SSSPI-2 core component,,"[S79, S81, S88]"
+SPI-2,SsaQ,"YscQ, FliN, SctQ",Cytoplasm,SPI-2 type III secretion system cytoplasmic ring protein,Forms the C ring compLex,T3SSSPI-2 core component,,"[S79, S81, S82, S84]"
+SPI-2,SsaR,SctR,Inner membrane,T3SS export apparatus protein,Forms the export apparatus at the structural base of the needle compLex,T3SSSPI-2 core component,,"[S79, S81, S82, S90]"
+SPI-2,SsaS,"FliQ, SctS",Inner membrane,T3SS apparatus protein,Forms the export apparatus at the structural base of the needle compLex,T3SSSPI-2 core component,,"[S79, S81, S82]"
+SPI-2,SsaT,"FliR, SctT",Inner membrane,T3SS system apparatus protein,Forms the export apparatus at the structural base of the needle compLex,T3SSSPI-2 core component,,"[S79, S81, S82, S89]"
+SPI-2,SsaU,SctU,Inner membrane,EscU/YscU/HrcU family type III secretion system export apparatus switch protein,Forms the export apparatus at the structural base of the needle compLex. Required for the secretion of SsaI,T3SSSPI-2 core component,,"[S79, S81, S82]"
+SPI-3,STM3752,,Cytoplasm,Hypothetical protein,Unknown function,Unclassified,,"[S50, S96]"
+SPI-3,SugR,,Cytoplasm,ATP binDing protein,Encodes a putative ATP binDing protein,Unclassified,,"[S16, S50, S96]"
+SPI-3,DUF4942,,Cytoplasm,DUF4942 domain-containing protein,Unknown function,Unclassified,,"[S50, S96]"
+SPI-3,RhuM,,Cytoplasm,putative cytoplasmic protein,Involved in syStemic dissemination,Unclassified,,"[S16, S50, S96, S97]"
+SPI-3,EcpD,,Cytoplasm,fimbrial chaperone,Putative pilin chaperone,Chaperone,,"[S50, S96, S98]"
+SPI-3,RmbA,,Cytoplasm,helix-turn-helix transcriptional regulator,Involved in intestinal colonisation,Colonisation,,"[S16, S50, S96, S99]"
+SPI-3,MisL,,Cytoplasm,Intestinal colonization autotransporter adhesin MisL,Autotransporter Type 5 Secretion SyStem (T5SS) protein involved in intestinal colonisation by binDing to fibronectin,Adhesin/Colonisation,,"[S16, S50, S96, S100, S101]"
+SPI-3,FidL,YqeJ,Inner membrane,hypothetical protein,Unknown function,Unclassified,,"[S16, S50, S96]"
+SPI-3,MarT,,Cytoplasm,transcriptional regulator,Encodes a regulatory protein,Regulator,,"[S16, S50, S96]"
+SPI-3,SlsA,YcaC,Inner membrane,isochorismatase family protein,Involved in intestinal colonisation,Colonisation,,"[S16, S50, S96, S99]"
+SPI-3,CigR,,Cytoplasm,anti-virulence regulatory inner membrane protein CigR,Involved in biofilm formation,Unclassified,,"[S16, S50, S96, S102]"
+SPI-3,MgtU,,Inner membrane,magnesium transporter protection protein,"Together with MgtR, stabilises MgtB and prevents proteolysis.",Transporter/Intracellular survival,,"[S50, S96, S103]"
+SPI-3,MgtR,,Inner membrane,protein MgtR,"Together with MgtU, stabilises MgtB and prevents proteolysis. Binds MgtC",Transporter/Intracellular survival,,"[S50, S96, S103]"
+SPI-3,MgtB,,Inner membrane,"Mg2+ transport ATPase, P-type",Forms an operon with mgtB and encodes an Mg+2 transporter required for intramacrophage proliferation.,Intracellular survival,,"[S16, S50, S96, S104]"
+SPI-3,MgtC,,Inner membrane,Mg2+ transport protein,Forms an operon with mgtB and encodes an Mg+2 transporter required for intramacrophage proliferation.,Intracellular survival,,"[S16, S50, S96]"
+SPI-4,SiiA,MotB,Inner membrane,SPI-4 type I secretion system auxiliary protein SiiA,"Translocates proteins across the inner membrane, mediates host cell adhesion, and enhances invasion of cells",Translocon/Invasin,,"[S96, S105-S108]"
+SPI-4,SiiB,"MotA, TolQ, ExbB",Inner membrane,MotA/TolQ/ExbB proton channel family protein,"Translocates proteins across the inner membrane, mediates host cell adhesion, and enhances invasion of cells",Translocon/Invasin,,"[S96, S105-S109]"
+SPI-4,SiiC,TolC,Outer membrane,TolC family protein,"Outer membrane protein that encodes T1SS, which secretes siiE",T1SSSPI-4 core component,,"[S96, S105-S109]"
+SPI-4,SiiD,,Inner/Outer membrane,HlyD family type I secretion peRiplasmic adaptor subunit,"PeRiplasmic adapter protein that encodes T1SS, which secretes siiE",T1SSSPI-4 core component,,"[S96, S105-S109]"
+SPI-4,SiiE,,Cytoplasm,"T1SS secreted agglutinin RTX, Ig-like domain repeat",Giant non-fimbrial adhesin that facilitates bacterial adhesion to host cells,T1SSSPI-4 adhesin effector,,"[S96, S105-S109]"
+SPI-4,SiiF,,Inner membrane,T1SS peptidase domain-containing ABC transporter,"ATPase that encodes T1SS components, which secretes siiE",T1SSSPI-4 core component,,"[S96, S105-S109]"
+SPI-5,PipA,"GogA, GtgA",Cytoplasm,T3SS effector protease ,Independent effector that functions as zinc metalloproteases,Immunity protein,,"[S96, S110, S111]"
+SPI-5,PipB,,Cytoplasm,Secreted effector protein PipB,"Under control of ssrAB, encodes a translocated T3SS independent effector of in SPI-2, promoting intramacrophage survival",Immunity protein/Intracellular survival,,"[S96, S111, S112]"
+SPI-5,STM1089,,Inner membrane,Membrane protein,Unknown function,Unclassified,,[S96]
+SPI-5,PipC,SigE,Cytoplasm,Cell invasion chaperone protein,Chaperone protein that stabilises sopB,Immunity protein/Chaperone,,"[S96, S113]"
+SPI-5,SopB,SigD,Cytoplasm,T3SS effector inositol phosphate phosphatase,Independent effector. Inositol phosphate phosphatase that mediates virulence by promoting membrane ruffling and invasion,Immunity protein/Invasion,,"[S96, S111, S114]"
+SPI-5,YlcI,"ynfO, OrfX",Unknown,Hypothetical protein,Unknown function,Unclassified,,"[S96, S115]"
+SPI-5,STM1093,,Cytoplasm,Hypothetical protein,Unknown function,Unclassified,,[S96]
+SPI-5,PipD,,Cytoplasm,C69 family dipeptidase,Independent effector that encodes a cySteine protease homolog that is involved in inflammatory entiritis and essential for long term infection,Immunity protein,,"[S96, S111, S116]"
+SPI-6,SciA,"TssA, ImpA",Inner membrane,T6SS protein,Forms the baseplate compLex of T6SS. Part with sci cluSter and is associated with virulence,T6SSSPI-6 core component,,"[S50, S117-S119]"
+SPI-6,SciB,"TssG, ImpH, VasB, EvpA",Inner/Outer membrane,T6SS baseplate subunit,"Forms the baseplate compLex of T6SS with TssE, TssF, TssK and TssI (VgrG)",T6SSSPI-6 core component,,[S118-S121]
+SPI-6,SciC,"TssF, ImpG, VasA, EvpF",Inner/Outer membrane,T6SS baseplate subunit,"Forms the baseplate compLex of T6SS with TssE, TssG, TssK and TssI (VgrG)",T6SSSPI-6 core component,,[S118-S122]
+SPI-6,SciD,"TssE, EvpE",Inner/Outer membrane,T6SS baseplate subunit,"Forms the baseplate compLex of T6SS with TssF, TssG, TssK and TssI (VgrG)",T6SSSPI-6 core component,,[S118-S121]
+SPI-6,SciE,"ImpE, TagJ",Cytoplasm,putative cytoplasmic protein,Forms part of the Sci cluSter and is associated with virulence,T6SSSPI-6 core component,,"[S50, S118-S120]"
+SPI-6,SciF,TagK,Cytoplasm,T6SS-associated protein TagK,Forms part of the Sci cluSter and is associated with replication and virulence,T6SSSPI-6 core component,,"[S50, S118, S119]"
+SPI-6,SciG,"TssH, ClpV, ClpB, EvpG",Cytoplasm,putative ATPase with chaperone activity,Chaperone ATPase that depolymerises the sheath,Chaperone,,"[S118, S119, S122-S124]"
+SPI-6,SciH,"TssB, ImpB, EvpA, VipA",Inner membrane,T6SS contractile sheath small subunit,Forms the tail tube/contractile sheath-like arrangement in T6SS,T6SSSPI-6 core component,,[S118-S121]
+SPI-6,SciI,"TssC, ImpC/D, EvpB, VipB",Inner membrane,T6SS contractile sheath large subunit,Forms the tail tube/contractile sheath-like arrangement in T6SS,T6SSSPI-6 core component,,[S118-S122]
+SPI-6,BPSL0067,Tae2,Cytoplasm,BPSL0067 family protein,"Peptidoglycan hydrolase that positively regulates HilA, HilC or HilD. Targets the peptidoglycan cell wall of the target cell.",T6SSSPI-6 invasin effector,,"[S48, S119, S125]"
+SPI-6,SciJ,Tai2,Inner/Outer membrane,STY0301 family protein; putative cytoplasmic protein,Hypthetical protein that forms part of the Sci cluSter. Targets the peptidoglycan cell wall of the target cell.,T6SSSPI-6 immunity protein,,"[S119, S126]"
+SPI-6,SciK,"TssD-1, Hcp-1",Inner/Outer membrane,T6SS tube protein Hcp,Forms the inner tube of the T6SS. Promotes antiprokaryotic activity.,T6SSSPI-6 core component,,"[S118, S119, S122, S123, S127, S128]                                                                                                                                "
+SPI-6,SciL,Tae4,Cytoplasm,T6SS amidase effector protein Tae4,"Together with SciX, forms part of the Sci cluSter and functions as a toxin gene. Targets peptidoglycan cell wall of the target cell. It is also involved in colonisation and survival. Promotes antiprokaryotic activity.",T6SSSPI-6 invasin effector,,"[S119, S125, S127-S129]"
+SPI-6,Tai4,,Inner/Outer membrane,T6SS amidase immunity protein Tai4,Targets peptidoglycan cell wall of the target cell.,T6SSSPI-6 immunity protein,,"[S119, S121]"
+SPI-6,SciM,"TssD-2, Hcp-2",Inner/Outer membrane,T6SS tube protein Hcp,"Forms the inner tube of the T6SS that forms part of the Sci cluSter, paralog of SciK. Promotes antiprokaryotic activity",T6SSSPI-6 core component,,"[S118, S119, S122, S123, S127, S128]"
+SPI-6,SciN,"TssJ, VasD, EvpL",Inner/Outer membrane,T6SS lipoprotein,Forms the membrane compLex with TssL and tssM,T6SSSPI-6 core component,,[S118-S121]
+SPI-6,SciO,"TssK, ImpJ, VasE, EvpM",Inner/Outer membrane,T6SS baseplate subunit TssK,"Forms the baseplate compLex of T6SS with TssE, TssF, TssG and TssI (VgrG)",T6SSSPI-6 core component,,[S118-S121]
+SPI-6,SciP,"TssL, ImpK, VasF, EvpN, DotU, IcmH",Inner/Outer membrane,"T6SS protein TssL, long form",Forms the membrane compLex with TssJ and tssM,T6SSSPI-6 core component,,[S118-S121]
+SPI-6,SciQ,"Rap1a, Tai",Inner/Outer membrane,putative membrane protein,Hypthetical protein that forms part of the Sci cluSter,T6SSSPI-6 immunity protein,,"[S119, S126]"
+SPI-6,SciR,Tldi1b,Inner/Outer membrane,Shiga toxin A subunit,Forms part of the Sci cluSter and encodes T6SS proteins,T6SSSPI-6 immunity protein,,"[S119, S129]"
+SPI-6,SciS,"TssM, ImpL, IcmF, VasK, EvpO",Inner/Outer membrane,T6SS membrane subunit TssM,Forms the membrane compLex with TssJ and tssL. Key component that links the inner and outer membranes,T6SSSPI-6 core component,,"[S118-S122, S130]"
+SPI-6,SciT,TagF,Cytoplasm,T6SS-associated domain-containing protein,Forms part of the Sci cluSter and is associated with replication and virulence,T6SSSPI-6 core component,,"[S50, S118, S119]"
+SPI-6,SciU,Tldi1,Inner/Outer membrane,DUF2195 family protein,Forms part of the Sci cluSter and encodes T6SS proteins; Targets the peptidoglycan cell wall of the target cell.,T6SSSPI-6 immunity protein,,"[S119, S129]"
+SPI-6,SciV,Tlde1,Cytoplasm,putative cytoplasmic protein,Targets the peptidoglycan cell wall of the target cell.,T6SSSPI-6 invasin effector,,[S119]
+SPI-6,Tge2,,Cytoplasm,glucosaminidase domain-containing protein,Targets the peptidoglycan cell wall of the target cell.,T6SSSPI-6 invasin effector,,[S119]
+SPI-6,Tgi2p,,Inner/Outer membrane,probable secreted protein,Targets the peptidoglycan cell wall of the target cell.,T6SSSPI-6 immunity protein,,[S119]
+SPI-6,TssI,"VgrG, VrgS, EvpI",Inner/Outer membrane,T6SS tip protein VgrG,"Forms the baseplate compLex of T6SS with TssE, TssF, TssG and TssK",T6SSSPI-6 core component,,[S118-S122]
+SPI-6,SciW,DcrB,Cytoplasm,DUF1795 domain-containing protein,Forms part of the Sci cluSter and encodes T6SS proteins,T6SSSPI-6 invasin effector,,[S129]
+SPI-6,Rhs main,,Cytoplasm,RHS repeat-associated core domain-containing protein,"Together with Rhs proteins, increase the efficiency of T6SS secretion. Its C-terminal domain, TreTu, restricts bacterial translation",T6SSSPI-6 invasin effector,,"[S119, S131, S132]"
+SPI-6,RhsImain,TriTu,Inner/Outer membrane,putative RHS-like protein,"Neutralises TreTu activity, which forms the C-terminal domain of the rhs main. Targets translation machinery",T6SSSPI-6 immunity protein,,"[S119, S132]"
+SPI-6,SciX,Rhsorphan,Cytoplasm,putative cytoplasmic protein,"Together with SciL, forms part of the Sci cluSter and functions as a toxin gene. Targets nucleic acids",T6SSSPI-6 invasin effector,,"[S119, S126, S129]"
+SPI-6,SciY,RhsI,Inner/Outer membrane,putative cytoplasmic protein,Targets nucleic acids,T6SSSPI-6 immunity protein,,"[S119, S132]"
+SPI-6,SED_RS24315,,Cytoplasm,hypothetical protein,Targets nucleic acids,T6SSSPI-6 invasin effector,,[S119]
+SPI-6,SED_RS01915,,Inner/Outer membrane,hypothetical protein,Targets nucleic acids,T6SSSPI-6 immunity protein,,[S119]
+SPI-6,SED_RS24325,,Cytoplasm,HNH endonuclease,Targets nucleic acids,T6SSSPI-6 invasin effector,,[S119]
+SPI-6,SED_RS26565,,Inner/Outer membrane,hypothetical protein,Targets nucleic acids,T6SSSPI-6 immunity protein,,[S119]
+SPI-6,SED_RS01930,,Cytoplasm,RHS repeat-associated core domain-containing protein,"Involved in interbacterial competition, targets nucleic acids",T6SSSPI-6 invasin effector,,[S119]
+SPI-6,SED_RS01935,,Inner/Outer membrane,hypothetical protein,"Involved in interbacterial competition, targets nucleic acids",T6SSSPI-6 immunity protein,,[S119]
+SPI-6,SymE,,Cytoplasm,type I toxin-antitoxin system SymE family toxin,Endoribonuclease,Unclassified,,[S50]
+SPI-6,SafA,,Inner/Outer membrane,Saf-pilin pilus formation protein SafA,Fimbrial major subunit. Part of the saf operon and plays a role in host recognition,Adhesin,,"[S126, S133, S134]"
+SPI-6,SafB,PapD,Inner/Outer membrane,pili assembly chaperone,Fimbrial subunit. Chaperone protein that is part of the saf operon,Chaperone,,"[S126, S134]"
+SPI-6,SafC,,Outer membrane,fimbrial biogenesis outer membrane usher protein,Fimbrial subunit. Usher protein that is part of the saf operon,Adhesin,,[S134]
+SPI-6,SafD,,Inner/Outer membrane,pilin structural protein SafD,Fimbrial minor subunit. Adhesin protein that is part of the saf operon,Adhesin,,[S135]
+SPI-6,YbeJ,,Cytoplasm,polysaccharide deacetylase family protein,Involved in carbohyrdate transport and metabolism,Transporter/Bacterial fitness,,"[S50, S136]"
+SPI-6,PerC,,Cytoplasm,PerC family transcriptional regulator,Transcriptional regulator involved in invasion and survival,Invasin/Regulator/Intracellular survival,,[S50]
+SPI-6,SinR,,Cytoplasm,LysR family transcriptional regulator,Transcriptional regulator,Regulator,,[S137]
+SPI-6,TcfA,TsaA,Inner/Outer membrane,fimbrial chaperone TcfA,Fimbria subunit. Chaperone protein that is part of the tcf operon and plays a role in host specificity,Chaperone,,[S138]
+SPI-6,TcfB,TsaB,Inner/Outer membrane,fimbrial protein TcfB,Fimbrial major subunit. Part of the tcf operon and plays a role in host specificity,Adhesin,,[S138]
+SPI-6,TcfC,TsaC,Outer membrane,fimbrial outer membrane usher protein TcfC,Fimbrial subunit. Usher protein that is part of the tcf operon and plays a role in host specificity,Adhesin,,[S138]
+SPI-6,TcfD,"TsaD, CfaE",Inner/Outer membrane,putative fimbrail protein,Fimbrial subunit. Adhesin protein that is part of the tcf operon and plays a role in host specificity,Adhesin,,[S138]
+SPI-6,PagN,SapA,Outer membrane,adhesin/invasin protein PagN,Involed in host cell adhesion and invasion,Adhesin/Invasin,,[S139]
+SPI-6,Spy,"CpxP, VirG",Cytoplasm,Spy/CpxP family protein refolding chaperone,"Represses and binds to CpxA, a histiDine kinase sensor",Regulator,,[S140]
+SPI-7,ParA,,Cytoplasm,ParA family protein,Associated with plasmid stability. Forms part of the rep-cluSter.,Unclassified,,"[S17, S50, S141]"
+SPI-7,DnaB,,Cytoplasm,replicative DNA helicase,Forms a helicase compLex with DnaC to unwind DNA prior to DNA replication. Forms part of the rep-cluSter.,Unclassified,,"[S17, S50, S142]"
+SPI-7,STY4523,,Cytoplasm,ParB N-terminal domain-containing protein,Associated with plasmid stability. Forms part of the rep-cluSter.,Unclassified,,"[S17, S50, S141]"
+SPI-7,STY4524,,Cytoplasm,TraR/DksA C4-type zinc finger protein,Regulates Salmonella response to nutritional stress. Forms part of the rep-cluSter.,Bacterial fitness,,"[S17, S50, S143]"
+SPI-7,DUF2786,,Cytoplasm,DUF2786 domain-containing protein,"Unknown function. Forms part of the rep-cluSter, which resembles plasmid replication regions.",Unclassified,,"[S17, S50]"
+SPI-7,DUF2857,,Cytoplasm,DUF2857 domain-containing protein,"Unknown function. Forms part of the rep-cluSter, which resembles plasmid replication regions.",Unclassified,,"[S17, S50]"
+SPI-7,STY4527,,Cytoplasm,hypothetical protein,"Unknown function. Forms part of the rep-cluSter, which resembles plasmid replication regions.",Unclassified,,"[S17, S50]"
+SPI-7,STY4528,,Cytoplasm,STY4528 family pathogenicity island replication protein,"Unknown function. Forms part of the rep-cluSter, which resembles plasmid replication regions.",Unclassified,,"[S17, S50]"
+SPI-7,TIGR03761,,Cytoplasm,TIGR03761 family integrating conjugative element protein,"Unknown function. Forms part of the rep-cluSter, which resembles plasmid replication regions.",Unclassified,,"[S17, S50]"
+SPI-7,TopB,,Cytoplasm,DNA topoisomerase III,Encodes a putative topoisomerase B which maintains the topological structure of DNA during replication. Forms part of the rep-cluSter.,Unclassified,,"[S17, S50, S144]"
+SPI-7,DUF3577,,Cytoplasm,DUF3577 domain-containing protein,"Unknown function. Forms part of the rep-cluSter, which resembles plasmid replication regions.",Unclassified,,"[S17, S50]"
+SPI-7,STY4535,,Cytoplasm,hypothetical protein,"Unknown function. Forms part of the rep-cluSter, which resembles plasmid replication regions.",Unclassified,,"[S17, S50]"
+SPI-7,Ssb,,Cytoplasm,single-stranded DNA-binDing protein,Encodes the single-stranded DNA binDing protein. Forms part of the rep-cluSter.,Unclassified,,"[S17, S50, S145]"
+SPI-7,PilL,TcpQ,Outer membrane,TcpQ domain-containing protein,Forms part of the pil operon. Involved in the production of type IVB pili,Adhesin,,"[S17, S50, S146]"
+SPI-7,PilM,,Outer membrane,putative exported protein,Forms part of the pil operon. Involved in the production of type IVB pili,Adhesin,,"[S17, S50, S146]"
+SPI-7,PilN,,Outer membrane,PilN family type IVB pilus formation outer membrane protein,Forms part of the pil operon. Involved in the production of type IVB pili,Adhesin,,"[S17, S50, S146]"
+SPI-7,PilO,,Outer membrane,type 4b pilus protein PilO2,Forms part of the pil operon. Involved in the production of type IVB pili,Adhesin,,"[S17, S50, S146]"
+SPI-7,PilP,,Outer membrane,putative PilP,Forms part of the pil operon. Involved in the production of type IVB pili,Adhesin,,"[S17, S50, S146]"
+SPI-7,PilQ,TadA,Outer membrane,Flp pilus assembly compLex ATPase component,Forms part of the pil operon. Involved in the production of type IVB pili,Adhesin,,"[S17, S50, S146]"
+SPI-7,PilR,,Outer membrane,type II secretion system F family protein,Forms part of the pil operon. Involved in the production of type IVB pili,Adhesin,,"[S17, S50, S146]"
+SPI-7,PilS,PilX,Outer membrane,pilus assembly protein PilX,Forms part of the pil operon. Involved in the production of type IVB pili,Adhesin,,"[S17, S50, S146]"
+SPI-7,PilT,,Outer membrane,pilus assembly protein,Forms part of the pil operon. Involved in the production of type IVB pili,Adhesin,,"[S17, S50, S146]"
+SPI-7,PilU,,Outer membrane,prepilin peptidase,Forms part of the pil operon. Involved in the production of type IVB pili,Adhesin,,"[S17, S50, S146]"
+SPI-7,PilV,,Outer membrane,prepilin,Forms part of the pil operon. Involved in the production of type IVB pili,Adhesin,,"[S17, S50, S146]"
+SPI-7,PilK,,Outer membrane,putative exported protein,Forms part of the pil operon. Involved in the production of type IVB pili,Adhesin,,"[S17, S50, S146]"
+SPI-7,STY4554,,Cytoplasm,hypothetical protein,Unknown function. Forms part of the tra-region.,Unclassified,,"[S17, S50]"
+SPI-7,STY4557,,Cytoplasm,Membrane protein,Unknown function. Forms part of the tra-region.,Unclassified,,"[S17, S50]"
+SPI-7,TIGR03759,,Cytoplasm,putative exported protein,Unknown function. Forms part of the tra-region.,Unclassified,,"[S17, S50]"
+SPI-7,STY4559,,Cytoplasm,transglycosylase SLT domain-containing protein,Unknown function. Forms part of the tra-region.,Unclassified,,"[S17, S50]"
+SPI-7,STY4560,,Cytoplasm,integrating conjugative element protein,Unknown function. Forms part of the tra-region.,Unclassified,,"[S17, S50]"
+SPI-7,STY4561,,Cytoplasm,restriction endonuclease,Unknown function. Forms part of the tra-region.,Unclassified,,"[S17, S50]"
+SPI-7,TraD,,Cytoplasm,type IV conjugative transfer system coupling protein TraD,"Mobilisation gene that encodes a relaxase and a T4SS coupling protein, and facilitates conjugal transfer. Forms part of the tra-region.",Unclassified,,"[S17, S50, S147, S148]"
+SPI-7,TIGR03747,,Cytoplasm,TIGR03747 family integrating conjugative element membrane protein,Unknown function. Forms part of the tra-region.,Unclassified,,"[S17, S50]"
+SPI-7,STY4564,,Cytoplasm,RAQPRD family integrative conjugative element protein,Unknown function. Forms part of the tra-region.,Unclassified,,"[S17, S50]"
+SPI-7,TIGR03758,,Cytoplasm,TIGR03758 family integrating conjugative element protein,Unknown function. Forms part of the tra-region.,Unclassified,,"[S17, S50]"
+SPI-7,TIGR03745,,Cytoplasm,TIGR03745 family integrating conjugative element membrane protein,Unknown function. Forms part of the tra-region.,Unclassified,,"[S17, S50]"
+SPI-7,TIGR03750,,Cytoplasm,TIGR03750 family conjugal transfer protein,Unknown function. Forms part of the tra-region.,Unclassified,,"[S17, S50]"
+SPI-7,TIGR03746,,Cytoplasm,TIGR03746 family integrating conjugative element protein,Unknown function. Forms part of the tra-region.,Unclassified,,"[S17, S50]"
+SPI-7,TIGR03749,,Cytoplasm,TIGR03749 family integrating conjugative element protein,Unknown function. Forms part of the tra-region.,Unclassified,,"[S17, S50]"
+SPI-7,TIGR03752,,Cytoplasm,TIGR03752 family integrating conjugative element protein,Unknown function. Forms part of the tra-region.,Unclassified,,"[S17, S50]"
+SPI-7,TIGR03751,,Cytoplasm,TIGR03751 family conjugal transfer lipoprotein,Unknown function. Forms part of the tra-region.,Unclassified,,"[S17, S50]"
+SPI-7,VirB4,,Cytoplasm,conjugative transfer ATPase,Involved in conjugation. Forms part of the tra-region.,Unclassified,,"[S17, S50, S149]"
+SPI-7,STY4574,,Cytoplasm,hypothetical protein,Unknown function. Forms part of the tra-region.,Unclassified,,"[S17, S50]"
+SPI-7,TIGR03757,,Cytoplasm,TIGR03757 family integrating conjugative element protein,Unknown function. Forms part of the tra-region.,Unclassified,,"[S17, S50]"
+SPI-7,TIGR03756,,Cytoplasm,hypothetical protein,Unknown function. Forms part of the tra-region.,Unclassified,,"[S17, S50]"
+SPI-7,STY4577,,Cytoplasm,integrating conjugative element protein,Unknown function. Forms part of the tra-region.,Unclassified,,"[S17, S50]"
+SPI-7,TraG,,Cytoplasm,conjugal transfer protein TraG N-terminal domain-containing protein,Required for the stabilisation of T4SS. Forms part of the tra-region.,Unclassified,,"[S50, S147, S150]"
+SPI-7,STY4580,,Cytoplasm,hypothetical protein,Unknown function. Forms part of the tra-region.,Unclassified,,"[S17, S50]"
+SPI-7,STY4582,,Cytoplasm,hypothetical protein,Unknown function. Forms part of the tra-region.,Unclassified,,"[S17, S50]"
+SPI-7,STY4583,,Cytoplasm,phosphoadenosine phosphosulfate reductase,Unknown function. Forms part of the tra-region.,Unclassified,,"[S17, S50]"
+SPI-7,STY4584,,Cytoplasm,ParB N-terminal domain-containing protein,Associated with plasmid stability. Forms part of the rep-cluSter.,Unclassified,,"[S17, S50, S141]"
+SPI-7,DUF1062,,Cytoplasm,DUF1062 domain-containing protein,Unknown function. Forms part of the tra-region.,Unclassified,,"[S17, S50]"
+SPI-7,STY4587,,Cytoplasm,hypothetical protein,Unknown function. Forms part of the tra-region.,Unclassified,,"[S17, S50]"
+SPI-7,STY4588,,Cytoplasm,hypothetical protein,Unknown function. Forms part of the tra-region.,Unclassified,,"[S17, S50]"
+SPI-7,STY4589,,Cytoplasm,hypothetical protein,Unknown function. Forms part of the tra-region.,Unclassified,,"[S17, S50]"
+SPI-7,STY4590,,Cytoplasm,hypothetical protein,Unknown function. Forms part of the tra-region.,Unclassified,,"[S17, S50]"
+SPI-7,STY4591,,Cytoplasm,hypothetical protein,Unknown function. Forms part of the tra-region.,Unclassified,,"[S17, S50]"
+SPI-7,TraC,DUF1738,Cytoplasm,hypothetical protein,Unknown function. Forms part of the tra-region.,Unclassified,,"[S17, S50, S149]"
+SPI-7,STY4593,,Cytoplasm,hypothetical protein,Unknown function. Forms part of the tra-region.,Unclassified,,"[S17, S50]"
+SPI-7,STY4594,,Cytoplasm,hypothetical protein,Unknown function. Forms part of the tra-region.,Unclassified,,"[S17, S50]"
+SPI-7,DUF3085,,Cytoplasm,DUF3085 domain-containing protein,Unknown function. Forms part of the tra-region.,Unclassified,,"[S17, S50]"
+SPI-7,STY4596,,Cytoplasm,hypothetical protein,Unknown function. Forms part of the tra-region.,Unclassified,,"[S17, S50]"
+SPI-7,SamB,,Inner/Outer membrane,Y-family DNA polymerase,Unknown function. Forms part of the sopE phage.,Unclassified,,[S17]
+SPI-7,STY4599,,Inner/Outer membrane,hypothetical protein,Unknown function. Forms part of the sopE phage.,Unclassified,,[S17]
+SPI-7,Ogr,,Inner/Outer membrane,putative positive regulator of late gene transcription,Regulated late gene expression in phage P2. Forms part of SopE phage.,Unclassified,,"[S17, S151]"
+SPI-7,STY4601,,Inner/Outer membrane,phage late control D family protein,Unknown function. Forms part of the sopE phage.,Unclassified,,[S17]
+SPI-7,STY4602,,Inner/Outer membrane,phage tail protein,Unknown function. Forms part of the sopE phage.,Unclassified,,[S17]
+SPI-7,STY4603,,Inner/Outer membrane,phage tail tape measure protein,Unknown function. Forms part of the sopE phage.,Unclassified,,[S17]
+SPI-7,GpE,,Inner/Outer membrane,hypothetical protein,"Prophage gene that encodes aopE, putative tail-spike protein. Faciliates increased binDing to epithelial cells. Forms part of sopE phage.",Adhesin,,"[S17, S152]"
+SPI-7,STY4605,,Inner/Outer membrane,phage tail assembly protein,Unknown function. Forms part of the sopE phage.,Unclassified,,[S17]
+SPI-7,STY4606,,Inner/Outer membrane,phage major tail tube protein,Unknown function. Forms part of the sopE phage.,Unclassified,,[S17]
+SPI-7,STY4607,,Inner/Outer membrane,phage tail sheath protein,Unknown function. Forms part of the sopE phage.,Unclassified,,[S17]
+SPI-7,STY4608,,Inner/Outer membrane,helix-turn-helix domain-containing protein,Unknown function. Forms part of the sopE phage.,Unclassified,,[S17]
+SPI-7,SopE,,Inner/Outer membrane,invasion-associated secreted protein,Effector protein that facilitates actin cytoskeelton rearrangements and epithelial cell entry. Forms part of sopE phage.,LPS modification,,"[S17, S152]"
+SPI-7,STY4610,,Inner/Outer membrane,tail fiber assembly protein,Unknown function. Forms part of the sopE phage.,Unclassified,,[S17]
+SPI-7,STY4611,,Inner/Outer membrane,phage tail protein,Unknown function. Forms part of the sopE phage.,Unclassified,,[S17]
+SPI-7,STY4612,,Inner/Outer membrane,phage tail protein I,Unknown function. Forms part of the sopE phage.,Unclassified,,[S17]
+SPI-7,STY4613,,Inner/Outer membrane,baseplate assembly protein,Unknown function. Forms part of the sopE phage.,Unclassified,,[S17]
+SPI-7,STY4614,,Inner/Outer membrane,GPW/gp25 family protein,Unknown function. Forms part of the sopE phage.,Unclassified,,[S17]
+SPI-7,STY4615,,Inner/Outer membrane,phage baseplate assembly protein V,Unknown function. Forms part of the sopE phage.,Unclassified,,[S17]
+SPI-7,STY4616,,Inner/Outer membrane,phage virion morphogenesis protein,Unknown function. Forms part of the sopE phage.,Unclassified,,[S17]
+SPI-7,STY4617,,Inner/Outer membrane,phage tail protein,Unknown function. Forms part of the sopE phage.,Unclassified,,[S17]
+SPI-7,LysC,,Inner/Outer membrane,Rz1-like lysis system protein LysC,Unknown function. Forms part of the sopE phage.,Unclassified,,[S17]
+SPI-7,LysB,,Inner/Outer membrane,Rz-like lysis system protein LysB,Unknown function. Forms part of the sopE phage.,Unclassified,,[S17]
+SPI-7,STY4619,,Inner/Outer membrane,DNZ54_00345 family protein,Unknown function. Forms part of the sopE phage.,Unclassified,,[S17]
+SPI-7,NucD,,Inner/Outer membrane,lysozyme,Unknown function. Forms part of the sopE phage.,Unclassified,,[S17]
+SPI-7,NucE,,Inner/Outer membrane,HP1 family phage holin,Unknown function. Forms part of the sopE phage.,Unclassified,,[S17]
+SPI-7,STY4622,,Inner/Outer membrane,tail protein X,Unknown function. Forms part of the sopE phage.,Unclassified,,[S17]
+SPI-7,STY4623,,Inner/Outer membrane,head completion/stabilization protein,Unknown function. Forms part of the sopE phage.,Unclassified,,[S17]
+SPI-7,STY4624,,Inner/Outer membrane,terminase endonuclease subunit,Unknown function. Forms part of the sopE phage.,Unclassified,,[S17]
+SPI-7,STY4625,,Inner/Outer membrane,"phage major capsid protein, P2 family",Unknown function. Forms part of the sopE phage.,Unclassified,,[S17]
+SPI-7,STY4626,,Inner/Outer membrane,GPO family capsid scaffolding protein,Unknown function. Forms part of the sopE phage.,Unclassified,,[S17]
+SPI-7,STY4627,,Inner/Outer membrane,terminase ATPase subunit family protein,Unknown function. Forms part of the sopE phage.,Unclassified,,[S17]
+SPI-7,STY4628,,Inner/Outer membrane,phage portal protein,Unknown function. Forms part of the sopE phage.,Unclassified,,[S17]
+SPI-7,STY4629,,Inner/Outer membrane,hypothetical protein,Unknown function. Forms part of the sopE phage.,Unclassified,,[S17]
+SPI-7,STY4630,,Inner/Outer membrane,hypothetical protein,Unknown function. Forms part of the sopE phage.,Unclassified,,[S17]
+SPI-7,STY4631,,Inner/Outer membrane,hypothetical protein,Unknown function. Forms part of the sopE phage.,Unclassified,,[S17]
+SPI-7,STY4632,,Inner/Outer membrane,hypothetical protein,Unknown function. Forms part of the sopE phage.,Unclassified,,[S17]
+SPI-7,STY4633,,Inner/Outer membrane,DinI family protein,Unknown function. Forms part of the sopE phage.,Unclassified,,[S17]
+SPI-7,STY4634,,Inner/Outer membrane,hypothetical protein,Unknown function. Forms part of the sopE phage.,Unclassified,,[S17]
+SPI-7,STY4635,,Inner/Outer membrane,replication endonuclease,Unknown function. Forms part of the sopE phage.,Unclassified,,[S17]
+SPI-7,STY4636,,Inner/Outer membrane,DNA adenine methylase,Unknown function. Forms part of the sopE phage.,Unclassified,,[S17]
+SPI-7,STY4637,,Inner/Outer membrane,exonuclease domain-containing protein,Unknown function. Forms part of the sopE phage.,Unclassified,,[S17]
+SPI-7,STY4638,,Inner/Outer membrane,TraR/DksA family transcriptional regulator,Unknown function. Forms part of the sopE phage.,Unclassified,,[S17]
+SPI-7,DUF2732,,Inner/Outer membrane,hypothetical protein,Unknown function. Forms part of the sopE phage.,Unclassified,,[S17]
+SPI-7,DUF5347,,Inner/Outer membrane,conserved hypothetical protein,Unknown function. Forms part of the sopE phage.,Unclassified,,[S17]
+SPI-7,STY4641,,Inner/Outer membrane,phage filamentation protein Fil family protein,Unknown function. Forms part of the sopE phage.,Unclassified,,[S17]
+SPI-7,CII,,Inner/Outer membrane,phage regulatory protein,Phage protein that is essentual for effective lysogeny. Forms part of sopE phage.,Unclassified,,"[S17, S153]"
+SPI-7,Apl,Rha,Inner/Outer membrane,phage regulatory protein,Unknown function. Forms part of the sopE phage.,Unclassified,,[S17]
+SPI-7,CI,Icd,Inner/Outer membrane,phage repressor protein cI,Phage protein that regulates cII and cIII. Forms part of sopE phage.,Unclassified,,"[S17, S153]"
+SPI-7,UmuD,,Inner/Outer membrane,translesion error-prone DNA polymerase V autoproteolytic subunit,"Together with UmuC, forms DNA polymerase V and part of the SOS DNA repair response. Forms part of sopE phage.",Unclassified,,"[S17, S44]"
+SPI-7,STY4647,,Unknown,autoinducer 2 ABC transporter substrate-binDing protein,Unknown function,Unclassified,,[S17]
+SPI-7,YjhX,,Unknown,YjhX family toxin,"Endogenous protein inihibtor of topoisomerase I (topA), which inhibits DNA replication and RNA synthesis",Unclassified,,"[S17, S154]"
+SPI-7,STY4649,,Unknown,class I SAM-dependent methyltransferase,Unknown function,Unclassified,,[S17]
+SPI-7,YjhP,,Unknown,class I SAM-dependent methyltransferase,Encodes methyltransferase,Unclassified,,"[S17, S155]"
+SPI-7,VexE,,Inner/Outer membrane,Vi polysaccharide transport protein VexE,"Forms part of the vex operion, involved in Vi antigen export",viaB operon,,"[S17, S156]"
+SPI-7,VexD,,Inner/Outer membrane,Vi polysaccharide ABC transporter inner membrane protein VexD,"Forms part of the vex operion, involved in Vi antigen export",viaB operon,,"[S17, S156]"
+SPI-7,VexC,,Inner/Outer membrane,Vi polysaccharide ABC transporter ATP-binDing protein VexC,"Forms part of the vex operion, involved in Vi antigen export",viaB operon,,"[S17, S156]"
+SPI-7,VexB,,Inner/Outer membrane,Vi polysaccharide ABC transporter inner membrane protein VexB,"Forms part of the vex operion, involved in Vi antigen export",viaB operon,,"[S17, S156]"
+SPI-7,VexA,,Inner/Outer membrane,Vi polysaccharide ABC transporter protein VexA,"Forms part of the vex operion, involved in Vi antigen export",viaB operon,,"[S17, S156]"
+SPI-7,TviE,,Inner/Outer membrane,Vi polysaccharide biosynthesis glycosyltransferase TviE,"Forms part of the tvi operion, involved for Vi biosynthesis",viaB operon,,"[S17, S156]"
+SPI-7,TviD,,Inner/Outer membrane,Vi polysaccharide biosynthesis protein TviD,"Forms part of the tvi operion, involved for Vi biosynthesis",viaB operon,,"[S17, S156]"
+SPI-7,TviC,,Inner/Outer membrane,Vi polysaccharide biosynthesis UDP-N-acetylglucosaminuronic acid C-4 epimerase TviC,"Forms part of the tvi operion, involved for Vi biosynthesis",viaB operon,,"[S17, S156]"
+SPI-7,TviB,,Inner/Outer membrane,Vi polysaccharide biosynthesis UDP-N-acetylglucosamine C-6 dehydrogenase TviB,"Forms part of the tvi operion, involved for Vi biosynthesis",viaB operon,,"[S17, S156]"
+SPI-7,TviA,,Inner/Outer membrane,Vi polysaccharide biosynthesis regulator TviA,"Forms part of the tvi operion, involved for Vi biosynthesis",viaB operon,,"[S17, S156]"
+SPI-7,UvrD,,Unknown,putative DNA helicase,Inhibits recombination and maintains DNA stability,Unclassified,,"[S17, S157]"
+SPI-7,TraI,,Unknown,hypothetical protein,Encodes a relaxase protein,Unclassified,,"[S17, S147]"
+SPI-7,STY4665,,Unknown,hypothetical protein,Unknown function,Unclassified,,[S17]
+SPI-7,STY4666,,Unknown,hypothetical protein,Unknown function,Unclassified,,[S17]
+SPI-7,DUF1778,,Unknown,hypothetical protein,Unknown function,Unclassified,,[S17]
+SPI-7,STY4668,,Unknown,conserved hypothetical protein,Unknown function,Unclassified,Tick with solid fill,[S17]
+SPI-7,STY4669,,Unknown,hypothetical protein,Unknown function,Unclassified,,[S17]
+SPI-7,STY4670,,Unknown,hypothetical protein,Unknown function,Unclassified,,[S17]
+SPI-7,STY4671,,Unknown,hypothetical protein,Unknown function,Unclassified,,[S17]
+SPI-7,STY4672,,Unknown,hypothetical protein,Unknown function,Unclassified,,[S17]
+SPI-7,STY4673,,Unknown,helix-turn-helix transcriptional regulator,Unknown function,Unclassified,,[S17]
+SPI-7,STY4674,,Unknown,hypothetical protein,Unknown function,Unclassified,,[S17]
+SPI-7,STY4675,,Unknown,hypothetical protein,Unknown function,Unclassified,,[S17]
+SPI-7,STY4677,,Unknown,hypothetical protein,Unknown function,Unclassified,,[S17]
+SPI-7,STY4679,,Unknown,SH3 domain-containing protein,Unknown function,Unclassified,,[S17]
+SPI-8,STY3280,,Cytoplasm,hypothetical protein,Bacteriocin pseudogene,Unclassified,,"[S23, S27]"
+SPI-8,STY3281,,Inner/Outer membrane,bacteriocin immunity protein,Confers immunity to bacteriocins. Predicted to play a role in bacterial fitness,Immunity protein/Bacterial fitness,,"[S23, S27]"
+SPI-8,Hcp,,Cytoplasm,hypothetical protein (fragment),Bacteriocin pseudogene,Unclassified,,"[S23, S27]"
+SPI-8,STY3283,,Inner/Outer membrane,bacteriocin immunity protein,Confers immunity to bacteriocins. Predicted to play a role in bacterial fitness,Immunity protein/Bacterial fitness,,"[S23, S27]"
+SPI-8,STY3287,,Cytoplasm,DUF3289 family protein,"Independent effector. Homolog of Coliciin M, which targets peptidoglycan cell wall of target cell. This has been associated with a T6SS in E. coli, and considered putative toxin-Santitoxin pair with DUF943.",LPS modification,,"[S4, S158]"
+SPI-8,STY3288,,Inner/Outer membrane,DUF943 family protein,"Cognate immunity protein. This has been associated with a T6SS in E. coli, and considered putative toxin-Santitoxin pair with DUF3289.",Immunity protein,,"[S4, S158]"
+SPI-9,BapA,,Cytoplasm,T1SS secreted agglutinin biofilm-associated protein,Large secreted protein involved in biofilm formation and host colonisation; Encodes for O-antigen L-chain length wzzst,T1SSSPI-9 adhesin effector,,"[S28, S159-S161]"
+SPI-9,BapB,"TolC, LapE",Outer membrane,T1SS protein,"Outer membrane protein that forms a tunnel to the peRiplasm and encodes T1SS, which secretes bapA",T1SSSPI-9 core component,,"[S160, S161]"
+SPI-9,BapC,"HlyB, LapB",Inner membrane,T1SS ABC transporter transmembrane region,"ATP-binDing cassette transporter that encodes T1SS, which secretes bapA",T1SSSPI-9 core component,,"[S160, S161]"
+SPI-9,BapD,"HlyD, LapC, PrsE",Inner/Outer membrane,HlyD family effLux transporter peRiplasmic adaptor subunit,"Membrane fushion protein that serves as a peRiplasmic adapter and encodes T1SS, which secretes bapA",T1SSSPI-9 core component,,"[S160, S161]"
+SPI-10,PrkX,,Cytoplasm,protein kinase,P4-like phage related genes that encodes Ser/Thr protein-like phosphatases,Unclassified,,[S162-S164]
+SPI-10,PrkY,,Cytoplasm,protein kinase,P4-like phage related genes that encodes Ser/Thr protein-like kinases,Unclassified,,[S162-S164]
+SPI-10,PrpZ,,Cytoplasm,hypothetical protein,P4-like phage related genes that encodes Ser/Thr protein-like kinases. Associated with intracellular survival.,Intracellular survival,,[S162-S164]
+SPI-10,Ogr,,Inner/Outer membrane,bacteriophage gene regulatory protein,P4-like bacteriophage P2 involved in tail synthesis region,Unclassified,,"[S162, S164, S165]"
+SPI-10,AlpA,,Unknown,phage DNA binDing protein (pseudogene),P4-like phage homology that acts as a transcriptional regulator.,Unclassified,,"[S162, S164, S166]"
+SPI-10,Icd,,Unknown,host cell division inhibitor Icd-like protein,Promotes P4-like phage development,Unclassified,,"[S162, S167]"
+SPI-10,DUF5375,,Unknown,hypothetical P4 phage protein,Unknown function. P4-like phage.,Unclassified,,[S162]
+SPI-10,DUF4102,,Unknown,Arm DNA-binDing domain-containing protein,Unknown function. P4-like phage.,Unclassified,,[S162]
+SPI-10,SefA,,Inner/Outer membrane,SEF14 fimbria major subunit SefA,Major subunit that forms the SEF14 fimbriae. Part of the sef fimbriae cluSter.,Adhesin,,"[S162, S168-S170]"
+SPI-10,SefB,,Inner/Outer membrane,fimbrial chaperone protein,Chaperone protein that forms the SEF14 fimbriae. Part of the sef fimbriae cluSter.,Chaperone,,"[S162, S168-S170]"
+SPI-10,SefC,,Outer membrane,outer membrane fimbrial usher protein,Usher protein that forms the SEF14 fimbriae. Part of the sef fimbriae cluSter.,Adhesin,,"[S162, S168-S170]"
+SPI-10,SefD,,Outer membrane,SEF18 fimbria major subunit SefD,Adhesion protein that forms the SEF18 fimbriae subunit. Part of the sef fimbriae cluSter.,Adhesin,,"[S162, S168-S170]"
+SPI-10,SefR,AraC,Inner/Outer membrane,AraC family transcriptional fimbrial regulator,Activates the transcription of sef genes. Part of the sef fimbriae cluSter.,Adhesin,,"[S162, S169, S170]"
+SPI-10,PefI,,Inner/Outer membrane,transcriptional regulator PefI,Regulates the sef genes. Forms part of the Pef fimbriae.,Adhesin,,"[S162, S170-S172]"
+SPI-10,GerE,,Inner/Outer membrane,helix-turn-helix transcriptional regulator,Regulatory protein. Forms part of the Pef fimbriae.,Adhesin,,"[S162, S170, S173]"
+SPI-10,DsbA,,Inner/Outer membrane,DsbA family protein,Involved in disulfide bond formation. Forms part of the Pef fimbriae.,Adhesin,,"[S162, S170, S171]"
+SPI-10,YjiK,,Outer membrane,putative outer membrane protein,Involved in quorum sensing. Forms part of the Pef fimbriae.,Adhesin,,"[S162, S174]"
+SPI-10,STY4850,,Unknown,"orf, hypothetical protein",Unknown function,Unclassified,,[S162]
+SPI-10,STY4851,,Unknown,conserved hypothetical protein,Unknown function,Unclassified,,[S162]
+SPI-11,SopF,,Cytoplasm,T3SS bacteriophage protein,A phosphoinositide binDing T3SS effector that stabilises the Salmonella-containing vacuole,Bacterial fitness,,"[S175, S176]"
+SPI-11,CdtB,,Unknown,cytolethal diStenDing toxin S-CDT,"Together with PltA and PltB, forms a tRipartite toxin",Unclassified,,[S177]
+SPI-11,PltA,ArtA,Unknown,typhoid-like toxin S-CDT ADP-ribosylating subunit PltA,"Together with CdtB and PltB, forms a tRipartite toxin. Similar to pertussis toxin A.",Unclassified,,"[S177, S178]"
+SPI-11,PltB,,Unknown,putative pertussis-like toxin subunit,"Together with PltA and CdtB, forms a tRipartite toxin. Similar to pertussis toxin B.",Unclassified,,"[S177, S178]"
+SPI-11,EnvF,,Unknown,putative Envelope lipoprotein,Encodes an Envelope lipoprotein required for bacterial fitness,Bacterial fitness,,"[S157, S179, S180]"
+SPI-11,DinI,MsgA,Unknown,macrophage survival gene; reduced mouse virulence,Small protein required for intracellular macrophage survival,Intracellular survival,,"[S180, S181]"
+SPI-11,EnvE,,Unknown,ricin-type beta-trefoil lectin domain lipoprotein,Encodes an Envelope lipoprotein required for bacterial fitness,Bacterial fitness,,[S180]
+SPI-11,CspF,CspH,Unknown,putative cold shock protein,Encodes a cold shock protein,Unclassified,,[S182]
+SPI-11,PagD,,Cytoplasm,PhoP regulated virulence protein,Encodes an Envelope lipoprotein required for bacterial fitness,Bacterial fitness/Intracellular survival,,"[S180, S183]"
+SPI-11,PagC,,Cytoplasm,reduced macrophage survival invasion protein,Encodes an Envelope lipoprotein required for bacterial fitness and replication,Bacterial fitness/Intracellular survival,,"[S180, S181, S183]"
+SPI-12,LexA,,Unknown,putative peptidase,Represses SOS genes and inhibits transcription,Unclassified,,[S184]
+SPI-12,DinI,MsgA,Unknown,virulence protein MsgA,Small protein required for intracellular macrophage survival,Intracellular survival,,"[S180, S181]"
+SPI-12,OafA,,Inner membrane,acetylation of the O-antigen (LPS),Involved in the acetylation of carbohydrate moieties,Unclassified,,[S185]
+SPI-12,STM2233,,Inner/Outer membrane,putative cytoplasmic protein,Phage-like. Unknown function,Unclassified,,[S34]
+SPI-12,STM2234,,Inner/Outer membrane,putative tail fiber assembly protein,Phage-like. Unknown function,Unclassified,,[S34]
+SPI-12,STM2235,,Inner/Outer membrane,putative phage protein,Phage-like. Unknown function,Unclassified,,[S34]
+SPI-12,STM2236,,Inner/Outer membrane,putative phage protein,Phage-like. Unknown function,Unclassified,,[S34]
+SPI-12,STM2237,,Inner/Outer membrane,putative inner membrane protein,Phage-like. Unknown function,Unclassified,,[S34]
+SPI-12,STM2238,,Inner/Outer membrane,putative phage protein,Phage-like. Unknown function,Unclassified,,[S34]
+SPI-12,Protein Q,,Inner/Outer membrane,putative phage protein,Phage-like. Unknown function,Unclassified,,[S34]
+SPI-12,DUF968,,Inner/Outer membrane,putative cytoplasmic protein,Phage-like. Unknown function,Unclassified,,[S34]
+SPI-12,sspH2,,Cytoplasm,SPI-2 T3SS effector E3 ubiquitin transferase SspH2,Anti-inflammatory effector that facilitates the host cell colonisation,Immunity protein/Colonisation,,"[S34, S186]"
+SPI-12,STM2242,,Inner/Outer membrane,putative tail fiber protein of phage,Phage-like. Unknown function,Unclassified,,[S34]
+SPI-12,STM2243,,Inner/Outer membrane,putative tail fiber protein of phage,Phage-like. Unknown function,Unclassified,,[S34]
+SPI-12,STM2244,,Unknown,virulence protein MsgA-like protein,Phage-like. Unknown function,Unclassified,,[S34]
+SPI-12,PagL,,Outer membrane,lipid A 3-O-deacylase PagL,Involved in LPS modification,LPS modification,,[S187]
+SPI-13,VOC,,Unknown,virulence protein,Unknown function,Unclassified,,"[S36, S188]"
+SPI-13,RipA,"Ict, GacD",Unknown,itaconate CoA-transferase RipA/Ict,"Forms part of the Rip cluSter, which degrades itaconate into pyruvate and acetyl-CoA. Hypothesised to be attribute to increased survival within mouse macrophages",Intracellular survival,,"[S36, S188, S189]"
+SPI-13,RipB,"MaoC, Ich",Unknown,(R)-specific enoyl-CoA hydratase RipB/Ich,"Forms part of the Rip cluSter, which degrades itaconate into pyruvate and acetyl-CoA. Hypothesised to be attribute to increased survival within mouse macrophages",Intracellular survival,,"[S36, S188, S189]"
+SPI-13,RipC,Ccl,Unknown,itaconate degradation C-C-lyase RipC/ccl,"Forms part of the Rip cluSter, which degrades itaconate into pyruvate and acetyl-CoA. Hypothesised to be attribute to increased survival within mouse macrophages",Intracellular survival,,"[S36, S188, S189]"
+SPI-13,RipR,,Unknown,itaconate degradation transcriptional regulator RipR,Activates the Rip cluSter,Intracellular survival,,[S189]
+SPI-13,STM3122,,Cytoplasm,arylsulfatase,Unknown function,Unclassified,,"[S36, S188]"
+SPI-13,AtsB,,Cytoplasm,anaerobic sulfatase maturase,Unknown function,Unclassified,,"[S36, S188]"
+SPI-13,LuxR,YhjB,Cytoplasm,LuxR family transcriptional regulator,Involved in the metabolism of tyramine,Bacterial fitness,,"[S36, S188]"
+SPI-13,DUF3156,,Cytoplasm,DUF3156 family protein,Unknown function,Unclassified,,"[S36, S188]"
+SPI-13,SteT,,Cytoplasm,APC family permease,Unknown function,Unclassified,,"[S36, S188]"
+SPI-13,DUF861,,Cytoplasm,DUF861 domain-containing protein,Unknown function,Unclassified,,"[S36, S188]"
+SPI-13,OrdL,PuuB,Cytoplasm,FAD-binDing oxidoreductase,Involved in the metabolism of tyramine,Bacterial fitness,,"[S36, S188, S190]"
+SPI-13,FeaB,,Cytoplasm,NAD-dependent phenylacetaldehyde dehydrogenase,An aromatic aldehyde dehyrogenase involved in dihydroxyphenylglycolaldehyde and dihydrohymandelic acid production. Involved in the metabolism of tyramine.,Bacterial fitness,,"[S36, S76, S188]"
+SPI-13,IraD,,Cytoplasm,anti-adapter protein IraD,Encodes an antiadapter proteins that stablises RpoS,Unclassified,,"[S188, S191]"
+SPI-13,Hcp,,Cytoplasm,type VI secretion system tube protein Hcp,Unknown function,Unclassified,,"[S36, S188]"
+SPI-13,STM3132,,Cytoplasm,putative xylanase,Unknown function,Unclassified,,"[S36, S188]"
+SPI-13,STM3133,,Cytoplasm,putative amidohydrolase,Unknown function,Unclassified,,"[S36, S188]"
+SPI-13,ExuT,,Inner/Outer membrane,MFS transporter,"Forms part of the Uxu operon, involved in the metabolism of d-glucuronic acid",Bacterial fitness,,"[S36, S188]"
+SPI-13,UxuA,,Cytoplasm,mannonate dehydratase,"Forms part of the Uxu operon, involved in mannonate utilisation and metabolism of d-glucuronic acid",Bacterial fitness,,"[S36, S188, S192]"
+SPI-13,UxuB,,Cytoplasm,fructuronate reductase,"Forms part of the Uxu operon, involved in mannonate utilisation and metabolism of d-glucuronic acid",Bacterial fitness,,"[S36, S188, S192]"
+SPI-13,UxaC,,Cytoplasm,glucuronate isomerase,"Forms part of the Uxu operon, involved in mannonate utilisation and metabolism of d-glucuronic acid",Bacterial fitness,,"[S36, S188, S192]"
+SPI-14,STM0854,,Cytoplasm,CoA eSter lyase,Unknown function,Unclassified,,[S193]
+SPI-14,FixA,EtfB,Cytoplasm,electron transfer flavoprotein subunit beta/FixA family protein,Unknown function,Unclassified,,"[S46, S193]"
+SPI-14,FixB,EtfA,Cytoplasm,"electron transfer flavoprotein, Alpha subunit",Unknown function,Unclassified,,"[S46, S193]"
+SPI-14,STM0857,,Cytoplasm,putative acyl-CoA dehydrogenase,Unknown function,Unclassified,,[S193]
+SPI-14,STM0858,,Cytoplasm,putative dehydrogenase (flavoproteins),Unknown function,Unclassified,,[S193]
+SPI-14,LysR,LoiA,Cytoplasm,LysR substrate-binDing domain-containing protein,Essential for intestinal epithelial cell invasion,Invasin/Regulator,,[S193]
+SPI-14,STM0860,,Inner membrane,GntP family permease,A high affinity gluconate permease,Unclassified,,"[S193, S194]"
+SPI-15,STY3188,,Unknown,hypothetical protein,Unknown function,Unclassified,,[S38]
+SPI-15,STY3189,,Unknown,hypothetical protein,Unknown function,Unclassified,,[S38]
+SPI-15,STY3190,,Unknown,hypothetical protein,Unknown function,Unclassified,,[S38]
+SPI-15,STY3191,,Unknown,hypothetical protein,Unknown function,Unclassified,,[S38]
+SPI-15,DUF4145,,Unknown,DUF4145 domain-containing protein,Unknown function,Unclassified,,[S38]
+SPI-16,GtrA,RfbI,Unknown,Bactoprenol-linked glucose translocase,Glycosyl translocase involved in O-antigen glycosylation and cell surface variation. Required for intestinal persistance and adhesion,LPS modification,,"[S9, S10, S38, S136, S195-S197]"
+SPI-16,GtrB,YfdH,Unknown,"Polymyxin resistance protein ArnC, glycosyl transferase",Glycosyltransferase involved in O-antigen glycosylation and cell surface variation. Required for intestinal persistance and adhesion,LPS modification,,"[S9, S10, S38, S136, S195-S197]"
+SPI-16,GtrC,OafB,Inner membrane,DUF6056 family protein,Acetyltransferase involved in O-antigen rhamnose acetylation. Required for bacteriophage resistance and bacterial adhesion,LPS modification,,[S196-S198]
+SPI-17,GtrA,RfbI,Unknown,Bactoprenol-linked glucose translocase,Glycosyl translocase involved in O-antigen glycosylation and cell surface variation. Required for intestinal persistance and adhesion,LPS modification,,"[S9, S10, S38, S136, S195-S197]"
+SPI-17,GtrB,YfdH,Unknown,bactoprenol glucosyl transferase,Glycosyltransferase involved in O-antigen glycosylation and cell surface variation. Required for intestinal persistance and adhesion,LPS modification,,"[S9, S10, S38, S136, S195-S197]"
+SPI-17,GtrC,OafB,Unknown,putative lipopolysaccharide modification acyltransferase,Acetyltransferase involved in O-antigen rhamnose acetylation. Required for bacteriophage resistance and bacterial adhesion,LPS modification,,[S196-S198]
+SPI-18,HlyE,"ClyA, SheA",Outer membrane,hemolysin HlyE,Exported toxin haemolysin to the outer membrane. Involved in host colonisation.,Colonisation,,"[S111, S199, S200]"
+SPI-18,TaiA,,Unknown,hypothetical protein,Novel invasin involved in increased macrophage phagocytosis,Invasin,,"[S111, S200]"
+SPI-19,SED_RS06205,YciI,Unknown,YciI family protein,Unknown function,Unclassified,,[S201-S203]
+SPI-19,SED_RS06210,,Unknown,hypothetical protein,Unknown function,Unclassified,,[S201-S203]
+SPI-19,SED_RS06220,,Unknown,DUF1311 domain-containing protein,Unknown function,Unclassified,,[S201-S203]
+SPI-19,SED_RS06225,,Unknown,hypothetical protein,Unknown function,Unclassified,,[S201-S203]
+SPI-19,SED_RS06230,,Unknown,hypothetical protein,Unknown function,T6SSSPI-19 immunity protein,,[S201-S203]
+SPI-19,SED_RS06235,LysM,Unknown,LysM peptidoglycan-binDing domain-containing protein,Unknown function,T6SSSPI-19 effector,,[S201-S203]
+SPI-19,SciK,"TssD-1, Hcp-1",Inner/Outer membrane,Hcp family type VI secretion system effector,Forms the inner tube of the T6SS,T6SSSPI-19 core component,,"[S122, S123, S201-S203]"
+SPI-19,SciA-1,"TssA-1, ImpA-1",Inner membrane,T6SS ImpA family N-terminal domain-containing protein,Forms part of the Sci cluSter and is associated with virulence,T6SSSPI-19 core component,,"[S50, S117, S201-S203]"
+SPI-19,SciS,"TssM, ImpL, IcmF, VasK, EvpO",Inner/Outer membrane,T6SS membrane subunit TssM,Forms the membrane compLex with TssJ and tssL. Key component that links the inner and outer membranes,T6SSSPI-19 core component,,"[S120-S122, S130, S201-S203]"
+SPI-19,SciA-2,"TssA-2, ImpA-2",Inner membrane,type VI secretion system protein TssA,Forms part of the Sci cluSter and is associated with virulence,T6SSSPI-19 core component,,"[S50, S117, S201-S203]"
+SPI-19,TagO,VasI,Unknown,T6SS-associated protein TagO,Unknown function,Unclassified,,"[S120, S201-S203]"
+SPI-19,SciG,"TssH, ClpV, ClpB, EvpG",Cytoplasm,T6SS ATPase TssH,Chaperone ATPase that depolymerises the sheath,T6SSSPI-19 core component,,"[S122-S124, S201-S203]"
+SPI-19,SciP,"TssL, ImpK, VasF, EvpN, DotU, IcmH",Inner/Outer membrane,type IVB secretion system protein IcmH/DotU,Forms the membrane compLex with TssJ and tssM,T6SSSPI-19 core component,,"[S120, S121, S201-S203]"
+SPI-19,SciO,"TssK, ImpJ, VasE, EvpM",Inner/Outer membrane,T6SS baseplate subunit TssK,"Forms the base compLex of T6SS with TssE, TssF, TssG and TssI (VgrG)",T6SSSPI-19 core component,,"[S120, S121, S201-S203]"
+SPI-19,SciN,"TssJ, VasD, EvpL",Inner/Outer membrane,T6SS lipoprotein TssJ,Forms the membrane compLex with TssL and tssM,T6SSSPI-19 core component,,"[S120, S121, S201-S203]"
+SPI-19,TagH,"ImpI, VasC",Unknown,T6SS-associated FHA domain protein TagH,Regulates T6SS post-translation,T6SSSPI-19 core component,,"[S120, S201-S203]"
+SPI-19,SciB,"TssG, ImpH, VasB, EvpA",Inner/Outer membrane,T6SS baseplate subunit TssG,"Forms the base compLex of T6SS with TssE, TssF, TssK and TssI (VgrG)",T6SSSPI-19 core component,,"[S120, S121, S201-S203]"
+SPI-19,SciC,"TssF, ImpG, VasA, EvpF",Inner/Outer membrane,T6SS baseplate subunit TssF,"Forms the base compLex of T6SS with TssE, TssG, TssK and TssI (VgrG)",T6SSSPI-19 core component,,"[S120-S122, S201-S203]"
+SPI-19,SciD,"TssE, EvpE",Inner/Outer membrane,T6SS baseplate subunit TssE,"Forms the base compLex of T6SS with TssF, TssG, TssK and TssI (VgrG)",T6SSSPI-19 core component,,"[S120, S121, S201-S203]"
+SPI-19,SciI,"TssC, ImpC/D, EvpB, VipB",Inner membrane,T6SS contractile sheath large subunit,Forms a contractile sheath-like arrangement with TssB,T6SSSPI-19 core component,,"[S120-S122, S201-S203]"
+SPI-19,SciH,"TssB, ImpB, EvpA, VipA",Inner membrane,T6SS contractile sheath small subunit,Forms a contractile sheath-like arrangement with TssC,T6SSSPI-19 core component,,"[S120, S121, S201-S203]"
+SPI-19,SciM,"TssD-2, Hcp-2",Inner/Outer membrane,Hcp family type VI secretion system effector,"Forms the inner tube of the T6SS that forms part of the Sci cluSter, paralog of SciK",T6SSSPI-19 core component,,"[S122, S123, S201-S203]"
+SPI-19,TssI,"VgrG, VrgS, EvpI",Inner/Outer membrane,T6SS tip protein VgrG,"Forms the base compLex of T6SS with TssE, TssF, TssG and TssK",T6SSSPI-19 core component,,"[S120-S122, S201-S203]"
+SPI-19,Rhs main,,Cytoplasm,RHS element core protein,Unknown function,T6SSSPI-19 effector,,[S201-S203]
+SPI-19,SED_RS06340,,Unknown,hypothetical protein,Unknown function,T6SSSPI-19 immunity protein,,[S201-S203]
+SPI-19,RhsImain,,Inner/Outer membrane,RHS repeat-associated core domain-containing,Unknown function,T6SSSPI-19 immunity protein,,[S201-S203]
+SPI-19,SED_RS06350,,Unknown,tetratricopeptide repeat protein,Unknown function,Unclassified,,[S201-S203]
+SPI-19,SED_RS06355,,Unknown,tetratricopeptide repeat protein,Unknown function,Unclassified,,[S201-S203]
+SPI-19,SED_RS06370,,Unknown,hypothetical protein,Unknown function,Unclassified,,[S201-S203]
+SPI-19,SED_RS06375,,Unknown,hypothetical protein,Unknown function,Unclassified,,[S201-S203]
+SPI-19,SED_RS06380,,Unknown,hypothetical protein,Unknown function,Unclassified,,[S201-S203]
+SPI-20,SARI_RS25200,,Unknown,type I toxin-antitoxin system SymE family toxin,Endoribonuclease,Unclassified,,"[S41, S50, S204]"
+SPI-20,SciA-1,"TssA-1, ImpA-1",Inner membrane,T6SS ImpA family N-terminal domain-containing protein,Forms part of the Sci cluSter and is associated with virulence,T6SSSPI-20 core component,,"[S41, S50, S117, S204]"
+SPI-20,SARI_RS12655,,Unknown,GIY-YIG nuclease family protein,Unknown function,Unclassified,,"[S41, S204]"
+SPI-20,SARI_RS23105,,Unknown,hypothetical protein,Unknown function,Unclassified,,"[S41, S204]"
+SPI-20,SARI_RS12660,,Unknown,hypothetical protein,Unknown function,Unclassified,,"[S41, S204]"
+SPI-20,SciD,"TssE, EvpE",Inner/Outer membrane,T6SS baseplate subunit TssE,"Forms the base compLex of T6SS with TssF, TssG, TssK and TssI (VgrG)",T6SSSPI-20 core component,,"[S120, S121, S204]"
+SPI-20,SciN,"TssJ, VasD, EvpL",Inner/Outer membrane,T6SS lipoprotein TssJ,Forms the membrane compLex with TssL and tssM,T6SSSPI-20 core component,,"[S120, S121, S204]"
+SPI-20,SciB,"TssG, ImpH, VasB, EvpA",Inner/Outer membrane,T6SS baseplate subunit TssG,"Forms the base compLex of T6SS with TssE, TssF, TssK and TssI (VgrG)",T6SSSPI-20 core component,,"[S120, S121, S204]"
+SPI-20,SciC,"TssF, ImpG, VasA, EvpF",Inner/Outer membrane,T6SS baseplate subunit TssF,"Forms the base compLex of T6SS with TssE, TssG, TssK and TssI (VgrG)",T6SSSPI-20 core component,,"[S120-S122, S204]"
+SPI-20,SARI_RS12685,,Unknown,DUF805 domain-containing protein,Unknown function,Unclassified,,[S204]
+SPI-20,SARI_RS12690,,Unknown,hypothetical protein,Unknown function,Unclassified,,[S204]
+SPI-20,SciA-2,"TssA-2, ImpA-2",Inner membrane,type VI secretion system protein TssA,Forms part of the base compLex,T6SSSPI-20 core component,,"[S120, S204, S205]"
+SPI-20,SciS,"TssM, ImpL, IcmF, VasK, EvpO",Inner/Outer membrane,type VI secretion protein VasK,Forms the membrane compLex with TssJ and tssL. Key component that links the inner and outer membranes,T6SSSPI-20 core component,,"[S120-S122, S130, S204]"
+SPI-20,SARI_RS12705,,Unknown,hypothetical protein,Unknown function,Unclassified,,[S204]
+SPI-20,SARI_RS12710,,Unknown,PAAR domain-containing protein,Unknown function,Unclassified,,[S204]
+SPI-20,SARI_RS12715,,Unknown,SUMF1/EgtB/PvdO family nonheme iron enzyme,Unknown function,Unclassified,,[S204]
+SPI-20,SARI_RS12720,,Unknown,hypothetical protein,Unknown function,Unclassified,,[S204]
+SPI-20,TssI,"VgrG, VrgS, EvpI",Inner/Outer membrane,T6SS tip protein VgrG,"Forms the base compLex of T6SS with TssE, TssF, TssG and TssK",T6SSSPI-20 core component,,"[S120-S122, S204]"
+SPI-20,SARI_RS12730,,Unknown,hypothetical protein,Unknown function,Unclassified,,[S204]
+SPI-20,SARI_RS12735,,Unknown,hypothetical protein,Unknown function,Unclassified,,[S204]
+SPI-20,Rhs,,Cytoplasm,type IV secretion protein Rhs,Unknown function,Unclassified,,[S204]
+SPI-20,SciG,"TssH, ClpV, ClpB",Cytoplasm,protein disaggregation chaperone,Chaperone ATPase that depolymerises the sheath,T6SSSPI-20 core component,,"[S122-S124, S204]"
+SPI-20,SciK,"TssD, Hcp",Inner/Outer membrane,T6SS effector Hcp,"Forms the inner tube of the T6SS that forms part of the Sci cluSter, paralog of SciM",T6SSSPI-20 core component,,"[S122, S123, S204]"
+SPI-20,OmpA,,Outer membrane,OmpA family protein,Stabilises and maintains the outer membrane,T6SSSPI-20 core component,,"[S204, S206]"
+SPI-20,SciP,"TssL, ImpK, VasF, EvpN, DotU, IcmH",Inner/Outer membrane,"T6SS protein TssL, short form",Forms the membrane compLex with TssJ and tssM,T6SSSPI-20 core component,,"[S120, S121, S204]"
+SPI-20,SciO,"TssK, ImpJ, VasE, EvpM",Inner/Outer membrane,T6SS baseplate subunit TssK,"Forms the base compLex of T6SS with TssE, TssF, TssG and TssI (VgrG)",T6SSSPI-20 core component,,"[S120, S121, S204]"
+SPI-20,SciI,"TssC, ImpC/D, EvpB, VipB",Inner membrane,T6SS contractile sheath large subunit,Forms a contractile sheath-like arrangement with TssB,T6SSSPI-20 core component,,"[S120-S122, S204]"
+SPI-20,SciH,"TssB, ImpB, EvpA, VipA",Inner membrane,T6SS contractile sheath small subunit,Forms a contractile sheath-like arrangement with TssC,T6SSSPI-20 core component,,"[S120, S121, S204]"
+SPI-20,SARI_RS12780,,Unknown,DUF2913 family protein,Unknown function,Unclassified,,[S204]
+SPI-20,SARI_RS12785,,Unknown,DUF4942 domain-containing protein,Unknown function,Unclassified,,[S204]
+SPI-21,SciD-1,"TssE-1, EvpE-1",Inner/Outer membrane,type VI secretion system baseplate subunit TssE,"Forms the base compLex of T6SS with TssF, TssG, TssK and TssI (VgrG)",T6SSSPI-21 core component,,"[S41, S120, S121, S204]"
+SPI-21,SARI_RS12070,,Unknown,bacteriocin immunity protein,Unknown function,Immunity protein,,"[S41, S204]"
+SPI-21,SciD-2,"TssE-2, EvpE-2",Inner/Outer membrane,type VI secretion system baseplate subunit TssE,"Forms the base compLex of T6SS with TssF, TssG, TssK and TssI (VgrG)",T6SSSPI-21 core component,,"[S41, S120, S121, S204]"
+SPI-21,ImmE2,,Unknown,colicin immunity protein ImmE2,Unknown function,Unclassified,,"[S41, S204]"
+SPI-21,SARI_RS12085,,Unknown,pyocin-S1 immunity protein,Bacteriocin that causes cell death,Immunity protein,,"[S41, S204]"
+SPI-21,SciD-3,"TssE-3, EvpE-3",Inner/Outer membrane,type VI secretion system baseplate subunit TssE,"Forms the base compLex of T6SS with TssF, TssG, TssK and TssI (VgrG)",T6SSSPI-21 core component,,"[S41, S120, S121, S204]"
+SPI-21,SARI_RS12095,,Unknown,DUF6201 family protein,Unknown function,Unclassified,,"[S41, S204]"
+SPI-21,SARI_RS12100,,Unknown,DUF6402 family protein,Unknown function,Unclassified,,"[S41, S204]"
+SPI-21,TssI-1,"VgrG-1, VrgS-1, EvpI-1",Inner/Outer membrane,type VI secretion system tip protein VgrG,"Forms the base compLex of T6SS with TssE, TssF, TssG and TssK",T6SSSPI-21 core component,,"[S41, S120-S122, S204]"
+SPI-21,SciD-4,"TssE-4, EvpE-4",Inner/Outer membrane,type VI secretion system baseplate subunit TssE,"Forms the base compLex of T6SS with TssF, TssG, TssK and TssI (VgrG)",T6SSSPI-21 core component,,"[S41, S120, S121, S204]"
+SPI-21,SARI_RS23045,,Unknown,hypothetical protein,Unknown function,Unclassified,,"[S41, S204]"
+SPI-21,SARI_RS12120,,Unknown,DUF6402 family protein,Unknown function,Unclassified,,"[S41, S204]"
+SPI-21,SARI_RS23885,,Unknown,"contractile injection system protein, VgrG/Pvc8 family",Unknown function,Unclassified,,"[S41, S204]"
+SPI-21,SARI_RS12130,,Unknown,hypothetical protein,Unknown function,Unclassified,,"[S41, S204]"
+SPI-21,SARI_RS12135,,Unknown,DUF3289 family protein,Unknown function,Unclassified,,"[S41, S204]"
+SPI-21,TssI-2,"VgrG-2, VrgS-2, EvpI-2",Inner/Outer membrane,type VI secretion system tip protein VgrG,"Forms the base compLex of T6SS with TssE, TssF, TssG and TssK",T6SSSPI-21 core component,,"[S41, S120-S122, S204]"
+SPI-21,SciN-1,"TssJ-1, VasD-1, EvpL-1",Inner/Outer membrane,type VI secretion system lipoprotein TssJ,Forms the membrane compLex with TssL and tssM,T6SSSPI-21 core component,,"[S41, S120, S121, S204]"
+SPI-21,SciD-5,"TssE-4, EvpE-4",Inner/Outer membrane,GPW/gp25 family protein,Unknown function,T6SSSPI-21 core component,,"[S41, S204]"
+SPI-21,SARI_RS12155,,Unknown,bacteriocin immunity protein,Unknown function,Unclassified,,"[S41, S204]"
+SPI-21,SARI_RS25165,,Unknown,S-type pyocin domain-containing protein,Bacteriocin that causes cell death,Immunity protein,,"[S41, S204]"
+SPI-21,TssI-3,"VgrG-3, VrgS-3, EvpI-3",Inner/Outer membrane,type VI secretion system tip protein VgrG,"Forms the base compLex of T6SS with TssE, TssF, TssG and TssK",T6SSSPI-21 core component,,"[S41, S120-S122, S204]"
+SPI-21,SciN-2,"TssJ-2, VasD-2, EvpL-2",Inner/Outer membrane,type VI secretion system lipoprotein TssJ,Forms the membrane compLex with TssL and tssM,T6SSSPI-21 core component,,"[S41, S120, S121, S204]"
+SPI-21,SciB,"TssG, ImpH, VasB, EvpA",Inner/Outer membrane,type VI secretion system baseplate subunit TssG,"Forms the base compLex of T6SS with TssE, TssF, TssK and TssI (VgrG)",T6SSSPI-21 core component,,"[S41, S120, S121, S204]"
+SPI-21,SciC,"TssF, ImpG, VasA, EvpF",Inner/Outer membrane,type VI secretion system baseplate subunit TssF,"Forms the base compLex of T6SS with TssE, TssG, TssK and TssI (VgrG)",T6SSSPI-21 core component,,"[S41, S120-S122, S204]"
+SPI-21,SciA,"TssA, ImpA",Inner membrane,type VI secretion system protein TssA,Forms part of the base compLex,T6SSSPI-21 core component,,"[S41, S120, S204, S205]"
+SPI-21,SARI_RS12185,,Unknown,PASTA domain-containing protein,Unknown function,Unclassified,,"[S41, S204]"
+SPI-21,SARI_RS12190,,Unknown,tetratricopeptide repeat protein,Unknown function,Unclassified,,"[S41, S204]"
+SPI-21,SARI_RS23895,,Unknown,hypothetical protein,Unknown function,Unclassified,,"[S41, S204]"
+SPI-21,SciS,"TssM, ImpL, IcmF, VasK, EvpO",Inner/Outer membrane,type VI secretion protein VasK,Forms the membrane compLex with TssJ and tssL. Key component that links the inner and outer membranes,T6SSSPI-21 core component,,"[S41, S120-S122, S130, S204]"
+SPI-21,SARI_RS12205,,Unknown,hypothetical protein,Unknown function,Unclassified,,"[S41, S204]"
+SPI-21,SARI_RS23055,,Unknown,PAAR motif family protein,Unknown function,Unclassified,,"[S41, S204]"
+SPI-21,SARI_RS23900,,Unknown,hypothetical protein,Unknown function,Unclassified,,"[S41, S204]"
+SPI-21,SARI_RS23905,,Unknown,hypothetical protein,Unknown function,Unclassified,,"[S41, S204]"
+SPI-21,SARI_RS25175,,Unknown,hypothetical protein,Unknown function,Unclassified,,"[S41, S204]"
+SPI-21,SARI_RS24870,,Unknown,hypothetical protein,Unknown function,Unclassified,,"[S41, S204]"
+SPI-21,SARI_RS12230,,Unknown,hypothetical protein,Unknown function,Unclassified,,"[S41, S204]"
+SPI-21,SARI_RS12245,,Unknown,PAAR motif family protein,Unknown function,Unclassified,,"[S41, S204]"
+SPI-21,SARI_RS12250,,Unknown,hypothetical protein,Unknown function,Unclassified,,"[S41, S204]"
+SPI-21,SARI_RS12255,,Unknown,glycoside hydrolase family protein,Unknown function,Unclassified,,"[S41, S204]"
+SPI-21,TssI-4,"VgrG-4, VrgS-4, EvpI-4",Inner/Outer membrane,type VI secretion system tip protein VgrG,"Forms the base compLex of T6SS with TssE, TssF, TssG and TssK",T6SSSPI-21 core component,,"[S41, S120-S122, S204]"
+SPI-21,SciG,"TssH, ClpV, ClpB, EvpG",Cytoplasm,protein disaggregation chaperone,Chaperone ATPase that depolymerises the sheath,T6SSSPI-21 core component,,"[S41, S122-S124, S204]"
+SPI-21,SciK,"TssD, Hcp",Inner/Outer membrane,Hcp family type VI secretion system effector,Forms the inner tube of the T6SS,T6SSSPI-21 core component,,"[S41, S122, S123, S204]"
+SPI-21,OmpA,,Membrane,OmpA family protein,Stabilises and maintains the outer membrane,T6SSSPI-21 core component,,"[S41, S204, S206]"
+SPI-21,SciP,"TssL, ImpK, VasF, EvpN, DotU, IcmH",Inner/Outer membrane,"type VI secretion system protein TssL, short form",Forms the membrane compLex with TssJ and tssM,T6SSSPI-21 core component,,"[S41, S120, S121, S204]"
+SPI-21,SciO,"TssK, ImpJ, VasE, EvpM",Inner/Outer membrane,type VI secretion system baseplate subunit TssK,"Forms the base compLex of T6SS with TssE, TssF, TssG and TssI (VgrG)",T6SSSPI-21 core component,,"[S41, S120, S121, S204]"
+SPI-21,SciI,"TssC, ImpC/D, EvpB, VipB",Inner membrane,type VI secretion system contractile sheath large subunit,Forms a contractile sheath-like arrangement with TssB,T6SSSPI-21 core component,,"[S41, S120-S122, S204]"
+SPI-21,SciH,"TssB, ImpB, EvpA, VipA",Inner membrane,type VI secretion system contractile sheath small subunit,Forms a contractile sheath-like arrangement with TssC,T6SSSPI-21 core component,,"[S41, S120, S121, S204]"
+SPI-22,SBG_1232,,Unknown,DUF4280 domain-containing protein,Unknown function,Unclassified,,"[S13, S204, S207]"
+SPI-22,SciA,"TssA, ImpA",Inner membrane,T6SS protein TssA,Forms part of the base compLex,T6SSSPI-22 core component,,"[S13, S120, S204, S205, S207]"
+SPI-22,SciS,"TssM, ImpL, IcmF, VasK, EvpO",Inner/Outer membrane,IcmF-related protein,Forms the membrane compLex with TssJ and tssL. Key component that links the inner and outer membranes,T6SSSPI-22 core component,,"[S13, S120-S122, S130, S204, S207]"
+SPI-22,SciP,"TssL, ImpK, VasF, EvpN, DotU, IcmH",Inner/Outer membrane,DotU family type IV/VI secretion system protein,Forms the membrane compLex with TssJ and tssM,T6SSSPI-22 core component,,"[S13, S120, S204, S205, S207]"
+SPI-22,SciO,"TssK, ImpJ, VasE, EvpM",Inner/Outer membrane,T6SS baseplate subunit TssK,"Forms the base compLex of T6SS with TssE, TssF, TssG and TssI (VgrG)",T6SSSPI-22 core component,,"[S13, S120, S204, S205, S207]"
+SPI-22,Cts2N,,Unknown,T6SS protein Cts2N,Unknown function,Unclassified,,"[S13, S204, S207]"
+SPI-22,SciH,"TssB, ImpB, EvpA, VipA",Inner membrane,T6SS contractile sheath small subunit,Forms a contractile sheath-like arrangement with TssC,T6SSSPI-22 core component,,"[S13, S120, S204, S205, S207]"
+SPI-22,SciI,"TssC, ImpC/D, EvpB, VipB",Inner membrane,T6SS contractile sheath large subunit,Forms a contractile sheath-like arrangement with TssB,T6SSSPI-22 core component,,"[S13, S120-S122, S204, S207]"
+SPI-22,SciK,"TssD, Hcp",Inner/Outer membrane,T6SS tube protein Hcp,"Forms the inner tube of the T6SS that forms part of the Sci cluSter, paralog of SciM",T6SSSPI-22 core component,,"[S13, S120, S204, S205, S207]"
+SPI-22,SciD,"TssE, EvpE",Inner/Outer membrane,GPW/gp25 family protein,Unknown function,T6SSSPI-22 core component,,"[S13, S204, S207]"
+SPI-22,SciC,"TssF, ImpG, VasA, EvpF",Inner/Outer membrane,T6SS baseplate subunit TssF,"Forms the base compLex of T6SS with TssE, TssG, TssK and TssI (VgrG)",T6SSSPI-22 core component,,"[S13, S120-S122, S204, S207]"
+SPI-22,SciB,"TssG, ImpH, VasB, EvpA",Inner/Outer membrane,T6SS baseplate subunit TssG,"Forms the base compLex of T6SS with TssE, TssF, TssK and TssI (VgrG)",T6SSSPI-22 core component,,"[S13, S120, S121, S204, S207]"
+SPI-22,SciG,"TssH, ClpV, ClpB, EvpG",Cytoplasm,T6SS ATPase TssH,Chaperone ATPase that depolymerises the sheath,T6SSSPI-22 core component,,"[S13, S122-S124, S204, S207]"
+SPI-22,SBG_1245,,Unknown,hypothetical protein,Unknown function,Unclassified,,"[S13, S204, S207]"
+SPI-22,TssI,"VgrG, VrgS, EvpI",Inner/Outer membrane,T6SS tip protein VgrG,"Forms the base compLex of T6SS with TssE, TssF, TssG and TssK",T6SSSPI-22 core component,,"[S13, S120-S122, S204, S207]"
+SPI-22,SBG_1247,,Unknown,hypothetical protein,Unknown function,Unclassified,,"[S13, S204, S207]"
+SPI-23,DAD50_12270,,Unknown,DUF4102 domain-containing protein,Unknown function,Unclassified,,[S208]
+SPI-23,DAD50_12265,,Unknown,hypothetical protein,Unknown function,Unclassified,,[S208]
+SPI-23,DAD50_12255,,Unknown,AIPR (Abortive infection phage resistance protein) family protein,Unknown function,Unclassified,,[S208]
+SPI-23,PilV,PotR,Unknown,shufflon system plasmid conjugative transfer pilus tip adhesin PilV,"Attaches to a larGer PilS protein, which causes pili detachment and cell immobilisation. Inhibits bacterial self-association",Adhesin,,"[S44, S208, S209]"
+SPI-23,BfpA,TalN,Unknown,Major structural subunit of bundle-forming pilus precursor,"Encodes bundlin, a major pilin subunit, required for bundle forming pili formation",Adhesin,,"[S44, S208, S210]"
+SPI-23,TraD,KayT,Unknown,conjugal transfer protein TraD,Encodes a relaxase and a T4SS coupling protein,Unclassified,,"[S44, S148, S208] "
+SPI-23,MobA,"MobL, PikL",Unknown,MobQ family relaxase,Encodes a relaxase and a T4SS coupling protein,Unclassified,,"[S44, S148, S208]"
+SPI-23,DAD50_12230,,Unknown,abortive infection system antitoxin AbiGi family protein,Unknown function,Unclassified,,[S208]
+SPI-23,DAD50_12220,,Unknown,hypothetical protein,Unknown function,Unclassified,,[S208]
+SPI-23,DAD50_12215,,Unknown,hypothetical protein,Unknown function,Unclassified,,[S208]
+SPI-23,DAD50_12210,,Unknown,hypothetical protein,Unknown function,Unclassified,,[S208]
+SPI-23,DAD50_12205,,Unknown,hypothetical protein,Unknown function,Unclassified,,[S208]
+SPI-23,DAD50_12200,,Unknown,hypothetical protein,Unknown function,Unclassified,,[S208]
+SPI-23,DAD50_12195,,Unknown,hypothetical protein,Unknown function,Unclassified,,[S208]
+SPI-23,DAD50_12190,,Unknown,hypothetical protein,Unknown function,Unclassified,,[S208]
+SPI-23,TroN,,Unknown,hypothetical protein,Unknown function,Unclassified,,"[S44, S208]"
+SPI-23,DAD50_12180,,Unknown,hypothetical protein,Unknown function,Unclassified,,[S208]
+SPI-23,DAD50_12175,,Unknown,hypothetical protein,Unknown function,Unclassified,,[S208]
+SPI-23,DAD50_12170,,Unknown,hypothetical protein,Unknown function,Unclassified,,[S208]
+SPI-23,DAD50_12165,,Unknown,DotA/TraY family protein,Unknown function,Unclassified,,[S208]
+SPI-23,DAD50_12160,,Unknown,hypothetical protein,Unknown function,Unclassified,,[S208]
+SPI-23,DAD50_12155,,Unknown,restriction endonuclease,Unknown function,Unclassified,,[S208]
+SPI-23,DAD50_12150,,Unknown,hypothetical protein,Unknown function,Unclassified,,[S208]
+SPI-23,TigR,,Unknown,hypothetical protein,Unknown function,Unclassified,,"[S44, S208]"
+SPI-23,DAD50_12140,,Unknown,NUDIX domain-containing protein,Unknown function,Unclassified,,[S208]
+SPI-23,DAD50_12135,,Unknown,ClbS/DfsB family four-helix bundle protein,Unknown function,Unclassified,,[S208]
+SPI-23,DAD50_12130,,Unknown,replication/maintenance protein RepL,Unknown function,Unclassified,,[S208]
+SPI-23,RepL,,Unknown,DNA-binDing protein,Unknown function,Unclassified,,"[S44, S208]"
+SPI-23,DAD50_12120,,Unknown,hypothetical protein,Unknown function,Unclassified,,[S208]
+SPI-23,Hns,,Unknown,H-NS family nucleoid-associated regulatory protein,Promotes Salmonella growth,Unclassified,,"[S44, S208, S211]"
+SPI-23,DAD50_12105,,Unknown,SLATT domain-containing protein,Unknown function,Unclassified,,[S208]
+SPI-23,DAD50_12100,,Unknown,nucleotidyltransferase,Unknown function,Unclassified,,[S208]
+SPI-23,DAD50_12095,,Unknown,hypothetical protein,Unknown function,Unclassified,,[S208]
+SPI-23,LilM,,Unknown,hypothetical protein,Unknown function,Unclassified,,"[S44, S208]"
+SPI-23,AlpA,MstR,Unknown,AlpA family transcriptional regulator,Transcriptional regulator,Unclassified,,"[S44, S166, S208]"
+SPI-23,MarT,,Unknown,DUF6387 family protein,Unknown function,Unclassified,,"[S44, S208]"
+SPI-23,DAD50_12075,,Unknown,hypothetical protein,Unknown function,Unclassified,,[S208]
+SPI-24,SinH,SivH,Outer membrane,"adherence and invasion outermembrane protein (Inv,enhances Peyer's patches colonization)",Colonises the peyers patch,Adhesin/Colonisation,,"[S4, S8, S45, S46, S212]"
+SPI-24,SinI,SivI,Outer membrane,SinI family autotransporter-associated protein,Invasin. Only present in S. bongori,Invasin,,"[S45, S46, S212]"
+SPI-24,RatA,,Outer membrane,DUF823/DUF824 repeat adhesin RatA,Involved in intestinal colonisation,Adhesin/Colonisation,,"[S45, S46, S212]"
+SPI-24,RatB,,Outer membrane,DUF823/DUF824 repeat adhesin RatB,Macrophage survival and required for Salmonella shedding,Intracellular survival,,"[S4, S8, S13, S46, S212]"
+SPI-24,RatC,,Outer membrane,conserved hypothetical protein,Macrophage survival and required for Salmonella shedding,Intracellular survival,,"[S13, S46, S212]"
+SPI-24,ShdA,,Outer membrane,fibronectin-binDing autotransporter adhesin ShdA for host colonisation,Autotransporter Type 5 secretion syStem (T5SS) protein that binds fibronectin. Required for Salmonella shedding,Adhesin,,"[S4, S8, S45, S46, S101, S212]"
