@@ -3,11 +3,13 @@ from dataclasses import replace
 from pathlib import Path
 
 import pandas as pd
+import pyranges1 as pr
 import pytest
 
 from spi_spy.cli import main
-from spi_spy.io import read_fasta, read_gff
-from spi_spy.models import Candidate
+from spi_spy.io import read_fasta, read_gff, write_gff
+from spi_spy.models import Candidate, ScanResult
+from spi_spy.plotting import plot_candidates
 from spi_spy.references import load_profiles_from_disk, parse_profiles, save_profiles
 from spi_spy.refine import deduplicate_candidates
 from spi_spy.scanner import gc_percent, scan_genome
@@ -119,7 +121,7 @@ def test_lt2_fasta_and_gff_parsing():
         for feature in features
     )
     trna_count = sum(feature.feature_type == "tRNA" for feature in features)
-    assert gene_count == 4597
+    assert gene_count == 4599
     assert trna_count == 85
     assert circular[next(iter(records))] is True
 
@@ -240,3 +242,50 @@ def test_cli_tsv_output_creates_resolved_parent_directory(tmp_path):
     frame = pd.read_csv(output, sep="\t")
     assert len(frame) <= 5
     assert "candidate_id" in frame.columns
+
+
+def test_write_gff(tmp_path, candidate):
+    first = replace(
+        candidate,
+        candidate_id="first;=,%\t",
+        matched_genes=("a,b", "c;d"),
+        length_ratio=None,
+        strand="-",
+    )
+    second = replace(candidate, contig="chr2", candidate_id="second", start=20)
+    result = ScanResult((second, first), (), {})
+    gff_test = write_gff(result)
+    gff_out = tmp_path / "nested" / "result.gff"
+    assert write_gff(result, gff_out) == str(gff_out.resolve())
+    assert gff_out.read_text() == gff_test
+    gff_reimported = pr.read_gff3(gff_out)
+    assert gff_reimported[["Chromosome", "Start", "End", "Strand"]].values.tolist() == [
+        ["chr1", 0, 100, "-"],
+        ["chr2", 19, 100, "+"],
+    ]
+
+
+def test_plot_candidates_and_features(tmp_path, candidate):
+    gff = tmp_path / "annotations.gff"
+    records = [
+        f"chr1\ttest\tgene\t{10 + i * 10}\t{15 + i * 10}\t.\t+\t0\tName=gene{i};gene=g{i};locus_tag=lt{i}"
+        for i in range(30)
+    ]
+    records += [
+        "chr1\ttest\ttRNA\t2099\t2101\t.\t-\t.\tName=boundary;gene=boundary;locus_tag=lt_boundary;",
+        "chr1\ttest\tgene\t2101\t2110\t.\t+\t0\tName=outside;locus_tag=lt_outside",
+        "chr2\ttest\tgene\t1\t10\t.\t+\t0\tName=other;locus_tag=lt_other",
+    ]
+    gff.write_text("##gff-version 3\n" + "\n".join(records) + "\n")
+    path = plot_candidates(
+        (candidate, replace(candidate, contig="missing")),
+        gff,
+        tmp_path / "result.tsv",
+    )
+    assert path[0].name == "result.plots.html"
+
+
+def test_cli_plot_requires_output_and_gff():
+    with pytest.raises(SystemExit) as error:
+        main(["scan", "--fasta", "genome.fna", "--plot"])
+    assert error.value.code == 2

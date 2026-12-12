@@ -24,8 +24,8 @@ def plot_candidates(
         features = annotations[
             (annotations["Chromosome"] == candidate.contig)
             & (annotations["Feature"].isin(["gene"]))
-            & (annotations["Start"] < end)
-            & (annotations["End"] > start)
+            & (annotations["Start"] <= end)
+            & (annotations["End"] >= start)
         ]
         features["Label"] = (
             features["gene"]
@@ -43,6 +43,7 @@ def plot_candidates(
             )
             for _, f in features.iterrows()
         ]
+        print(features)
         spi = pr.PyRanges(
             {
                 "Chromosome": [candidate.contig],
