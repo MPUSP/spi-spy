@@ -96,7 +96,6 @@ Scans a genome for SPI candidates.
 | `--output`             | Output file prefix; Extensions are added automatically. | Standard output               |
 | `--format`             | One or more output formats: `tsv`, `json`, `gff`.       | `tsv`                         |
 | `--top`                | Maximum number of candidates to report.                 | No limit                      |
-| `--gc-window`          | Accepted by the parser, but currently unused.           | `100`                         |
 | `--neighbor-window`    | Length of flanking regions for GC calculation.          | `5000`                        |
 | `--length-tolerance`   | Tolerance for profile's minimum and maximum lengths.    | `0.20`                        |
 | `--minimum-confidence` | Minimum confidence, e.g. `insufficient`.                | `weak`                        |

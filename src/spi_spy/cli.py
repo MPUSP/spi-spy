@@ -22,7 +22,13 @@ def build_parser() -> argparse.ArgumentParser:
 
     # Parse sub-command
     parse = subcommands.add_parser(
-        "parse", help="parse reference tables and export profiles"
+        "parse",
+        help="""
+        Parse reference tables and export profiles.
+        This command is normally not required to be run by the user.
+        It will attempt to (re-)import SPI reference tables published by
+        Sia et al., 2025, https://www.sciencedirect.com/science/article/pii/S0966842X25000381.
+        """,
     )
     parse.add_argument(
         "--reference-dir",
@@ -38,9 +44,21 @@ def build_parser() -> argparse.ArgumentParser:
     )
 
     # Scan sub-command
-    scan = subcommands.add_parser("scan", help="scan a FASTA genome")
-    scan.add_argument("--fasta", required=True, type=Path, help="genome FASTA")
-    scan.add_argument("--gff", type=Path, help="optional GFF3/GFF annotation")
+    scan = subcommands.add_parser(
+        "scan",
+        help="""
+        Scan a FASTA genome for potential SPIs.
+        This is the main command for SPI-Spy.
+        It will analyze the genome sequence and annotation
+        of the input genome to identify potential SPIs.
+        """,
+    )
+    scan.add_argument(
+        "--fasta", required=True, type=Path, help="genome sequence in FASTA format"
+    )
+    scan.add_argument(
+        "--gff", required=True, type=Path, help="genome annotation in GFF3/GFF format"
+    )
     scan.add_argument(
         "--profiles",
         type=Path,
@@ -57,17 +75,40 @@ def build_parser() -> argparse.ArgumentParser:
         choices=["tsv", "json", "gff"],
         nargs="+",
         default=["tsv", "json", "gff"],
+        type=str,
+        help="Output format(s) for the scan results",
     )
-    scan.add_argument("--top", type=int)
-    scan.add_argument("--gc-window", type=int, default=100)
-    scan.add_argument("--neighbor-window", type=int, default=5000)
-    scan.add_argument("--length-tolerance", type=float, default=0.20)
+    scan.add_argument(
+        "--top",
+        type=int,
+        help="number of top candidates to report, by default all candidates are reported",
+        default=None,
+    )
+    scan.add_argument(
+        "--neighbor-window",
+        type=int,
+        default=5000,
+        help="length of flanking regions for GC calculation",
+    )
+    scan.add_argument(
+        "--length-tolerance",
+        type=float,
+        default=0.20,
+        help="tolerance for profile's minimum and maximum lengths",
+    )
     scan.add_argument(
         "--minimum-confidence",
         choices=("insufficient", "weak", "moderate", "strong"),
+        type=str,
         default="weak",
+        help="minimum confidence level for reported candidates",
     )
-    scan.add_argument("--include-fasta-only", action="store_true")
+    scan.add_argument(
+        "--include-fasta-only",
+        action="store_true",
+        default=False,
+        help="include candidates based only on FASTA sequence, ignoring GFF annotation; CURRENTLY NOT IMPLEMENTED!",
+    )
     scan.add_argument(
         "--plot",
         action="store_true",
