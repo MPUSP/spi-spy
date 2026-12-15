@@ -9,6 +9,10 @@ from .models import Candidate
 FLANK_SIZE = 2000
 
 
+def rgb_to_hex(r, g, b):
+    return f"#{r:02X}{g:02X}{b:02X}"
+
+
 def plot_candidates(
     candidates: tuple[Candidate, ...], gff: Path, output_prefix: Path
 ) -> list[Path]:
@@ -16,9 +20,51 @@ def plot_candidates(
         return []
 
     annotations = pr.read_gff3(gff)
+
+    # set graphical plot options
     pe.set_engine("plotly")
+    pe.set_options({"arrow_size": 0.005, "interval_height": 0.2, "track_bg": "#f0f0f0"})
     figures = []
-    for index, candidate in enumerate(candidates, start=1):
+
+    # create colormap for all the detected SPIs
+    from matplotlib import colormaps
+
+    tab20 = colormaps["tab20"]
+    colors = [tab20(i)[:3] for i in range(tab20.N)]
+    colormap = {
+        candidate.spi: rgb_to_hex(*(int(c * 255) for c in colors[i % len(colors)]))
+        for i, candidate in enumerate(candidates)
+    }
+
+    # draw overview plot of all SPIs
+    all_spis = pr.PyRanges(
+        {
+            "Chromosome": [candidate.contig for candidate in candidates],
+            "Start": [candidate.start for candidate in candidates],
+            "End": [candidate.end for candidate in candidates],
+            "Strand": [candidate.strand for candidate in candidates],
+            "Label": [candidate.spi for candidate in candidates],
+            "PlotID": ["candidate" for _ in candidates],
+        }
+    )
+    overview = pe.plot(
+        pe.Track(
+            all_spis,
+            name="All SPIs",
+            outline_color="#333333",
+            fill_col="Label",
+            colormap=colormap,
+        ),
+        limits=(0, max(annotations.End)),
+        label="{Label}",
+        legend=True,
+        return_plot="fig",
+    )
+    overview.update_layout(height=300)
+    figures.append(overview)
+
+    # draw individual candidate plots
+    for _, candidate in enumerate(candidates, start=1):
         start = max(0, candidate.start - 1 - FLANK_SIZE)
         end = candidate.end + FLANK_SIZE
         features = annotations[
@@ -43,7 +89,6 @@ def plot_candidates(
             )
             for _, f in features.iterrows()
         ]
-        print(features)
         spi = pr.PyRanges(
             {
                 "Chromosome": [candidate.contig],
@@ -51,7 +96,7 @@ def plot_candidates(
                 "End": [candidate.end],
                 "Strand": [candidate.strand],
                 "Feature": ["SPI candidate"],
-                "gene": [candidate.spi],
+                "gene": [""],
                 "Name": [candidate.candidate_id],
                 "locus_tag": [""],
                 "product": [""],
@@ -66,8 +111,8 @@ def plot_candidates(
                 spi,
                 name=f"SPI:\n{candidate.spi}",
                 outline_color="#333333",
-                fill_col="gene",
-                colormap={candidate.spi: "green"},
+                fill_col="Label",
+                colormap=colormap,
             )
         ]
         if not features.empty:
@@ -96,7 +141,7 @@ def plot_candidates(
         )
 
         # export figure to HTML
-        figure.update_layout(height=350)
+        figure.update_layout(height=300)
         figures.append(figure)
 
     path = output_prefix.with_suffix(".plots.html")
