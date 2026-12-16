@@ -1,0 +1,44 @@
+{
+  "spi": "SPI-4",
+  "insertion_sites": {
+    "site_1": [
+      "ssb1"
+    ],
+    "site_2": [
+      "yjcB"
+    ]
+  },
+  "length_min": 23000,
+  "length_max": 27000,
+  "gc_min": 37.0,
+  "gc_max": 45.0,
+  "proteins": [
+    [
+      "SiiA",
+      "MotB"
+    ],
+    [
+      "SiiB",
+      "MotA",
+      "TolQ",
+      "ExbB"
+    ],
+    [
+      "SiiC",
+      "TolC"
+    ],
+    [
+      "SiiD"
+    ],
+    [
+      "SiiE"
+    ],
+    [
+      "SiiF"
+    ]
+  ],
+  "species": "S. bongori, S. enterica",
+  "subspecies": "I, II, IIIa (variable), IIIb (variable), IV, VI",
+  "serovars": "All serovars",
+  "source_text": "ssb1 (tRNA-like sequence), yjcB"
+}

@@ -1,0 +1,36 @@
+{
+  "spi": "SPI-15",
+  "insertion_sites": {
+    "site_1": [
+      "glyU"
+    ],
+    "site_2": [
+      "DUF1460 domain"
+    ]
+  },
+  "length_min": 5000,
+  "length_max": 7000,
+  "gc_min": 49.0,
+  "gc_max": 50.0,
+  "proteins": [
+    [
+      "STY3188"
+    ],
+    [
+      "STY3189"
+    ],
+    [
+      "STY3190"
+    ],
+    [
+      "STY3191"
+    ],
+    [
+      "DUF4145"
+    ]
+  ],
+  "species": "S. enterica",
+  "subspecies": "I",
+  "serovars": "S. Typhi",
+  "source_text": "glyU tRNA, DUF1460 domain"
+}

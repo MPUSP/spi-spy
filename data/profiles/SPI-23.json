@@ -1,0 +1,144 @@
+{
+  "spi": "SPI-23",
+  "insertion_sites": {
+    "site_1": [
+      "asnT",
+      "asnU",
+      "asnV",
+      "asnW",
+      "asnX",
+      "asnY",
+      "asnZ"
+    ],
+    "site_2": [
+      "xerC"
+    ]
+  },
+  "length_min": 36000,
+  "length_max": 37000,
+  "gc_min": 38.0,
+  "gc_max": 39.0,
+  "proteins": [
+    [
+      "DAD50_12270"
+    ],
+    [
+      "DAD50_12265"
+    ],
+    [
+      "DAD50_12255"
+    ],
+    [
+      "PilV",
+      "PotR"
+    ],
+    [
+      "BfpA",
+      "TalN"
+    ],
+    [
+      "TraD",
+      "KayT"
+    ],
+    [
+      "MobA",
+      "MobL",
+      "PikL"
+    ],
+    [
+      "DAD50_12230"
+    ],
+    [
+      "DAD50_12220"
+    ],
+    [
+      "DAD50_12215"
+    ],
+    [
+      "DAD50_12210"
+    ],
+    [
+      "DAD50_12205"
+    ],
+    [
+      "DAD50_12200"
+    ],
+    [
+      "DAD50_12195"
+    ],
+    [
+      "DAD50_12190"
+    ],
+    [
+      "TroN"
+    ],
+    [
+      "DAD50_12180"
+    ],
+    [
+      "DAD50_12175"
+    ],
+    [
+      "DAD50_12170"
+    ],
+    [
+      "DAD50_12165"
+    ],
+    [
+      "DAD50_12160"
+    ],
+    [
+      "DAD50_12155"
+    ],
+    [
+      "DAD50_12150"
+    ],
+    [
+      "TigR"
+    ],
+    [
+      "DAD50_12140"
+    ],
+    [
+      "DAD50_12135"
+    ],
+    [
+      "DAD50_12130"
+    ],
+    [
+      "RepL"
+    ],
+    [
+      "DAD50_12120"
+    ],
+    [
+      "Hns"
+    ],
+    [
+      "DAD50_12105"
+    ],
+    [
+      "DAD50_12100"
+    ],
+    [
+      "DAD50_12095"
+    ],
+    [
+      "LilM"
+    ],
+    [
+      "AlpA",
+      "MstR"
+    ],
+    [
+      "MarT"
+    ],
+    [
+      "DAD50_12075"
+    ]
+  ],
+  "species": "S. enterica",
+  "subspecies": "I",
+  "serovars": "S. Agona, S. Dublin, S. Gallinarum, S. Reading, S. Poona, and some STs of S. Oranienburg, S. Muenchen, S. Derby, S. Muenster, S. Kiambu",
+  "source_text": "asn tRNA, xerC"
+}

@@ -1,0 +1,79 @@
+{
+  "spi": "SPI-10",
+  "insertion_sites": {
+    "site_1": [
+      "leuX"
+    ],
+    "site_2": [
+      "HNH endonuclease"
+    ]
+  },
+  "length_min": 32,
+  "length_max": 33,
+  "gc_min": 46.0,
+  "gc_max": 47.0,
+  "proteins": [
+    [
+      "PrkX"
+    ],
+    [
+      "PrkY"
+    ],
+    [
+      "PrpZ"
+    ],
+    [
+      "Ogr"
+    ],
+    [
+      "AlpA"
+    ],
+    [
+      "Icd"
+    ],
+    [
+      "DUF5375"
+    ],
+    [
+      "DUF4102"
+    ],
+    [
+      "SefA"
+    ],
+    [
+      "SefB"
+    ],
+    [
+      "SefC"
+    ],
+    [
+      "SefD"
+    ],
+    [
+      "SefR",
+      "AraC"
+    ],
+    [
+      "PefI"
+    ],
+    [
+      "GerE"
+    ],
+    [
+      "DsbA"
+    ],
+    [
+      "YjiK"
+    ],
+    [
+      "STY4850"
+    ],
+    [
+      "STY4851"
+    ]
+  ],
+  "species": "S. enterica",
+  "subspecies": "I",
+  "serovars": "S. Dublin, S. Enteritidis, S. Gallinarum, S. Berta, S. Muenster, S. Poona, S. Paratyphi A, Vi-positive S. Typhi, and some STs of S. Anatum",
+  "source_text": "leuX tRNA, HNH endonuclease"
+}

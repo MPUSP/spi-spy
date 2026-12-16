@@ -1,0 +1,33 @@
+{
+  "spi": "SPI-17",
+  "insertion_sites": {
+    "site_1": [
+      "argW"
+    ],
+    "site_2": [
+      "pgtE"
+    ]
+  },
+  "length_min": 5000,
+  "length_max": 6000,
+  "gc_min": 38.0,
+  "gc_max": 39.0,
+  "proteins": [
+    [
+      "GtrA",
+      "RfbI"
+    ],
+    [
+      "GtrB",
+      "YfdH"
+    ],
+    [
+      "GtrC",
+      "OafB"
+    ]
+  ],
+  "species": "S. enterica",
+  "subspecies": "I",
+  "serovars": "S. Dublin, S. Enteritidis, S. Gallinarum, S. Paratyphi A, S. Typhi, and some STs of S. Derby",
+  "source_text": "argW tRNA, pgtE"
+}

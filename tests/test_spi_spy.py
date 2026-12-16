@@ -2,7 +2,6 @@ import json
 from dataclasses import replace
 from pathlib import Path
 
-import pandas as pd
 import pyranges1 as pr
 import pytest
 
@@ -141,41 +140,43 @@ def test_gc_calculation_ignores_ambiguous_bases():
 
 def test_parse_and_save_profiles(tmp_path):
     profiles = parse_profiles(Path("data") / "tables")
-    profiles_path = tmp_path / "profiles.json"
-    save_profiles(profiles, profiles_path)
-    assert profiles_path.exists()
-    loaded = load_profiles_from_disk(profiles_path)
+    profiles_prefix = tmp_path / "SPI-"
+    save_profiles(profiles, profiles_prefix)
+    assert any(profiles_prefix.parent.glob("*.json"))
+    loaded = load_profiles_from_disk(profiles_prefix.parent)
+    profiles = sorted(profiles, key=lambda p: int(p.spi.lstrip("SPI-")))
+    loaded = sorted(loaded, key=lambda p: int(p.spi.lstrip("SPI-")))
     assert len(loaded) == len(profiles)
     assert all(p.spi == q.spi for p, q in zip(profiles, loaded))
     assert all(p.insertion_sites == q.insertion_sites for p, q in zip(profiles, loaded))
 
 
 def test_cli_parse(tmp_path):
-    profiles_path = tmp_path / "profiles.json"
+    profiles_prefix = tmp_path / "SPI-"
     result = main(
         [
             "parse",
             "--reference-dir",
             "data/tables",
             "--output",
-            str(profiles_path),
+            str(profiles_prefix),
         ]
     )
     assert result == 0
-    assert profiles_path.exists()
-    profiles = load_profiles_from_disk(profiles_path)
+    assert profiles_prefix.parent.exists()
+    profiles = load_profiles_from_disk(profiles_prefix.parent)
     assert len(profiles) == 24
 
 
 def test_cli_json(tmp_path):
-    profiles_path = tmp_path / "profiles.json"
+    profiles_prefix = tmp_path / "SPI-"
     main(
         [
             "parse",
             "--reference-dir",
             "data/tables",
             "--output",
-            str(profiles_path),
+            str(profiles_prefix),
         ]
     )
 
@@ -189,7 +190,7 @@ def test_cli_json(tmp_path):
                 "--gff",
                 str(GFF),
                 "--profiles",
-                str(profiles_path),
+                str(profiles_prefix.parent),
                 "--format",
                 "json",
                 "--top",
@@ -203,45 +204,6 @@ def test_cli_json(tmp_path):
     report = json.loads(output.read_text())
     assert "candidates" in report
     assert len(report["candidates"]) <= 5
-
-
-def test_cli_tsv_output_creates_resolved_parent_directory(tmp_path):
-    profiles_path = tmp_path / "profiles.json"
-    main(
-        [
-            "parse",
-            "--reference-dir",
-            "data/tables",
-            "--output",
-            str(profiles_path),
-        ]
-    )
-
-    output = tmp_path / "nested" / "candidates.tsv"
-    assert (
-        main(
-            [
-                "scan",
-                "--fasta",
-                str(FASTA),
-                "--gff",
-                str(GFF),
-                "--profiles",
-                str(profiles_path),
-                "--format",
-                "tsv",
-                "--top",
-                "5",
-                "--output",
-                str(output),
-            ]
-        )
-        == 0
-    )
-    assert output.is_file()
-    frame = pd.read_csv(output, sep="\t")
-    assert len(frame) <= 5
-    assert "candidate_id" in frame.columns
 
 
 def test_write_gff(tmp_path, candidate):

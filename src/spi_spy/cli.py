@@ -39,8 +39,8 @@ def build_parser() -> argparse.ArgumentParser:
     parse.add_argument(
         "--output",
         type=Path,
-        help="path to save parsed profiles (default: data/profiles/profiles.json)",
-        default=Path("data/profiles/profiles.json"),
+        help="Output prefix to save parsed profiles (default: data/profiles/SPI-<number>.json)",
+        default=Path("data/profiles/SPI-"),
     )
 
     # Scan sub-command
@@ -62,8 +62,8 @@ def build_parser() -> argparse.ArgumentParser:
     scan.add_argument(
         "--profiles",
         type=Path,
-        help="path to parsed profiles (default: data/profiles/profiles.json)",
-        default=Path("data/profiles/profiles.json"),
+        help="path to directory with parsed profiles (default: data/profiles/)",
+        default=Path("data/profiles/"),
     )
     scan.add_argument(
         "--output",

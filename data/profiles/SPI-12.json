@@ -1,0 +1,76 @@
+{
+  "spi": "SPI-12",
+  "insertion_sites": {
+    "site_1": [
+      "proT",
+      "proU",
+      "proV",
+      "proW",
+      "proX",
+      "proY",
+      "proZ"
+    ],
+    "site_2": [
+      "narP"
+    ]
+  },
+  "length_min": 6000,
+  "length_max": 16000,
+  "gc_min": 40.0,
+  "gc_max": 41.0,
+  "proteins": [
+    [
+      "LexA"
+    ],
+    [
+      "DinI",
+      "MsgA"
+    ],
+    [
+      "OafA"
+    ],
+    [
+      "STM2233"
+    ],
+    [
+      "STM2234"
+    ],
+    [
+      "STM2235"
+    ],
+    [
+      "STM2236"
+    ],
+    [
+      "STM2237"
+    ],
+    [
+      "STM2238"
+    ],
+    [
+      "Protein Q"
+    ],
+    [
+      "DUF968"
+    ],
+    [
+      "sspH2"
+    ],
+    [
+      "STM2242"
+    ],
+    [
+      "STM2243"
+    ],
+    [
+      "STM2244"
+    ],
+    [
+      "PagL"
+    ]
+  ],
+  "species": "S. enterica",
+  "subspecies": "I, IV",
+  "serovars": "All serovars",
+  "source_text": "pro tRNA, narP"
+}

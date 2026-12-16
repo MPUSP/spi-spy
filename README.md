@@ -88,30 +88,30 @@ The SPI-Spy command-line interface (CLI) provides two subcommands. Use
 
 Scans a genome for SPI candidates.
 
-| Parameter              | Description                                             | Default                       |
-| ---------------------- | ------------------------------------------------------- | ----------------------------- |
-| `--fasta`              | Input genome FASTA file. Required.                      | None                          |
-| `--gff`                | Input GFF3/GFF annotation.                              | None                          |
-| `--profiles`           | Parsed SPI profiles JSON file.                          | `data/profiles/profiles.json` |
-| `--output`             | Output file prefix; Extensions are added automatically. | Standard output               |
-| `--format`             | One or more output formats: `tsv`, `json`, `gff`.       | `tsv`                         |
-| `--top`                | Maximum number of candidates to report.                 | No limit                      |
-| `--neighbor-window`    | Length of flanking regions for GC calculation.          | `5000`                        |
-| `--length-tolerance`   | Tolerance for profile's minimum and maximum lengths.    | `0.20`                        |
-| `--minimum-confidence` | Minimum confidence, e.g. `insufficient`.                | `weak`                        |
-| `--include-fasta-only` | Flag accepted by the parser, but currently unused.      | Off                           |
-| `--plot`               | Save plots for each SPI; requires `--gff`/`--output`.   | Off                           |
-| `-h`, `--help`         | Show subcommand help and exit.                          | —                             |
+| Parameter              | Description                                             | Default          |
+| ---------------------- | ------------------------------------------------------- | ---------------- |
+| `--fasta`              | Input genome FASTA file. Required.                      | None             |
+| `--gff`                | Input GFF3/GFF annotation.                              | None             |
+| `--profiles`           | Directory with parsed SPI profile JSON files.           | `data/profiles/` |
+| `--output`             | Output file prefix; Extensions are added automatically. | Standard output  |
+| `--format`             | One or more output formats: `tsv`, `json`, `gff`.       | `tsv`            |
+| `--top`                | Maximum number of candidates to report.                 | No limit         |
+| `--neighbor-window`    | Length of flanking regions for GC calculation.          | `5000`           |
+| `--length-tolerance`   | Tolerance for profile's minimum and maximum lengths.    | `0.20`           |
+| `--minimum-confidence` | Minimum confidence, e.g. `insufficient`.                | `weak`           |
+| `--include-fasta-only` | Flag accepted by the parser, but currently unused.      | Off              |
+| `--plot`               | Save plots for each SPI; requires `--gff`/`--output`.   | Off              |
+| `-h`, `--help`         | Show subcommand help and exit.                          | —                |
 
 #### `spi-spy parse`
 
 Parses the [Sia et al., 2025](https://www.sciencedirect.com/science/article/pii/S0966842X25000381) reference tables to construct SPI profiles.
 
-| Parameter         | Description                           | Default                       |
-| ----------------- | ------------------------------------- | ----------------------------- |
-| `--reference-dir` | Directory containing SPI CSV tables.  | `data/tables`                 |
-| `--output`        | Path to save parsed profiles as JSON. | `data/profiles/profiles.json` |
-| `-h`, `--help`    | Show subcommand help and exit.        | —                             |
+| Parameter         | Description                          | Default                           |
+| ----------------- | ------------------------------------ | --------------------------------- |
+| `--reference-dir` | Directory containing SPI CSV tables. | `data/tables`                     |
+| `--output`        | Output file prefix for JSON files.   | `data/profiles/SPI-<number>.json` |
+| `-h`, `--help`    | Show subcommand help and exit.       | —                                 |
 
 ## Structure
 
@@ -156,7 +156,7 @@ from pathlib import Path
 from spi_spy import scan_genome
 from spi_spy.references import load_profiles_from_disk
 
-profiles = load_profiles_from_disk(Path("data/profiles/profiles.json"))
+profiles = load_profiles_from_disk(Path("data/profiles/"))
 result = scan_genome(
     profiles=profiles,
     fasta="data/genomes/genomic.fna",
@@ -175,7 +175,7 @@ for candidate in result.candidates:
   - Affiliation: [Max-Planck-Unit for the Science of Pathogens](https://www.mpusp.mpg.de/) (MPUSP), Berlin, Germany
   - ORCID profile: https://orcid.org/0000-0002-3913-153X
   - github page: https://github.com/m-jahn
-- AI disclosure: AI was used for the initial planning and drafting of the tool. Detailed implementation, testing, and inspection of every line of code was performed by the author(s).
+- AI contribution: AI was used for the initial planning and drafting of the tool. Detailed implementation, testing, and inspection of every line of code was performed by the author(s).
 
 ## License
 

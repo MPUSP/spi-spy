@@ -1,0 +1,41 @@
+{
+  "spi": "SPI-24",
+  "insertion_sites": {
+    "site_1": [
+      "xseA"
+    ],
+    "site_2": [
+      "yfgJ"
+    ]
+  },
+  "length_min": 25000,
+  "length_max": 26000,
+  "gc_min": 47.0,
+  "gc_max": 48.0,
+  "proteins": [
+    [
+      "SinH",
+      "SivH"
+    ],
+    [
+      "SinI",
+      "SivI"
+    ],
+    [
+      "RatA"
+    ],
+    [
+      "RatB"
+    ],
+    [
+      "RatC"
+    ],
+    [
+      "ShdA"
+    ]
+  ],
+  "species": "S. enterica",
+  "subspecies": "I",
+  "serovars": "All serovars",
+  "source_text": "xseA, yfgJ"
+}

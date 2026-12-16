@@ -1,0 +1,34 @@
+{
+  "spi": "SPI-16",
+  "insertion_sites": {
+    "site_1": [
+      "argU"
+    ],
+    "site_2": [
+      "Cu+2 binding protein",
+      "sensor protein"
+    ]
+  },
+  "length_min": 4000,
+  "length_max": 5000,
+  "gc_min": 42.0,
+  "gc_max": 43.0,
+  "proteins": [
+    [
+      "GtrA",
+      "RfbI"
+    ],
+    [
+      "GtrB",
+      "YfdH"
+    ],
+    [
+      "GtrC",
+      "OafB"
+    ]
+  ],
+  "species": "S. enterica",
+  "subspecies": "I",
+  "serovars": "Most serovars except S. Anatum, S. Uganda, S. Give, S. Gaminara, S. Johannesburg, S. London and S. Meleagridis",
+  "source_text": "argU tRNA, Cu+2 binding protein/sensor protein"
+}

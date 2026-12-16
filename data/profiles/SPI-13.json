@@ -1,0 +1,92 @@
+{
+  "spi": "SPI-13",
+  "insertion_sites": {
+    "site_1": [
+      "pheV"
+    ],
+    "site_2": [
+      "gsp",
+      "gss"
+    ]
+  },
+  "length_min": 25000,
+  "length_max": 26000,
+  "gc_min": 48.0,
+  "gc_max": 49.0,
+  "proteins": [
+    [
+      "VOC"
+    ],
+    [
+      "RipA",
+      "Ict",
+      "GacD"
+    ],
+    [
+      "RipB",
+      "MaoC",
+      "Ich"
+    ],
+    [
+      "RipC",
+      "Ccl"
+    ],
+    [
+      "RipR"
+    ],
+    [
+      "STM3122"
+    ],
+    [
+      "AtsB"
+    ],
+    [
+      "LuxR",
+      "YhjB"
+    ],
+    [
+      "DUF3156"
+    ],
+    [
+      "SteT"
+    ],
+    [
+      "DUF861"
+    ],
+    [
+      "OrdL",
+      "PuuB"
+    ],
+    [
+      "FeaB"
+    ],
+    [
+      "IraD"
+    ],
+    [
+      "Hcp"
+    ],
+    [
+      "STM3132"
+    ],
+    [
+      "STM3133"
+    ],
+    [
+      "ExuT"
+    ],
+    [
+      "UxuA"
+    ],
+    [
+      "UxuB"
+    ],
+    [
+      "UxaC"
+    ]
+  ],
+  "species": "S. enterica",
+  "subspecies": "I, IIIa, IIIb, IV",
+  "serovars": "All serovars except S. Derby",
+  "source_text": "pheV tRNA,  gsp/gss"
+}

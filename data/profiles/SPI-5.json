@@ -1,0 +1,51 @@
+{
+  "spi": "SPI-5",
+  "insertion_sites": {
+    "site_1": [
+      "serT"
+    ],
+    "site_2": [
+      "copS"
+    ]
+  },
+  "length_min": 6000,
+  "length_max": 8000,
+  "gc_min": 43.0,
+  "gc_max": 45.0,
+  "proteins": [
+    [
+      "PipA",
+      "GogA",
+      "GtgA"
+    ],
+    [
+      "PipB"
+    ],
+    [
+      "STM1089"
+    ],
+    [
+      "PipC",
+      "SigE"
+    ],
+    [
+      "SopB",
+      "SigD"
+    ],
+    [
+      "YlcI",
+      "ynfO",
+      "OrfX"
+    ],
+    [
+      "STM1093"
+    ],
+    [
+      "PipD"
+    ]
+  ],
+  "species": "S. enterica",
+  "subspecies": "I, IIIa, IIIb, IV",
+  "serovars": "All serovars, however, SPI-5 of S. Typhi is divided into 5a and 5b",
+  "source_text": "serT tRNA, copS"
+}

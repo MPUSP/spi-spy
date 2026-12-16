@@ -1,0 +1,39 @@
+{
+  "spi": "SPI-9",
+  "insertion_sites": {
+    "site_1": [
+      "smpb",
+      "ssrA"
+    ],
+    "site_2": []
+  },
+  "length_min": 16000,
+  "length_max": 17000,
+  "gc_min": 57.0,
+  "gc_max": 58.0,
+  "proteins": [
+    [
+      "BapA"
+    ],
+    [
+      "BapB",
+      "TolC",
+      "LapE"
+    ],
+    [
+      "BapC",
+      "HlyB",
+      "LapB"
+    ],
+    [
+      "BapD",
+      "HlyD",
+      "LapC",
+      "PrsE"
+    ]
+  ],
+  "species": "S. bongori, S. enterica",
+  "subspecies": "I, II, IIIa, IIIb, IV, VI",
+  "serovars": "All serovars",
+  "source_text": "smpb/ssrA (transfer-messenger RNA)"
+}

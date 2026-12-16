@@ -1,0 +1,171 @@
+{
+  "spi": "SPI-19",
+  "insertion_sites": {
+    "site_1": [
+      "serX"
+    ],
+    "site_2": [
+      "cold shock protein",
+      "mocA"
+    ]
+  },
+  "length_min": 35000,
+  "length_max": 45000,
+  "gc_min": 53.0,
+  "gc_max": 54.0,
+  "proteins": [
+    [
+      "SED_RS06205",
+      "YciI"
+    ],
+    [
+      "SED_RS06210"
+    ],
+    [
+      "SED_RS06220"
+    ],
+    [
+      "SED_RS06225"
+    ],
+    [
+      "SED_RS06230"
+    ],
+    [
+      "SED_RS06235",
+      "LysM"
+    ],
+    [
+      "SciK",
+      "TssD-1",
+      "Hcp-1"
+    ],
+    [
+      "SciA-1",
+      "TssA-1",
+      "ImpA-1"
+    ],
+    [
+      "SciS",
+      "TssM",
+      "ImpL",
+      "IcmF",
+      "VasK",
+      "EvpO"
+    ],
+    [
+      "SciA-2",
+      "TssA-2",
+      "ImpA-2"
+    ],
+    [
+      "TagO",
+      "VasI"
+    ],
+    [
+      "SciG",
+      "TssH",
+      "ClpV",
+      "ClpB",
+      "EvpG"
+    ],
+    [
+      "SciP",
+      "TssL",
+      "ImpK",
+      "VasF",
+      "EvpN",
+      "DotU",
+      "IcmH"
+    ],
+    [
+      "SciO",
+      "TssK",
+      "ImpJ",
+      "VasE",
+      "EvpM"
+    ],
+    [
+      "SciN",
+      "TssJ",
+      "VasD",
+      "EvpL"
+    ],
+    [
+      "TagH",
+      "ImpI",
+      "VasC"
+    ],
+    [
+      "SciB",
+      "TssG",
+      "ImpH",
+      "VasB",
+      "EvpA"
+    ],
+    [
+      "SciC",
+      "TssF",
+      "ImpG",
+      "VasA",
+      "EvpF"
+    ],
+    [
+      "SciD",
+      "TssE",
+      "EvpE"
+    ],
+    [
+      "SciI",
+      "TssC",
+      "ImpC/D",
+      "EvpB",
+      "VipB"
+    ],
+    [
+      "SciH",
+      "TssB",
+      "ImpB",
+      "EvpA",
+      "VipA"
+    ],
+    [
+      "SciM",
+      "TssD-2",
+      "Hcp-2"
+    ],
+    [
+      "TssI",
+      "VgrG",
+      "VrgS",
+      "EvpI"
+    ],
+    [
+      "Rhs main"
+    ],
+    [
+      "SED_RS06340"
+    ],
+    [
+      "RhsImain"
+    ],
+    [
+      "SED_RS06350"
+    ],
+    [
+      "SED_RS06355"
+    ],
+    [
+      "SED_RS06370"
+    ],
+    [
+      "SED_RS06375"
+    ],
+    [
+      "SED_RS06380"
+    ]
+  ],
+  "species": "S. enterica",
+  "subspecies": "I",
+  "serovars": "S. Agona, S. Dublin, S. Enteritidis, S. Gallinarum, and S. Weltevreden",
+  "source_text": "serX tRNA, mocA/cold shock protein"
+}

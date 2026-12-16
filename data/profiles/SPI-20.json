@@ -1,0 +1,157 @@
+{
+  "spi": "SPI-20",
+  "insertion_sites": {
+    "site_1": [
+      "aspV"
+    ],
+    "site_2": []
+  },
+  "length_min": 33000,
+  "length_max": 34000,
+  "gc_min": 53.0,
+  "gc_max": 54.0,
+  "proteins": [
+    [
+      "SARI_RS25200"
+    ],
+    [
+      "SciA-1",
+      "TssA-1",
+      "ImpA-1"
+    ],
+    [
+      "SARI_RS12655"
+    ],
+    [
+      "SARI_RS23105"
+    ],
+    [
+      "SARI_RS12660"
+    ],
+    [
+      "SciD",
+      "TssE",
+      "EvpE"
+    ],
+    [
+      "SciN",
+      "TssJ",
+      "VasD",
+      "EvpL"
+    ],
+    [
+      "SciB",
+      "TssG",
+      "ImpH",
+      "VasB",
+      "EvpA"
+    ],
+    [
+      "SciC",
+      "TssF",
+      "ImpG",
+      "VasA",
+      "EvpF"
+    ],
+    [
+      "SARI_RS12685"
+    ],
+    [
+      "SARI_RS12690"
+    ],
+    [
+      "SciA-2",
+      "TssA-2",
+      "ImpA-2"
+    ],
+    [
+      "SciS",
+      "TssM",
+      "ImpL",
+      "IcmF",
+      "VasK",
+      "EvpO"
+    ],
+    [
+      "SARI_RS12705"
+    ],
+    [
+      "SARI_RS12710"
+    ],
+    [
+      "SARI_RS12715"
+    ],
+    [
+      "SARI_RS12720"
+    ],
+    [
+      "TssI",
+      "VgrG",
+      "VrgS",
+      "EvpI"
+    ],
+    [
+      "SARI_RS12730"
+    ],
+    [
+      "SARI_RS12735"
+    ],
+    [
+      "Rhs"
+    ],
+    [
+      "SciG",
+      "TssH",
+      "ClpV",
+      "ClpB"
+    ],
+    [
+      "SciK",
+      "TssD",
+      "Hcp"
+    ],
+    [
+      "OmpA"
+    ],
+    [
+      "SciP",
+      "TssL",
+      "ImpK",
+      "VasF",
+      "EvpN",
+      "DotU",
+      "IcmH"
+    ],
+    [
+      "SciO",
+      "TssK",
+      "ImpJ",
+      "VasE",
+      "EvpM"
+    ],
+    [
+      "SciI",
+      "TssC",
+      "ImpC/D",
+      "EvpB",
+      "VipB"
+    ],
+    [
+      "SciH",
+      "TssB",
+      "ImpB",
+      "EvpA",
+      "VipA"
+    ],
+    [
+      "SARI_RS12780"
+    ],
+    [
+      "SARI_RS12785"
+    ]
+  ],
+  "species": "S. enterica",
+  "subspecies": "IIIa",
+  "serovars": "All serovars",
+  "source_text": "aspV tRNA"
+}
