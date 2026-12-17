@@ -1,0 +1,47 @@
+{
+  "spi": "SPI-14",
+  "insertion_sites": {
+    "site_1": [
+      "bssR",
+      "yliH"
+    ],
+    "site_2": [
+      "PQQ-dependent sugar dehydrogenase",
+      "yliI"
+    ]
+  },
+  "length_min": 7000,
+  "length_max": 9000,
+  "gc_min": 41.0,
+  "gc_max": 42.0,
+  "proteins": [
+    [
+      "STM0854"
+    ],
+    [
+      "FixA",
+      "EtfB"
+    ],
+    [
+      "FixB",
+      "EtfA"
+    ],
+    [
+      "STM0857"
+    ],
+    [
+      "STM0858"
+    ],
+    [
+      "LysR",
+      "LoiA"
+    ],
+    [
+      "STM0860"
+    ]
+  ],
+  "species": "S. enterica",
+  "subspecies": "I, IIIa, IV",
+  "serovars": "All serovars except S. Derby, S. Typhi",
+  "source_text": "yliH/bssR, yliI/PQQ-dependent sugar dehydrogenase"
+}

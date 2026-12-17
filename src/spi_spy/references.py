@@ -143,15 +143,24 @@ def _dict_to_profile(data: dict) -> SPIProfile:
 def save_profiles(profiles: list[SPIProfile], output_path: Path) -> None:
     """Save parsed SPI profiles to a JSON file."""
     output_path.parent.mkdir(parents=True, exist_ok=True)
-    data = [_profile_to_dict(profile) for profile in profiles]
-    with output_path.open("w", encoding="utf-8") as handle:
-        json.dump(data, handle, indent=2)
+    for profile in profiles:
+        data = _profile_to_dict(profile)
+        if profile.spi.startswith("SPI-"):
+            filename = f"{profile.spi.replace('SPI-', '')}.json"
+        else:
+            filename = f"{profile.spi}.json"
+        output_file = output_path.with_name(f"{output_path.stem}{filename}")
+        with output_file.open("w", encoding="utf-8") as handle:
+            json.dump(data, handle, indent=2)
 
 
 def load_profiles_from_disk(profiles_path: Path) -> list[SPIProfile]:
-    """Load pre-parsed SPI profiles from a JSON file."""
+    """Load pre-parsed SPI profiles from a directory containing JSON files."""
     if not profiles_path.exists():
-        raise FileNotFoundError(f"Profiles file not found: {profiles_path}")
-    with profiles_path.open("r", encoding="utf-8") as handle:
-        data = json.load(handle)
-    return [_dict_to_profile(item) for item in data]
+        raise FileNotFoundError(f"Profiles directory not found: {profiles_path}")
+    profiles = []
+    for profile_file in profiles_path.glob("*.json"):
+        with profile_file.open("r", encoding="utf-8") as handle:
+            data = json.load(handle)
+        profiles.append(_dict_to_profile(data))
+    return profiles

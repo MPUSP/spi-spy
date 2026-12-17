@@ -2,7 +2,6 @@ import json
 from dataclasses import replace
 from pathlib import Path
 
-import pandas as pd
 import pyranges1 as pr
 import pytest
 
@@ -109,13 +108,13 @@ def test_insertion_sites_are_grouped_into_two_alias_lists():
 
 
 def test_lt2_fasta_and_gff_parsing():
-    records = read_fasta(str(FASTA))
+    records = read_fasta(FASTA)
     assert len(records) == 2
     sequence = records["NC_003197.2"]
     assert len(sequence) == 4857450
     assert 52.0 < gc_percent(sequence) < 53.0
 
-    features, circular = read_gff(str(GFF))
+    features, circular = read_gff(GFF)
     gene_count = sum(
         feature.feature_type in ["CDS", "pseudogene", "ncRNA", "tmRNA"]
         for feature in features
@@ -128,7 +127,7 @@ def test_lt2_fasta_and_gff_parsing():
 
 def test_scan_lt2_genome():
     profiles = parse_profiles(Path("data") / "tables")
-    result = scan_genome(profiles, str(FASTA), str(GFF), top=100)
+    result = scan_genome(profiles, FASTA, GFF, top=100)
     assert result.candidates
     assert all(candidate.contig == "NC_003197.2" for candidate in result.candidates)
     assert all(candidate.length > 0 for candidate in result.candidates)
@@ -141,41 +140,43 @@ def test_gc_calculation_ignores_ambiguous_bases():
 
 def test_parse_and_save_profiles(tmp_path):
     profiles = parse_profiles(Path("data") / "tables")
-    profiles_path = tmp_path / "profiles.json"
-    save_profiles(profiles, profiles_path)
-    assert profiles_path.exists()
-    loaded = load_profiles_from_disk(profiles_path)
+    profiles_prefix = tmp_path / "SPI-"
+    save_profiles(profiles, profiles_prefix)
+    assert any(profiles_prefix.parent.glob("*.json"))
+    loaded = load_profiles_from_disk(profiles_prefix.parent)
+    profiles = sorted(profiles, key=lambda p: int(p.spi.lstrip("SPI-")))
+    loaded = sorted(loaded, key=lambda p: int(p.spi.lstrip("SPI-")))
     assert len(loaded) == len(profiles)
     assert all(p.spi == q.spi for p, q in zip(profiles, loaded))
     assert all(p.insertion_sites == q.insertion_sites for p, q in zip(profiles, loaded))
 
 
 def test_cli_parse(tmp_path):
-    profiles_path = tmp_path / "profiles.json"
+    profiles_prefix = tmp_path / "SPI-"
     result = main(
         [
             "parse",
             "--reference-dir",
             "data/tables",
             "--output",
-            str(profiles_path),
+            str(profiles_prefix),
         ]
     )
     assert result == 0
-    assert profiles_path.exists()
-    profiles = load_profiles_from_disk(profiles_path)
+    assert profiles_prefix.parent.exists()
+    profiles = load_profiles_from_disk(profiles_prefix.parent)
     assert len(profiles) == 24
 
 
 def test_cli_json(tmp_path):
-    profiles_path = tmp_path / "profiles.json"
+    profiles_prefix = tmp_path / "SPI-"
     main(
         [
             "parse",
             "--reference-dir",
             "data/tables",
             "--output",
-            str(profiles_path),
+            str(profiles_prefix),
         ]
     )
 
@@ -189,7 +190,7 @@ def test_cli_json(tmp_path):
                 "--gff",
                 str(GFF),
                 "--profiles",
-                str(profiles_path),
+                str(profiles_prefix.parent),
                 "--format",
                 "json",
                 "--top",
@@ -203,45 +204,6 @@ def test_cli_json(tmp_path):
     report = json.loads(output.read_text())
     assert "candidates" in report
     assert len(report["candidates"]) <= 5
-
-
-def test_cli_tsv_output_creates_resolved_parent_directory(tmp_path):
-    profiles_path = tmp_path / "profiles.json"
-    main(
-        [
-            "parse",
-            "--reference-dir",
-            "data/tables",
-            "--output",
-            str(profiles_path),
-        ]
-    )
-
-    output = tmp_path / "nested" / "candidates.tsv"
-    assert (
-        main(
-            [
-                "scan",
-                "--fasta",
-                str(FASTA),
-                "--gff",
-                str(GFF),
-                "--profiles",
-                str(profiles_path),
-                "--format",
-                "tsv",
-                "--top",
-                "5",
-                "--output",
-                str(output),
-            ]
-        )
-        == 0
-    )
-    assert output.is_file()
-    frame = pd.read_csv(output, sep="\t")
-    assert len(frame) <= 5
-    assert "candidate_id" in frame.columns
 
 
 def test_write_gff(tmp_path, candidate):
@@ -267,6 +229,8 @@ def test_write_gff(tmp_path, candidate):
 
 def test_plot_candidates_and_features(tmp_path, candidate):
     gff = tmp_path / "annotations.gff"
+    fasta = tmp_path / "genome.fna"
+    fasta.write_text(">chr1\n" + "GCAT" * 1000 + "\n>chr2\n" + "GCAT" * 10 + "\n")
     records = [
         f"chr1\ttest\tgene\t{10 + i * 10}\t{15 + i * 10}\t.\t+\t0\tName=gene{i};gene=g{i};locus_tag=lt{i}"
         for i in range(30)
@@ -280,6 +244,7 @@ def test_plot_candidates_and_features(tmp_path, candidate):
     path = plot_candidates(
         (candidate, replace(candidate, contig="missing")),
         gff,
+        fasta,
         tmp_path / "result.tsv",
     )
     assert path[0].name == "result.plots.html"

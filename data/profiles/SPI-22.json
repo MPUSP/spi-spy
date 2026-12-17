@@ -1,0 +1,119 @@
+{
+  "spi": "SPI-22",
+  "insertion_sites": {
+    "site_1": [
+      "valT",
+      "valU",
+      "valV",
+      "valW",
+      "valX",
+      "valY",
+      "valZ"
+    ],
+    "site_2": [
+      "merR"
+    ]
+  },
+  "length_min": 19000,
+  "length_max": 20000,
+  "gc_min": 55.0,
+  "gc_max": 56.0,
+  "proteins": [
+    [
+      "SBG_1232"
+    ],
+    [
+      "SciA",
+      "TssA",
+      "ImpA"
+    ],
+    [
+      "SciS",
+      "TssM",
+      "ImpL",
+      "IcmF",
+      "VasK",
+      "EvpO"
+    ],
+    [
+      "SciP",
+      "TssL",
+      "ImpK",
+      "VasF",
+      "EvpN",
+      "DotU",
+      "IcmH"
+    ],
+    [
+      "SciO",
+      "TssK",
+      "ImpJ",
+      "VasE",
+      "EvpM"
+    ],
+    [
+      "Cts2N"
+    ],
+    [
+      "SciH",
+      "TssB",
+      "ImpB",
+      "EvpA",
+      "VipA"
+    ],
+    [
+      "SciI",
+      "TssC",
+      "ImpC/D",
+      "EvpB",
+      "VipB"
+    ],
+    [
+      "SciK",
+      "TssD",
+      "Hcp"
+    ],
+    [
+      "SciD",
+      "TssE",
+      "EvpE"
+    ],
+    [
+      "SciC",
+      "TssF",
+      "ImpG",
+      "VasA",
+      "EvpF"
+    ],
+    [
+      "SciB",
+      "TssG",
+      "ImpH",
+      "VasB",
+      "EvpA"
+    ],
+    [
+      "SciG",
+      "TssH",
+      "ClpV",
+      "ClpB",
+      "EvpG"
+    ],
+    [
+      "SBG_1245"
+    ],
+    [
+      "TssI",
+      "VgrG",
+      "VrgS",
+      "EvpI"
+    ],
+    [
+      "SBG_1247"
+    ]
+  ],
+  "species": "S. bongori",
+  "subspecies": "",
+  "serovars": "",
+  "source_text": "val tRNA, merR"
+}

@@ -1,0 +1,39 @@
+{
+  "spi": "SPI-8",
+  "insertion_sites": {
+    "site_1": [
+      "pheV"
+    ],
+    "site_2": [
+      "lysR"
+    ]
+  },
+  "length_min": 6000,
+  "length_max": 8000,
+  "gc_min": 38.0,
+  "gc_max": 39.0,
+  "proteins": [
+    [
+      "STY3280"
+    ],
+    [
+      "STY3281"
+    ],
+    [
+      "Hcp"
+    ],
+    [
+      "STY3283"
+    ],
+    [
+      "STY3287"
+    ],
+    [
+      "STY3288"
+    ]
+  ],
+  "species": "S. enterica",
+  "subspecies": "I",
+  "serovars": "S. Typhi and S. Paratyphi A",
+  "source_text": "pheV tRNA, lysR"
+}

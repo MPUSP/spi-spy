@@ -1,0 +1,69 @@
+{
+  "spi": "SPI-3",
+  "insertion_sites": {
+    "site_1": [
+      "selC"
+    ],
+    "site_2": [
+      "eamA",
+      "yicL"
+    ]
+  },
+  "length_min": 17000,
+  "length_max": 36000,
+  "gc_min": 47.0,
+  "gc_max": 51.0,
+  "proteins": [
+    [
+      "STM3752"
+    ],
+    [
+      "SugR"
+    ],
+    [
+      "DUF4942"
+    ],
+    [
+      "RhuM"
+    ],
+    [
+      "EcpD"
+    ],
+    [
+      "RmbA"
+    ],
+    [
+      "MisL"
+    ],
+    [
+      "FidL",
+      "YqeJ"
+    ],
+    [
+      "MarT"
+    ],
+    [
+      "SlsA",
+      "YcaC"
+    ],
+    [
+      "CigR"
+    ],
+    [
+      "MgtU"
+    ],
+    [
+      "MgtR"
+    ],
+    [
+      "MgtB"
+    ],
+    [
+      "MgtC"
+    ]
+  ],
+  "species": "S. bongori (divided into 3a and 3b), S. enterica",
+  "subspecies": "I, II, IIIa, IIIb, IV, VI",
+  "serovars": "All serovars",
+  "source_text": "selC tRNA, eamA/yicL"
+}

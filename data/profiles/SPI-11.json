@@ -1,0 +1,62 @@
+{
+  "spi": "SPI-11",
+  "insertion_sites": {
+    "site_1": [
+      "argT",
+      "argU",
+      "argV",
+      "argW",
+      "argX",
+      "argY",
+      "argZ"
+    ],
+    "site_2": [
+      "autotransporter domain",
+      "icd",
+      "kdsA"
+    ]
+  },
+  "length_min": 6000,
+  "length_max": 14000,
+  "gc_min": 40.0,
+  "gc_max": 41.0,
+  "proteins": [
+    [
+      "SopF"
+    ],
+    [
+      "CdtB"
+    ],
+    [
+      "PltA",
+      "ArtA"
+    ],
+    [
+      "PltB"
+    ],
+    [
+      "EnvF"
+    ],
+    [
+      "DinI",
+      "MsgA"
+    ],
+    [
+      "EnvE"
+    ],
+    [
+      "CspF",
+      "CspH"
+    ],
+    [
+      "PagD"
+    ],
+    [
+      "PagC"
+    ]
+  ],
+  "species": "S. enterica",
+  "subspecies": "I, IIIa (variable), IIIb (variable), IV (variable)",
+  "serovars": "All serovars, but variable in some strains",
+  "source_text": "arg tRNA, icd (Gifsy-1 prophage) or kdsA (S. Typhi) or autotransporter domain (S. arizonae, S. diarizonae, S. bongori)"
+}

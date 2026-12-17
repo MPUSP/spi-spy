@@ -1,0 +1,204 @@
+{
+  "spi": "SPI-2",
+  "insertion_sites": {
+    "site_1": [
+      "valT",
+      "valU",
+      "valV",
+      "valW",
+      "valX",
+      "valY",
+      "valZ"
+    ],
+    "site_2": [
+      "pykf"
+    ]
+  },
+  "length_min": 39000,
+  "length_max": 40000,
+  "gc_min": 43.0,
+  "gc_max": 53.0,
+  "proteins": [
+    [
+      "Orf48",
+      "PuuP"
+    ],
+    [
+      "Orf32 (hydrolase)",
+      "laaA"
+    ],
+    [
+      "Orf245 (glutamine amidoTransferase)"
+    ],
+    [
+      "Orf408 (deoR)",
+      "RbsK",
+      "PfkB"
+    ],
+    [
+      "TtrA"
+    ],
+    [
+      "TtrB"
+    ],
+    [
+      "TtrC"
+    ],
+    [
+      "TtrR"
+    ],
+    [
+      "TtrS",
+      "FixL"
+    ],
+    [
+      "FumD",
+      "YdhZ",
+      "Orf70"
+    ],
+    [
+      "MlrB",
+      "Orf319",
+      "YbgA"
+    ],
+    [
+      "Orf242 (merR family)",
+      "YcgE"
+    ],
+    [
+      "SsrB"
+    ],
+    [
+      "SsrA",
+      "SpiR"
+    ],
+    [
+      "SsaB",
+      "SpiC",
+      "SctW"
+    ],
+    [
+      "SsaC",
+      "SctC"
+    ],
+    [
+      "SsaD",
+      "SctD"
+    ],
+    [
+      "SsaE"
+    ],
+    [
+      "SseA"
+    ],
+    [
+      "SseB",
+      "SctA"
+    ],
+    [
+      "SscA"
+    ],
+    [
+      "SseC",
+      "SctE"
+    ],
+    [
+      "SseD",
+      "SctB"
+    ],
+    [
+      "SseE"
+    ],
+    [
+      "SscB"
+    ],
+    [
+      "SseF"
+    ],
+    [
+      "SseG"
+    ],
+    [
+      "SsaG",
+      "SctF"
+    ],
+    [
+      "SsaH",
+      "EscG",
+      "YscG"
+    ],
+    [
+      "SsaI",
+      "EscI",
+      "YscI",
+      "HrpB",
+      "SctI"
+    ],
+    [
+      "SsaJ",
+      "SctJ"
+    ],
+    [
+      "SsaK",
+      "YscL",
+      "FliH",
+      "SctL"
+    ],
+    [
+      "SsaL",
+      "SctW"
+    ],
+    [
+      "SsaM",
+      "SctW"
+    ],
+    [
+      "SsaV",
+      "SctV"
+    ],
+    [
+      "SsaN",
+      "InvC",
+      "YscN",
+      "EscN",
+      "SctN"
+    ],
+    [
+      "SsaO",
+      "SctO"
+    ],
+    [
+      "SsaP",
+      "YscP",
+      "SctP"
+    ],
+    [
+      "SsaQ",
+      "YscQ",
+      "FliN",
+      "SctQ"
+    ],
+    [
+      "SsaR",
+      "SctR"
+    ],
+    [
+      "SsaS",
+      "FliQ",
+      "SctS"
+    ],
+    [
+      "SsaT",
+      "FliR",
+      "SctT"
+    ],
+    [
+      "SsaU",
+      "SctU"
+    ]
+  ],
+  "species": "S. enterica",
+  "subspecies": "I, II (variable), IIIa, IIIb, IV (variable), VI",
+  "serovars": "All serovars",
+  "source_text": "val tRNA, pykf (pyruvate kinase)"
+}

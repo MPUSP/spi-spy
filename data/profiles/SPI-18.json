@@ -1,0 +1,29 @@
+{
+  "spi": "SPI-18",
+  "insertion_sites": {
+    "site_1": [
+      "osmC"
+    ],
+    "site_2": [
+      "hdeB"
+    ]
+  },
+  "length_min": 2000,
+  "length_max": 3000,
+  "gc_min": 39.0,
+  "gc_max": 40.0,
+  "proteins": [
+    [
+      "HlyE",
+      "ClyA",
+      "SheA"
+    ],
+    [
+      "TaiA"
+    ]
+  ],
+  "species": "S. enterica",
+  "subspecies": "I, IIIb",
+  "serovars": "S. Brandenburg, S. Montevideo, S. Napoli, S. Panama, S. Paratyphi A, S. Sandiego, S. Schwarzengrund,  S. Typhi, and all serovars of subspecies IIIb",
+  "source_text": "osmC, hdeB"
+}

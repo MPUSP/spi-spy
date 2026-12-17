@@ -36,5 +36,5 @@ spi_spy = { path = ".", editable = true }
 check = { cmd = "ruff check src tests" }
 format = { cmd = "ruff format --diff src tests" }
 tests = { cmd = "pytest tests" }
-parse = { cmd = "spi-spy parse --reference-dir data/tables --output data/profiles/profiles.json" }
+parse = { cmd = "spi-spy parse --reference-dir data/tables --output data/profiles/SPI-" }
 scan = { cmd = "spi-spy scan --fasta data/genomes/genomic.fna --gff data/genomes/genomic.gff --format gff tsv json --output tests/result --plot" }
