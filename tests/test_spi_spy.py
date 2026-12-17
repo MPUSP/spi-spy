@@ -9,7 +9,12 @@ from spi_spy.cli import main
 from spi_spy.io import read_fasta, read_gff, write_gff
 from spi_spy.models import Candidate, ScanResult
 from spi_spy.plotting import plot_candidates
-from spi_spy.references import load_profiles_from_disk, parse_profiles, save_profiles
+from spi_spy.references import (
+    load_bundled_profiles,
+    load_profiles_from_disk,
+    parse_profiles,
+    save_profiles,
+)
 from spi_spy.refine import deduplicate_candidates
 from spi_spy.scanner import gc_percent, scan_genome
 
@@ -149,6 +154,54 @@ def test_parse_and_save_profiles(tmp_path):
     assert len(loaded) == len(profiles)
     assert all(p.spi == q.spi for p, q in zip(profiles, loaded))
     assert all(p.insertion_sites == q.insertion_sites for p, q in zip(profiles, loaded))
+
+
+def test_bundled_profiles_match_reference_tables():
+    bundled = {profile.spi: profile for profile in load_bundled_profiles()}
+    parsed = {profile.spi: profile for profile in parse_profiles(ROOT / "data/tables")}
+    assert len(bundled) == 24
+    assert bundled == parsed
+
+
+def test_cli_scan_uses_bundled_profiles_outside_repository(tmp_path, monkeypatch):
+    monkeypatch.chdir(tmp_path)
+    output = tmp_path / "result.json"
+    assert (
+        main(
+            [
+                "scan",
+                "--fasta",
+                str(FASTA),
+                "--gff",
+                str(GFF),
+                "--format",
+                "json",
+                "--top",
+                "1",
+                "--output",
+                str(output),
+            ]
+        )
+        == 0
+    )
+    assert len(json.loads(output.read_text())["candidates"]) == 1
+
+
+def test_cli_scan_reports_missing_custom_profiles(tmp_path):
+    assert (
+        main(
+            [
+                "scan",
+                "--fasta",
+                str(FASTA),
+                "--gff",
+                str(GFF),
+                "--profiles",
+                str(tmp_path / "missing"),
+            ]
+        )
+        == 2
+    )
 
 
 def test_cli_parse(tmp_path):

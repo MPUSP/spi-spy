@@ -19,3 +19,4 @@ tests/*.png
 data/tables/*
 data/genomes/*.fna.fai
 data/genomes/*.fai
+**/*.txt
