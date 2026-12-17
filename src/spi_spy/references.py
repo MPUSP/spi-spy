@@ -3,6 +3,7 @@ from __future__ import annotations
 import csv
 import json
 import re
+from importlib.resources import files
 from pathlib import Path
 
 from .models import SPIProfile
@@ -163,4 +164,17 @@ def load_profiles_from_disk(profiles_path: Path) -> list[SPIProfile]:
         with profile_file.open("r", encoding="utf-8") as handle:
             data = json.load(handle)
         profiles.append(_dict_to_profile(data))
+    return profiles
+
+
+def load_bundled_profiles() -> list[SPIProfile]:
+    """Load the reference profiles included with the package."""
+    profiles_dir = files("spi_spy").joinpath("profiles")
+    profiles = []
+    for profile_file in profiles_dir.iterdir():
+        if profile_file.is_file() and profile_file.name.endswith(".json"):
+            with profile_file.open("r", encoding="utf-8") as handle:
+                profiles.append(_dict_to_profile(json.load(handle)))
+    if not profiles:
+        raise FileNotFoundError("No bundled SPI reference profiles found")
     return profiles

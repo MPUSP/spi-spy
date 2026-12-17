@@ -9,7 +9,12 @@ from pathlib import Path
 import pandas as pd
 
 from .io import write_gff
-from .references import load_profiles_from_disk, parse_profiles, save_profiles
+from .references import (
+    load_bundled_profiles,
+    load_profiles_from_disk,
+    parse_profiles,
+    save_profiles,
+)
 from .scanner import scan_genome
 
 
@@ -62,8 +67,7 @@ def build_parser() -> argparse.ArgumentParser:
     scan.add_argument(
         "--profiles",
         type=Path,
-        help="path to directory with parsed profiles (default: data/profiles/)",
-        default=Path("data/profiles/"),
+        help="path to directory with parsed profiles (default: bundled profiles)",
     )
     scan.add_argument(
         "--output",
@@ -188,8 +192,12 @@ def main(argv: list[str] | None = None) -> int:
 
     elif args.command == "scan":
         try:
-            profiles = load_profiles_from_disk(args.profiles.expanduser().resolve())
-            logger.info(f"Loaded profiles from {args.profiles}.")
+            if args.profiles is None:
+                profiles = load_bundled_profiles()
+                logger.info("Loaded bundled SPI profiles.")
+            else:
+                profiles = load_profiles_from_disk(args.profiles.expanduser().resolve())
+                logger.info(f"Loaded profiles from {args.profiles}.")
             result = scan_genome(
                 profiles=profiles,
                 fasta=args.fasta.expanduser().resolve(),

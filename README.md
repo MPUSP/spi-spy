@@ -93,6 +93,13 @@ This option requires both `--gff` and `--output`; alternative candidates are not
 - **weak**: score >= 0.5 and gene recall > 0
 - **insufficient**: all other cases
 
+### Limitations
+
+- SPI-Spy relies on reference SPI profiles and may not detect novel or highly divergent SPIs.
+- Accuracy depends on the quality of the input genome assembly and annotation.
+- Detection is currently based on matching gene names/aliases, and may miss SPIs in genomes where unconventional names are used. We can therefore expect a certain proportion of false-negatives (missed SPIs).
+- It is planned to incorporate additional methods for detecting SPIs, e.g. matching DNA/protein sequences or embeddings thereof.
+
 ### All CLI parameters
 
 The SPI-Spy command-line interface (CLI) provides two subcommands. Use
@@ -106,7 +113,7 @@ Scans a genome for SPI candidates.
 | ---------------------- | ------------------------------------------------------- | ---------------- |
 | `--fasta`              | Input genome FASTA file. Required.                      | None             |
 | `--gff`                | Input GFF3/GFF annotation.                              | None             |
-| `--profiles`           | Directory with parsed SPI profile JSON files.           | `data/profiles/` |
+| `--profiles`           | Directory with parsed SPI profile JSON files.           | Bundled profiles |
 | `--output`             | Output file prefix; Extensions are added automatically. | Standard output  |
 | `--format`             | One or more output formats: `tsv`, `json`, `gff`.       | `tsv`            |
 | `--top`                | Maximum number of candidates to report.                 | No limit         |
@@ -127,6 +134,9 @@ Parses the [Sia et al., 2025](https://www.sciencedirect.com/science/article/pii/
 | `--output`        | Output file prefix for JSON files.   | `data/profiles/SPI-<number>.json` |
 | `-h`, `--help`    | Show subcommand help and exit.       | —                                 |
 
+To scan with newly parsed profiles instead of the bundled profiles, pass their
+directory to `spi-spy scan --profiles data/profiles/`.
+
 ## Structure
 
 - `data/` - contains input data
@@ -140,9 +150,34 @@ Parses the [Sia et al., 2025](https://www.sciencedirect.com/science/article/pii/
 
 ## Installation
 
+### From PyPI
+
+You can install the latest release of SPI-Spy from PyPI using pip:
+
+```bash
+pip install spi-spy
+```
+
+Download test data from the project's [GitHub repository](https://github.com/MPUSP/spi-spy):
+
+```bash
+curl -LO https://raw.githubusercontent.com/MPUSP/spi-spy/refs/heads/main/data/genomes/genomic.fna
+curl -LO https://raw.githubusercontent.com/MPUSP/spi-spy/refs/heads/main/data/genomes/genomic.gff
+```
+
+Run a test scan:
+
+```bash
+spi-spy scan \
+  --fasta ./genomic.fna \
+  --gff ./genomic.gff \
+  --format tsv gff \
+  --output tests/result
+```
+
 ### From GitHub
 
-To test or run the tool locally, clone the repository and install the package in editable mode:
+To run the tool locally, clone the repository and install the package in editable mode:
 
 ```bash
 git clone https://github.com/MPUSP/spi-spy.git
@@ -152,6 +187,9 @@ cd spi-spy
 ```bash
 pip install -e .
 ```
+
+For development, use the Pixi tasks (`pixi run tests`, `pixi run check`, and
+`pixi run format`) which will automatically handle the requiured dependencies.
 
 Run a test with locally available data:
 
@@ -166,11 +204,10 @@ spi-spy scan \
 Run a test using the python API:
 
 ```python
-from pathlib import Path
 from spi_spy import scan_genome
-from spi_spy.references import load_profiles_from_disk
+from spi_spy.references import load_bundled_profiles
 
-profiles = load_profiles_from_disk(Path("data/profiles/"))
+profiles = load_bundled_profiles()
 result = scan_genome(
     profiles=profiles,
     fasta="data/genomes/genomic.fna",
