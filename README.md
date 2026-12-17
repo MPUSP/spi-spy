@@ -8,7 +8,21 @@ SPI-Spy is a computational tool for detection of _Salmonella_ Pathogenicity Isla
 ## Background
 
 SPI-Spy is designed as a standalone Python package for rule-based
-screening of known _Salmonella_ pathogenicity islands. It is based on the data collected for the excellent review article by [Sia et al., 2025](https://www.sciencedirect.com/science/article/pii/S0966842X25000381), which lists and examines in great detail the 24 so-far charachterized SPIs.
+screening of known _Salmonella_ pathogenicity islands.
+It is based on the data collected for the excellent review article by [Sia et al., 2025](https://www.sciencedirect.com/science/article/pii/S0966842X25000381), which lists and examines in great detail the 24 so-far characterized SPIs.
+
+Running SPI-Spy on the *Salmonella enterica* ser. Typhimurium strain LT2 genome, reveals 8 potential SPIs:
+
+![](data/images/plot_overview.png "SPI Overview")
+
+Detailed genome tracks of the potential SPIs are included in the HTML report produced by SPI-Spy:
+
+![](data/images/plot-SPI-1.png "SPI-1")
+![](data/images/plot-SPI-2.png "SPI-2")
+![](data/images/plot-SPI-3.png "SPI-3")
+![](data/images/plot-SPI-5.png "SPI-5")
+![](data/images/plot-SPI-14.png "SPI-14")
+![](data/images/plot-SPI-24.png "SPI-24")
 
 ## How it works
 
@@ -69,8 +83,8 @@ candidate start and end.
 
 With `--plot`, each reported candidate also gets an interactive HTML plot of
 the candidate and all GFF features overlapping it or its 2,000 bp flanks.
-Plots use the [`Pyrangeyes`](https://github.com/pyranges/pyrangeyes) package to export interactive HTML plots in HTML format (`<output>.spi-001.html`). This option
-requires both `--gff` and `--output`; alternative candidates are not plotted.
+Plots use the [`Pyrangeyes`](https://github.com/pyranges/pyrangeyes) package to export interactive HTML plots using plotly (`<output>.plots.html`).
+This option requires both `--gff` and `--output`; alternative candidates are not plotted.
 
 ### Confidence classes
 
