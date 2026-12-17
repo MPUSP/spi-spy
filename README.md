@@ -188,9 +188,8 @@ cd spi-spy
 pip install -e .
 ```
 
-For development, install the test and lint tools with `pip install -e '.[dev]'`,
-or use the existing Pixi tasks (`pixi run tests`, `pixi run check`, and
-`pixi run format`).
+For development, use the Pixi tasks (`pixi run tests`, `pixi run check`, and
+`pixi run format`) which will automatically handle the requiured dependencies.
 
 Run a test with locally available data:
 
