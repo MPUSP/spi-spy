@@ -1,5 +1,14 @@
 # Changelog
 
+## [1.2.0](https://github.com/MPUSP/spi-spy/compare/v1.1.0...v1.2.0) (2026-12-17)
+
+
+### Features
+
+* added github workflow for publishing on Pypi ([3f056c5](https://github.com/MPUSP/spi-spy/commit/3f056c544a7ff2083365263fb365ec7beb195e62))
+* added workflow to publish on PyPi ([b30be08](https://github.com/MPUSP/spi-spy/commit/b30be080a2cab0cda6ac5d7efbace4944f4fb65e))
+* preparation for pypi publishing, added profiles to src, documentation ([9859d4e](https://github.com/MPUSP/spi-spy/commit/9859d4e7c3dabce714c29402cfb1942d33d7618d))
+
 ## [1.1.0](https://github.com/MPUSP/spi-spy/compare/v1.0.0...v1.1.0) (2026-12-17)
 
 
