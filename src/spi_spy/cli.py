@@ -192,8 +192,8 @@ def main(argv: list[str] | None = None) -> int:
             logger.info(f"Loaded profiles from {args.profiles}.")
             result = scan_genome(
                 profiles=profiles,
-                fasta=str(args.fasta.expanduser().resolve()),
-                gff=str(args.gff.expanduser().resolve()),
+                fasta=args.fasta.expanduser().resolve(),
+                gff=args.gff.expanduser().resolve(),
                 neighbor_window=args.neighbor_window,
                 length_tolerance=args.length_tolerance,
                 minimum_confidence=args.minimum_confidence,
@@ -228,7 +228,10 @@ def main(argv: list[str] | None = None) -> int:
                 from .plotting import plot_candidates
 
                 for path in plot_candidates(
-                    result.candidates, args.gff.expanduser().resolve(), output_prefix
+                    result.candidates,
+                    args.gff.expanduser().resolve(),
+                    args.fasta.expanduser().resolve(),
+                    output_prefix,
                 ):
                     logger.info(f"Saved candidate plot to {path}.")
 

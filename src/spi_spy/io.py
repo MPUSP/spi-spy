@@ -9,7 +9,7 @@ from Bio import SeqIO
 from .models import Feature, ScanResult
 
 
-def read_fasta(path: str) -> dict[str, str]:
+def read_fasta(path: Path) -> dict[str, str]:
     records: dict[str, str] = {}
     for record in SeqIO.parse(path, "fasta"):
         records[record.id] = str(record.seq).upper()
@@ -18,7 +18,7 @@ def read_fasta(path: str) -> dict[str, str]:
     return records
 
 
-def read_gff(path: str) -> tuple[list[Feature], dict[str, bool]]:
+def read_gff(path: Path) -> tuple[list[Feature], dict[str, bool]]:
     features: list[Feature] = []
     circular: dict[str, bool] = {}
 
@@ -61,7 +61,7 @@ def read_gff(path: str) -> tuple[list[Feature], dict[str, bool]]:
     return features, circular
 
 
-def write_gff(result: ScanResult, path: str | Path | None = None) -> str:
+def write_gff(result: ScanResult, path: Path | None = None) -> str:
     rows = []
     for candidate in sorted(result.candidates, key=lambda c: (c.contig, c.start)):
         values = candidate.as_dict()

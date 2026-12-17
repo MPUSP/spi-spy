@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import logging
+from pathlib import Path
 
 from .io import read_fasta, read_gff
 from .models import Candidate, Feature, ScanResult, SPIProfile, normalize_name
@@ -129,8 +130,8 @@ def _protein_matches(
 
 def scan_genome(
     profiles: list[SPIProfile],
-    fasta: str,
-    gff: str,
+    fasta: Path,
+    gff: Path,
     neighbor_window: int = 5000,
     length_tolerance: float = 0.20,
     minimum_confidence: str = "weak",

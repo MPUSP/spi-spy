@@ -1,9 +1,13 @@
 from pathlib import Path
 
+import Bio.SeqUtils
 import pandas as pd
+import plotly.graph_objects as go
 import pyranges1 as pr
 import pyrangeyes as pe
+from matplotlib.axes import Axes
 
+from .io import read_fasta
 from .models import Candidate
 
 FLANK_SIZE = 2000
@@ -13,13 +17,52 @@ def rgb_to_hex(r, g, b):
     return f"#{r:02X}{g:02X}{b:02X}"
 
 
+def gc_over_window(
+    sequence: str, window_size: int | None = None
+) -> tuple[list[int], list[int], list[float], list[float]]:
+
+    if window_size is None:
+        window_size = max(1, len(sequence) // 100)
+    gc_content = []
+    starts = []
+    ends = []
+    for i in range(0, len(sequence), window_size):
+        window = sequence[i : i + window_size]
+        gc_count = window.count("G") + window.count("C")
+        gc_content.append(gc_count / window_size)
+        starts.append(int(i))
+        ends.append(int(i + window_size))
+    gc_skew = Bio.SeqUtils.GC_skew(sequence, window=window_size)
+    assert len(gc_content) == len(gc_skew)
+    return (starts, ends, gc_content, gc_skew)
+
+
+def gc_scatterplot(
+    gc: pr.PyRanges, colorscale: str = "Viridis", size: float = 1.5
+) -> tuple[go.Scatter | Axes, dict[str, str]]:
+    scatterplot = pe.make_scatter(gc, y="GC_content", engine="ply")
+    scatter = scatterplot[0]
+    assert isinstance(scatter, go.Scatter)
+    scatter.update(
+        marker={
+            "color": gc["GC_content"].tolist(),
+            "colorscale": colorscale,
+            "size": size,
+        }
+    )
+    annotation = scatterplot[1]
+    annotation.update(title="")
+    return scatterplot
+
+
 def plot_candidates(
-    candidates: tuple[Candidate, ...], gff: Path, output_prefix: Path
+    candidates: tuple[Candidate, ...], gff: Path, fasta: Path, output_prefix: Path
 ) -> list[Path]:
     if not candidates:
         return []
 
     annotations = pr.read_gff3(gff)
+    records = read_fasta(fasta)
 
     # set graphical plot options
     pe.set_engine("plotly")
@@ -47,6 +90,27 @@ def plot_candidates(
             "PlotID": ["candidate" for _ in candidates],
         }
     )
+
+    gc = pr.PyRanges()
+    for contig, sequence in records.items():
+        starts, ends, gc_content, gc_skew = gc_over_window(sequence, window_size=100)
+        new_gc = pr.PyRanges(
+            {
+                "Chromosome": [contig] * len(starts),
+                "Start": starts,
+                "End": ends,
+                "Strand": ["+"] * len(starts),
+                "GC_content": gc_content,
+                "GC_skew": gc_skew,
+            }
+        )
+        gc = pr.concat([gc, new_gc])
+
+    if len(gc) and len(pd.unique(all_spis.Chromosome)) == 1:
+        aligned = gc_scatterplot(gc)
+    else:
+        aligned = (go.Scatter(), {})
+
     overview = pe.plot(
         pe.Track(
             all_spis,
@@ -59,6 +123,7 @@ def plot_candidates(
         label="{Label}",
         legend=True,
         return_plot="fig",
+        add_aligned_plots=[aligned] if len(aligned[1]) else None,
     )
     overview.update_layout(height=300)
     figures.append(overview)
@@ -125,6 +190,14 @@ def plot_candidates(
                     colormap={"Virulence factor": "red", "Other": "grey"},
                 )
             )
+        # create 1 track for GC content if applicable
+        gc_selection = gc[
+            (gc.Chromosome == candidate.contig)
+            & (gc.Start >= candidate.start - FLANK_SIZE)
+            & (gc.End <= candidate.end + FLANK_SIZE)
+        ]
+        aligned = gc_scatterplot(gc_selection, size=2.5)
+
         # set graphical plot options
         pe.set_options({"arrow_size": 0.005})
 
@@ -138,6 +211,7 @@ def plot_candidates(
             tooltip="Type: {Feature}<br>Gene: {gene}<br>Locus: {locus_tag}",
             legend=True,
             return_plot="fig",
+            add_aligned_plots=[aligned] if len(aligned[1]) else None,
         )
 
         # export figure to HTML

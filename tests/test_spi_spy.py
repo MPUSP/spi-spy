@@ -108,13 +108,13 @@ def test_insertion_sites_are_grouped_into_two_alias_lists():
 
 
 def test_lt2_fasta_and_gff_parsing():
-    records = read_fasta(str(FASTA))
+    records = read_fasta(FASTA)
     assert len(records) == 2
     sequence = records["NC_003197.2"]
     assert len(sequence) == 4857450
     assert 52.0 < gc_percent(sequence) < 53.0
 
-    features, circular = read_gff(str(GFF))
+    features, circular = read_gff(GFF)
     gene_count = sum(
         feature.feature_type in ["CDS", "pseudogene", "ncRNA", "tmRNA"]
         for feature in features
@@ -127,7 +127,7 @@ def test_lt2_fasta_and_gff_parsing():
 
 def test_scan_lt2_genome():
     profiles = parse_profiles(Path("data") / "tables")
-    result = scan_genome(profiles, str(FASTA), str(GFF), top=100)
+    result = scan_genome(profiles, FASTA, GFF, top=100)
     assert result.candidates
     assert all(candidate.contig == "NC_003197.2" for candidate in result.candidates)
     assert all(candidate.length > 0 for candidate in result.candidates)
@@ -229,6 +229,8 @@ def test_write_gff(tmp_path, candidate):
 
 def test_plot_candidates_and_features(tmp_path, candidate):
     gff = tmp_path / "annotations.gff"
+    fasta = tmp_path / "genome.fna"
+    fasta.write_text(">chr1\n" + "GCAT" * 1000 + "\n>chr2\n" + "GCAT" * 10 + "\n")
     records = [
         f"chr1\ttest\tgene\t{10 + i * 10}\t{15 + i * 10}\t.\t+\t0\tName=gene{i};gene=g{i};locus_tag=lt{i}"
         for i in range(30)
@@ -242,6 +244,7 @@ def test_plot_candidates_and_features(tmp_path, candidate):
     path = plot_candidates(
         (candidate, replace(candidate, contig="missing")),
         gff,
+        fasta,
         tmp_path / "result.tsv",
     )
     assert path[0].name == "result.plots.html"
