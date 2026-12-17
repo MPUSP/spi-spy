@@ -1,5 +1,22 @@
 # Changelog
 
+## [1.1.0](https://github.com/MPUSP/spi-spy/compare/v1.0.0...v1.1.0) (2026-12-17)
+
+
+### Features
+
+* added GC content track to plots ([7cc182a](https://github.com/MPUSP/spi-spy/commit/7cc182a33dc026493767ea14f3f6e0852bddc658))
+* replaced collective profiles file with separate JSON profiles ([bc03a6a](https://github.com/MPUSP/spi-spy/commit/bc03a6a69e89283ff8c25725bbd89dc56f2a0675))
+* update readme with examples ([03b3ca8](https://github.com/MPUSP/spi-spy/commit/03b3ca818829e7d91625c348b04d266638662de2))
+* various improvements to IO, plotting, docs ([b0e90fd](https://github.com/MPUSP/spi-spy/commit/b0e90fdbcad251bdff6aba7e76449a1107dee5c2))
+
+
+### Bug Fixes
+
+* added overview figure, coloring ([59f9d0d](https://github.com/MPUSP/spi-spy/commit/59f9d0d808c5e68b6c29973f4cbef55161c8cfa3))
+* changed wf trigger ([aae69b4](https://github.com/MPUSP/spi-spy/commit/aae69b4ad28a057c54197d9eb49cfe4554acf6d9))
+* extended documentation for cli options ([baa455d](https://github.com/MPUSP/spi-spy/commit/baa455d2ef6a192f00ae148f05b5124275c1e96a))
+
 ## 1.0.0 (2026-12-12)
 
 
