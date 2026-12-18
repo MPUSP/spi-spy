@@ -6,6 +6,7 @@ from pathlib import Path
 from .io import read_fasta, read_gff
 from .models import Candidate, Feature, ScanResult, SPIProfile, normalize_name
 from .refine import deduplicate_candidates
+from .intervals import candidate_intervals
 
 
 def gc_percent(sequence: str, start: int = 0, end: int | None = None) -> float:
@@ -16,74 +17,7 @@ def gc_percent(sequence: str, start: int = 0, end: int | None = None) -> float:
     return 100.0 * gc
 
 
-def _feature_matches(site: list[str], features: list[Feature]) -> list[Feature]:
-    matches: list[Feature] = []
-    site_names = {normalize_name(name) for name in site}
-    for feature in features:
-        fnames = {normalize_name(feature.name), normalize_name(feature.locus_tag)}
-        fnames.discard("")
-        if fnames & site_names:
-            matches.append(feature)
-    return matches
-
-
-def _candidate_intervals(
-    profile: SPIProfile,
-    contig: str,
-    sequence: str,
-    features: list[Feature],
-    length_tolerance: float,
-) -> list[tuple[int, int, list[str]]]:
-
-    site_features = [
-        _feature_matches(
-            profile.insertion_sites[site],
-            [feature for feature in features if feature.contig == contig],
-        )
-        for site in ("site_1", "site_2")
-    ]
-
-    intervals: list[tuple[int, int, list[str]]] = []
-
-    minimum = profile.length_min or 1000
-    maximum = profile.length_max or minimum
-
-    for first in site_features[0]:
-        if not site_features[1]:
-            site_features[1] = [
-                Feature(
-                    contig=contig,
-                    start=int(first.end + maximum),
-                    end=int(first.end + maximum + 1),
-                    name="custom-downstream-anchor",
-                ),
-                Feature(
-                    contig=contig,
-                    start=int(first.start - maximum - 1),
-                    end=int(first.start - maximum),
-                    name="custom-upstream-anchor",
-                ),
-            ]
-
-        for second in site_features[1]:
-            start = min(first.start, second.start)
-            end = max(first.end, second.end)
-            if not (
-                minimum * (1 - length_tolerance)
-                <= end - start
-                <= maximum * (1 + length_tolerance)
-            ):
-                continue
-            anchor_names = [
-                first.name or first.locus_tag,
-                second.name or second.locus_tag,
-            ]
-            intervals.append((start, end, anchor_names))
-
-    return intervals
-
-
-def _enclosed_features(
+def enclosed_features(
     features: list[Feature], contig: str, start: int, end: int
 ) -> list[Feature]:
     return [
@@ -102,7 +36,7 @@ def _enclosed_features(
     ]
 
 
-def _protein_matches(
+def protein_matches(
     profile: SPIProfile, features: list[Feature]
 ) -> tuple[list[str], list[str]]:
     feature_names: set[str] = set()
@@ -168,7 +102,7 @@ def scan_genome(
 
     for contig, sequence in records.items():
         for profile in profiles:
-            intervals = _candidate_intervals(
+            intervals = candidate_intervals(
                 profile,
                 contig,
                 sequence,
@@ -197,8 +131,8 @@ def scan_genome(
                 gc_ratio = candidate_gc / mid_gc if mid_gc else 1.0
 
                 # determine enclosed features and protein matches
-                enclosed = _enclosed_features(features, contig, start, end)
-                matched_genes, unmatched_genes = _protein_matches(profile, enclosed)
+                enclosed = enclosed_features(features, contig, start, end)
+                matched_genes, unmatched_genes = protein_matches(profile, enclosed)
                 gene_recall = len(matched_genes) / len(profile.proteins)
                 gene_precision = len(matched_genes) / max(1, len(enclosed))
 

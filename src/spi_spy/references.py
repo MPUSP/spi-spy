@@ -47,10 +47,10 @@ def _aliases(value: str) -> list[str]:
                 flags=re.IGNORECASE,
             )
             part = re.sub(r"\s+", " ", part).strip()
-            if len(part) == 3:
-                for suffix in ["T", "U", "V", "W", "X", "Y", "Z"]:
-                    aliases.add(part + suffix)
-                continue
+            if len(part) > 3 and part[-1].isupper() and not part.isupper():
+                part = part[:3]
+            aliases.add(f"tRNA-{part.capitalize()}")
+            continue
         part = re.sub(r"\s+", " ", part).strip()
         if part:
             aliases.add(part)

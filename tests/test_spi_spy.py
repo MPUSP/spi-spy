@@ -101,15 +101,15 @@ def test_insertion_sites_are_grouped_into_two_alias_lists():
     }
 
     assert profiles["SPI-3"].insertion_sites == {
-        "site_1": ["selC"],
+        "site_1": ["tRNA-Other", "tRNA-Sec"],
         "site_2": ["eamA", "yicL"],
     }
     assert profiles["SPI-11"].insertion_sites == {
-        "site_1": ["argT", "argU", "argV", "argW", "argX", "argY", "argZ"],
+        "site_1": ["tRNA-Arg"],
         "site_2": ["autotransporter domain", "icd", "kdsA"],
     }
     assert profiles["SPI-20"].insertion_sites == {
-        "site_1": ["aspV"],
+        "site_1": ["tRNA-Asp"],
         "site_2": [],
     }
 
@@ -129,7 +129,6 @@ def test_lt2_fasta_and_gff_parsing():
     trna_count = sum(feature.feature_type == "tRNA" for feature in features)
     assert gene_count == 4599
     assert trna_count == 85
-    print(circular)
     assert circular[next(iter(records))] is True
 
 

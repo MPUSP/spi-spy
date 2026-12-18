@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from pathlib import Path
+import re
 from urllib.parse import quote
 
 import pyranges1 as pr
@@ -12,7 +13,8 @@ from .models import Feature, ScanResult
 def read_fasta(path: Path) -> dict[str, str]:
     records: dict[str, str] = {}
     for record in SeqIO.parse(path, "fasta"):
-        records[record.id] = str(record.seq).upper()
+        stripped_id = re.sub("^[a-z]+\\|", "", record.id)
+        records[stripped_id] = str(record.seq).upper()
     if not records:
         raise ValueError("FASTA contains no sequences")
     return records
