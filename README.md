@@ -113,6 +113,8 @@ Scans a genome for SPI candidates.
 | ---------------------- | ------------------------------------------------------- | ---------------- |
 | `--fasta`              | Input genome FASTA file. Required.                      | None             |
 | `--gff`                | Input GFF3/GFF annotation.                              | None             |
+| `--sources`            | Filter for GFF sources to import.                       | Genbank, RefSeq  |
+| `--features`           | Filter for GFF features to import.                      | CDS, mRNA, ...   |
 | `--profiles`           | Directory with parsed SPI profile JSON files.           | Bundled profiles |
 | `--output`             | Output file prefix; Extensions are added automatically. | Standard output  |
 | `--format`             | One or more output formats: `tsv`, `json`, `gff`.       | `tsv`            |

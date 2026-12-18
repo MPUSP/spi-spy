@@ -132,6 +132,8 @@ def scan_genome(
     profiles: list[SPIProfile],
     fasta: Path,
     gff: Path,
+    gff_sources: list,
+    gff_features: list,
     neighbor_window: int = 5000,
     length_tolerance: float = 0.20,
     minimum_confidence: str = "weak",
@@ -152,7 +154,7 @@ def scan_genome(
     records = read_fasta(fasta)
     logger.info(f"Imported {len(records)} contigs from FASTA.")
 
-    features, circular = read_gff(gff)
+    features, circular = read_gff(gff, gff_sources, gff_features)
     logger.info(
         f"Imported {len(features)} features from {len(circular)} regions from GFF."
     )
@@ -194,11 +196,13 @@ def scan_genome(
                     mid_gc = (profile.gc_min + profile.gc_max) / 2
                 gc_ratio = candidate_gc / mid_gc if mid_gc else 1.0
 
+                # determine enclosed features and protein matches
                 enclosed = _enclosed_features(features, contig, start, end)
                 matched_genes, unmatched_genes = _protein_matches(profile, enclosed)
                 gene_recall = len(matched_genes) / len(profile.proteins)
                 gene_precision = len(matched_genes) / max(1, len(enclosed))
 
+                # calculate overall score
                 score: float = 0.0
                 score = (
                     (1 - abs(1 - length_ratio))
@@ -207,6 +211,7 @@ def scan_genome(
                     + gene_precision
                 ) / 4
 
+                # determine confidence level based on score and gene recall
                 if score >= 0.85 and (gene_recall >= 0.5):
                     confidence = "strong"
                 elif score >= 0.65 and (gene_recall >= 0.25):
@@ -216,6 +221,7 @@ def scan_genome(
                 else:
                     confidence = "insufficient"
 
+                # create candidate object with all collected info
                 candidate = Candidate(
                     candidate_id=f"{profile.spi}:{contig}:{start + 1}-{end}",
                     spi=profile.spi,

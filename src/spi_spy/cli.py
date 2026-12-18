@@ -65,6 +65,20 @@ def build_parser() -> argparse.ArgumentParser:
         "--gff", required=True, type=Path, help="genome annotation in GFF3/GFF format"
     )
     scan.add_argument(
+        "--sources",
+        nargs="+",
+        default=["RefSeq", "GenBank"],
+        type=str,
+        help="Only entries with these source types are imported from the GFF, by default RefSeq and GenBank",
+    )
+    scan.add_argument(
+        "--features",
+        nargs="+",
+        default=["CDS", "tRNA", "tmRNA", "ncRNA", "pseudogene", "region"],
+        type=str,
+        help="Only entries with these feature types are imported from the GFF, by default CDS, tRNA, tmRNA, ncRNA, pseudogene and region",
+    )
+    scan.add_argument(
         "--profiles",
         type=Path,
         help="path to directory with parsed profiles (default: bundled profiles)",
@@ -202,6 +216,8 @@ def main(argv: list[str] | None = None) -> int:
                 profiles=profiles,
                 fasta=args.fasta.expanduser().resolve(),
                 gff=args.gff.expanduser().resolve(),
+                gff_sources=args.sources,
+                gff_features=args.features,
                 neighbor_window=args.neighbor_window,
                 length_tolerance=args.length_tolerance,
                 minimum_confidence=args.minimum_confidence,

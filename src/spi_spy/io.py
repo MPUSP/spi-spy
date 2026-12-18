@@ -18,7 +18,9 @@ def read_fasta(path: Path) -> dict[str, str]:
     return records
 
 
-def read_gff(path: Path) -> tuple[list[Feature], dict[str, bool]]:
+def read_gff(
+    path: Path, gff_sources: list[str], gff_features: list[str]
+) -> tuple[list[Feature], dict[str, bool]]:
     features: list[Feature] = []
     circular: dict[str, bool] = {}
 
@@ -27,8 +29,7 @@ def read_gff(path: Path) -> tuple[list[Feature], dict[str, bool]]:
 
     # filter only relevant source Feature types
     gff_filtered = gff[
-        (gff.Source.isin(["RefSeq", "GenBank"]))
-        & (gff.Feature.isin(["CDS", "tRNA", "tmRNA", "ncRNA", "pseudogene", "region"]))
+        (gff.Source.isin(gff_sources)) & (gff.Feature.isin(gff_features))
     ]
 
     for _, row in gff_filtered.iterrows():
