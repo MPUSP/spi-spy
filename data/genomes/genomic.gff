@@ -814,8 +814,8 @@ NC_003197.2	RefSeq	ribosome_entry_site	303351	303356	.	-	.	ID=id-STM0263;Parent=
 NC_003197.2	RefSeq	gene	303403	304134	.	+	.	ID=gene-STM0264;Dbxref=GeneID:1251782;Name=dnaQ;gbkey=Gene;gene=dnaQ;gene_biotype=protein_coding;locus_tag=STM0264
 NC_003197.2	RefSeq	CDS	303403	304134	.	+	0	ID=cds-NP_459262.1;Parent=gene-STM0264;Dbxref=Genbank:NP_459262.1,GeneID:1251782;Name=NP_459262.1;Note=3-5 exonucleolytic proofreading function%3B DNA polymerase III%2C epsilon chain. (SW:DP3E_SALTY);gbkey=CDS;gene=dnaQ;locus_tag=STM0264;product=DNA polymerase III%2C epsilon subunit;protein_id=NP_459262.1;transl_table=11
 NC_003197.2	RefSeq	gene	304278	304351	.	+	.	ID=gene-STM0265;Dbxref=GeneID:1251783;Name=aspV;gbkey=Gene;gene=aspV;gene_biotype=tRNA;locus_tag=STM0265
-NC_003197.2	RefSeq	tRNA	304278	304351	.	+	.	ID=rna-STM0265;Parent=gene-STM0265;Dbxref=GeneID:1251783;gbkey=tRNA;gene=aspV;locus_tag=STM0265;product=tRNA-Sec
-NC_003197.2	RefSeq	exon	304278	304351	.	+	.	ID=exon-STM0265-1;Parent=rna-STM0265;Dbxref=GeneID:1251783;gbkey=tRNA;gene=aspV;locus_tag=STM0265;product=tRNA-Sec
+NC_003197.2	RefSeq	tRNA	304278	304351	.	+	.	ID=rna-STM0265;Parent=gene-STM0265;Dbxref=GeneID:1251783;gbkey=tRNA;gene=aspV;locus_tag=STM0265;product=tRNA-Asp
+NC_003197.2	RefSeq	exon	304278	304351	.	+	.	ID=exon-STM0265-1;Parent=rna-STM0265;Dbxref=GeneID:1251783;gbkey=tRNA;gene=aspV;locus_tag=STM0265;product=tRNA-Asp
 NC_003197.2	RefSeq	gene	304666	305721	.	-	.	ID=gene-STM0266;Dbxref=GeneID:1251784;Name=STM0266;gbkey=Gene;gene_biotype=protein_coding;locus_tag=STM0266
 NC_003197.2	RefSeq	CDS	304666	305721	.	-	0	ID=cds-NP_459263.1;Parent=gene-STM0266;Dbxref=Genbank:NP_459263.1,GeneID:1251784;Name=NP_459263.1;gbkey=CDS;locus_tag=STM0266;product=hypothetical protein;protein_id=NP_459263.1;transl_table=11
 NC_003197.2	RefSeq	gene	305732	306732	.	-	.	ID=gene-STM0267;Dbxref=GeneID:1251785;Name=STM0267;gbkey=Gene;gene_biotype=protein_coding;locus_tag=STM0267
@@ -11918,8 +11918,8 @@ NC_003197.2	RefSeq	gene	4100145	4101688	.	+	.	ID=gene-STM3889;Dbxref=GeneID:1255
 NC_003197.2	RefSeq	rRNA	4100145	4101688	.	+	.	ID=rna-STM3889;Parent=gene-STM3889;Dbxref=GeneID:1255416;gbkey=rRNA;gene=rrsC;locus_tag=STM3889;product=16S ribosomal RNA
 NC_003197.2	RefSeq	exon	4100145	4101688	.	+	.	ID=exon-STM3889-1;Parent=rna-STM3889;Dbxref=GeneID:1255416;gbkey=rRNA;gene=rrsC;locus_tag=STM3889;product=16S ribosomal RNA
 NC_003197.2	RefSeq	gene	4101772	4101844	.	+	.	ID=gene-STM3890;Dbxref=GeneID:1255417;Name=gltU;gbkey=Gene;gene=gltU;gene_biotype=tRNA;locus_tag=STM3890
-NC_003197.2	RefSeq	tRNA	4101772	4101844	.	+	.	ID=rna-STM3890;Parent=gene-STM3890;Dbxref=GeneID:1255417;gbkey=tRNA;gene=gltU;locus_tag=STM3890;product=tRNA-Trp
-NC_003197.2	RefSeq	exon	4101772	4101844	.	+	.	ID=exon-STM3890-1;Parent=rna-STM3890;Dbxref=GeneID:1255417;gbkey=tRNA;gene=gltU;locus_tag=STM3890;product=tRNA-Trp
+NC_003197.2	RefSeq	tRNA	4101772	4101844	.	+	.	ID=rna-STM3890;Parent=gene-STM3890;Dbxref=GeneID:1255417;gbkey=tRNA;gene=gltU;locus_tag=STM3890;product=tRNA-Glu
+NC_003197.2	RefSeq	exon	4101772	4101844	.	+	.	ID=exon-STM3890-1;Parent=rna-STM3890;Dbxref=GeneID:1255417;gbkey=tRNA;gene=gltU;locus_tag=STM3890;product=tRNA-Glu
 NC_003197.2	RefSeq	gene	4102041	4105034	.	+	.	ID=gene-STM3891;Dbxref=GeneID:1255418;Name=rrlC;gbkey=Gene;gene=rrlC;gene_biotype=rRNA;locus_tag=STM3891
 NC_003197.2	RefSeq	rRNA	4102041	4105034	.	+	.	ID=rna-STM3891;Parent=gene-STM3891;Dbxref=GeneID:1255418;gbkey=rRNA;gene=rrlC;locus_tag=STM3891;product=23S ribosomal RNA
 NC_003197.2	RefSeq	exon	4102041	4105034	.	+	.	ID=exon-STM3891-1;Parent=rna-STM3891;Dbxref=GeneID:1255418;gbkey=rRNA;gene=rrlC;locus_tag=STM3891;product=23S ribosomal RNA
@@ -11930,8 +11930,8 @@ NC_003197.2	RefSeq	gene	4105124	4105243	.	+	.	ID=gene-STM3894;Dbxref=GeneID:1255
 NC_003197.2	RefSeq	rRNA	4105124	4105243	.	+	.	ID=rna-STM3894;Parent=gene-STM3894;Dbxref=GeneID:1255420;gbkey=rRNA;gene=rrfC;locus_tag=STM3894;product=5S ribosomal RNA
 NC_003197.2	RefSeq	exon	4105124	4105243	.	+	.	ID=exon-STM3894-1;Parent=rna-STM3894;Dbxref=GeneID:1255420;gbkey=rRNA;gene=rrfC;locus_tag=STM3894;product=5S ribosomal RNA
 NC_003197.2	RefSeq	gene	4105296	4105375	.	+	.	ID=gene-STM3895;Dbxref=GeneID:1255421;Name=aspT;gbkey=Gene;gene=aspT;gene_biotype=tRNA;locus_tag=STM3895
-NC_003197.2	RefSeq	tRNA	4105296	4105375	.	+	.	ID=rna-STM3895;Parent=gene-STM3895;Dbxref=GeneID:1255421;gbkey=tRNA;gene=aspT;locus_tag=STM3895;product=tRNA-Sec
-NC_003197.2	RefSeq	exon	4105296	4105375	.	+	.	ID=exon-STM3895-1;Parent=rna-STM3895;Dbxref=GeneID:1255421;gbkey=tRNA;gene=aspT;locus_tag=STM3895;product=tRNA-Sec
+NC_003197.2	RefSeq	tRNA	4105296	4105375	.	+	.	ID=rna-STM3895;Parent=gene-STM3895;Dbxref=GeneID:1255421;gbkey=tRNA;gene=aspT;locus_tag=STM3895;product=tRNA-Asp
+NC_003197.2	RefSeq	exon	4105296	4105375	.	+	.	ID=exon-STM3895-1;Parent=rna-STM3895;Dbxref=GeneID:1255421;gbkey=tRNA;gene=aspT;locus_tag=STM3895;product=tRNA-Asp
 NC_003197.2	RefSeq	gene	4105381	4105453	.	+	.	ID=gene-STM3896;Dbxref=GeneID:1255422;Name=trpT;gbkey=Gene;gene=trpT;gene_biotype=tRNA;locus_tag=STM3896
 NC_003197.2	RefSeq	tRNA	4105381	4105453	.	+	.	ID=rna-STM3896;Parent=gene-STM3896;Dbxref=GeneID:1255422;gbkey=tRNA;gene=trpT;locus_tag=STM3896;product=tRNA-OTHER
 NC_003197.2	RefSeq	exon	4105381	4105453	.	+	.	ID=exon-STM3896-1;Parent=rna-STM3896;Dbxref=GeneID:1255422;gbkey=tRNA;gene=trpT;locus_tag=STM3896;product=tRNA-OTHER
@@ -12836,8 +12836,8 @@ NC_003197.2	RefSeq	gene	4394688	4396232	.	+	.	ID=gene-STM4177;Dbxref=GeneID:1255
 NC_003197.2	RefSeq	rRNA	4394688	4396232	.	+	.	ID=rna-STM4177;Parent=gene-STM4177;Dbxref=GeneID:1255703;gbkey=rRNA;gene=rrsE;locus_tag=STM4177;product=16S ribosomal RNA
 NC_003197.2	RefSeq	exon	4394688	4396232	.	+	.	ID=exon-STM4177-1;Parent=rna-STM4177;Dbxref=GeneID:1255703;gbkey=rRNA;gene=rrsE;locus_tag=STM4177;product=16S ribosomal RNA
 NC_003197.2	RefSeq	gene	4396316	4396388	.	+	.	ID=gene-STM4178;Dbxref=GeneID:1255704;Name=gltV;gbkey=Gene;gene=gltV;gene_biotype=tRNA;locus_tag=STM4178
-NC_003197.2	RefSeq	tRNA	4396316	4396388	.	+	.	ID=rna-STM4178;Parent=gene-STM4178;Dbxref=GeneID:1255704;gbkey=tRNA;gene=gltV;locus_tag=STM4178;product=tRNA-Sec
-NC_003197.2	RefSeq	exon	4396316	4396388	.	+	.	ID=exon-STM4178-1;Parent=rna-STM4178;Dbxref=GeneID:1255704;gbkey=tRNA;gene=gltV;locus_tag=STM4178;product=tRNA-Sec
+NC_003197.2	RefSeq	tRNA	4396316	4396388	.	+	.	ID=rna-STM4178;Parent=gene-STM4178;Dbxref=GeneID:1255704;gbkey=tRNA;gene=gltV;locus_tag=STM4178;product=tRNA-Glu
+NC_003197.2	RefSeq	exon	4396316	4396388	.	+	.	ID=exon-STM4178-1;Parent=rna-STM4178;Dbxref=GeneID:1255704;gbkey=tRNA;gene=gltV;locus_tag=STM4178;product=tRNA-Glu
 NC_003197.2	RefSeq	gene	4396624	4399617	.	+	.	ID=gene-STM4179;Dbxref=GeneID:1255705;Name=rrlE;gbkey=Gene;gene=rrlE;gene_biotype=rRNA;locus_tag=STM4179
 NC_003197.2	RefSeq	rRNA	4396624	4399617	.	+	.	ID=rna-STM4179;Parent=gene-STM4179;Dbxref=GeneID:1255705;gbkey=rRNA;gene=rrlE;locus_tag=STM4179;product=23S ribosomal RNA
 NC_003197.2	RefSeq	exon	4396624	4399617	.	+	.	ID=exon-STM4179-1;Parent=rna-STM4179;Dbxref=GeneID:1255705;gbkey=rRNA;gene=rrlE;locus_tag=STM4179;product=23S ribosomal RNA

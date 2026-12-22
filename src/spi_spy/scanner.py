@@ -3,10 +3,11 @@ from __future__ import annotations
 import logging
 from pathlib import Path
 
+from .hmms import build_hmm, match_hmm
+from .intervals import candidate_intervals
 from .io import read_fasta, read_gff
 from .models import Candidate, Feature, ScanResult, SPIProfile, normalize_name
 from .refine import deduplicate_candidates
-from .intervals import candidate_intervals
 
 
 def gc_percent(sequence: str, start: int = 0, end: int | None = None) -> float:
@@ -36,7 +37,7 @@ def enclosed_features(
     ]
 
 
-def protein_matches(
+def match_proteins_by_name(
     profile: SPIProfile, features: list[Feature]
 ) -> tuple[list[str], list[str]]:
     feature_names: set[str] = set()
@@ -72,6 +73,8 @@ def scan_genome(
     length_tolerance: float = 0.20,
     minimum_confidence: str = "weak",
     top: int | None = None,
+    trna_reference: Path | None = None,
+    protein_reference: Path | None = None,
 ) -> ScanResult:
 
     # logger setup
@@ -97,6 +100,18 @@ def scan_genome(
     if circular_contigs:
         logger.info(f"Circular contigs: {circular_contigs}")
 
+    trna_matches: dict = {}
+    if trna_reference is not None:
+        models = build_hmm(trna_reference, reftype="trna")
+        logger.info(f"Built {len(models)} tRNA HMM profiles")
+        trna_matches = match_hmm(models, records, features, reftype="trna")
+
+    protein_matches: dict = {}
+    if protein_reference is not None:
+        models = build_hmm(protein_reference, reftype="protein")
+        logger.info(f"Built {len(models)} protein HMM profiles")
+        protein_matches = match_hmm(models, records, features, reftype="protein")
+
     candidates: list[Candidate] = []
     confidence_rank = {"insufficient": 0, "weak": 1, "moderate": 2, "strong": 3}
 
@@ -108,6 +123,8 @@ def scan_genome(
                 sequence,
                 features,
                 length_tolerance,
+                trna_matches,
+                protein_matches,
             )
             for start, end, anchor_names in intervals:
                 length = end - start
@@ -132,7 +149,9 @@ def scan_genome(
 
                 # determine enclosed features and protein matches
                 enclosed = enclosed_features(features, contig, start, end)
-                matched_genes, unmatched_genes = protein_matches(profile, enclosed)
+                matched_genes, unmatched_genes = match_proteins_by_name(
+                    profile, enclosed
+                )
                 gene_recall = len(matched_genes) / len(profile.proteins)
                 gene_precision = len(matched_genes) / max(1, len(enclosed))
 

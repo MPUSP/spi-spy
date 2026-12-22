@@ -178,3 +178,21 @@ def load_bundled_profiles() -> list[SPIProfile]:
     if not profiles:
         raise FileNotFoundError("No bundled SPI reference profiles found")
     return profiles
+
+
+def load_bundled_references(reftype: str) -> Path:
+    """Load the reference files included with the package."""
+    references_dir = files("spi_spy").joinpath("references")
+    references = []
+    for reference_file in references_dir.iterdir():
+        if reference_file.is_file() and reference_file.name.endswith(f"{reftype}.fna"):
+            references.append(reference_file)
+    if not references:
+        raise FileNotFoundError(
+            f"No bundled FASTA references of type '{reftype}' found"
+        )
+    if len(references) > 1:
+        raise ValueError(
+            f"Multiple bundled FASTA references of type '{reftype}' found, expected only one"
+        )
+    return references[0]

@@ -2,7 +2,7 @@
   "spi": "SPI-8",
   "insertion_sites": {
     "site_1": [
-      "pheV"
+      "tRNA-Phe"
     ],
     "site_2": [
       "lysR"

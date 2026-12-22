@@ -2,7 +2,7 @@
   "spi": "SPI-15",
   "insertion_sites": {
     "site_1": [
-      "glyU"
+      "tRNA-Gly"
     ],
     "site_2": [
       "DUF1460 domain"
