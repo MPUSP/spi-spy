@@ -2,13 +2,7 @@
   "spi": "SPI-2",
   "insertion_sites": {
     "site_1": [
-      "valT",
-      "valU",
-      "valV",
-      "valW",
-      "valX",
-      "valY",
-      "valZ"
+      "tRNA-Val"
     ],
     "site_2": [
       "pykf"

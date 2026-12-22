@@ -2,13 +2,7 @@
   "spi": "SPI-11",
   "insertion_sites": {
     "site_1": [
-      "argT",
-      "argU",
-      "argV",
-      "argW",
-      "argX",
-      "argY",
-      "argZ"
+      "tRNA-Arg"
     ],
     "site_2": [
       "autotransporter domain",

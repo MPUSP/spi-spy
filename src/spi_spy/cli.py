@@ -11,6 +11,7 @@ import pandas as pd
 from .io import write_gff
 from .references import (
     load_bundled_profiles,
+    load_bundled_references,
     load_profiles_from_disk,
     parse_profiles,
     save_profiles,
@@ -65,9 +66,33 @@ def build_parser() -> argparse.ArgumentParser:
         "--gff", required=True, type=Path, help="genome annotation in GFF3/GFF format"
     )
     scan.add_argument(
+        "--sources",
+        nargs="+",
+        default=["RefSeq", "GenBank"],
+        type=str,
+        help="Only entries with these source types are imported from the GFF, by default RefSeq and GenBank",
+    )
+    scan.add_argument(
+        "--features",
+        nargs="+",
+        default=["CDS", "tRNA", "tmRNA", "ncRNA", "pseudogene", "region"],
+        type=str,
+        help="Only entries with these feature types are imported from the GFF, by default CDS, tRNA, tmRNA, ncRNA, pseudogene and region",
+    )
+    scan.add_argument(
         "--profiles",
         type=Path,
         help="path to directory with parsed profiles (default: bundled profiles)",
+    )
+    scan.add_argument(
+        "--trna-reference",
+        type=Path,
+        help="build tRNA family HMMs from this reference FASTA for sequence matching",
+    )
+    scan.add_argument(
+        "--protein-reference",
+        type=Path,
+        help="build protein family HMMs from this reference FASTA for sequence matching",
     )
     scan.add_argument(
         "--output",
@@ -198,14 +223,33 @@ def main(argv: list[str] | None = None) -> int:
             else:
                 profiles = load_profiles_from_disk(args.profiles.expanduser().resolve())
                 logger.info(f"Loaded profiles from {args.profiles}.")
+
+            if args.trna_reference is None:
+                trna_reference = load_bundled_references(reftype="trnas")
+                logger.info("Loaded bundled tRNA references.")
+            else:
+                trna_reference = Path(args.trna_reference)
+                logger.info(f"Loaded tRNA reference from {args.trna_reference}.")
+
+            if args.protein_reference is None:
+                protein_reference = load_bundled_references(reftype="proteins")
+                logger.info("Loaded bundled protein references.")
+            else:
+                protein_reference = Path(args.protein_reference)
+                logger.info(f"Loaded protein reference from {args.protein_reference}.")
+
             result = scan_genome(
                 profiles=profiles,
                 fasta=args.fasta.expanduser().resolve(),
                 gff=args.gff.expanduser().resolve(),
+                gff_sources=args.sources,
+                gff_features=args.features,
                 neighbor_window=args.neighbor_window,
                 length_tolerance=args.length_tolerance,
                 minimum_confidence=args.minimum_confidence,
                 top=args.top,
+                trna_reference=trna_reference,
+                protein_reference=protein_reference,
             )
             logger.info(f"Scan completed for genome {args.fasta}.")
             logger.info(f"Detected {len(result.candidates)} SPI candidate(s):")

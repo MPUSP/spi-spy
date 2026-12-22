@@ -2,7 +2,8 @@
   "spi": "SPI-3",
   "insertion_sites": {
     "site_1": [
-      "selC"
+      "tRNA-Other",
+      "tRNA-Sec"
     ],
     "site_2": [
       "eamA",
@@ -65,5 +66,5 @@
   "species": "S. bongori (divided into 3a and 3b), S. enterica",
   "subspecies": "I, II, IIIa, IIIb, IV, VI",
   "serovars": "All serovars",
-  "source_text": "selC tRNA, eamA/yicL"
+  "source_text": "sec tRNA or OTHER tRNA, eamA/yicL"
 }

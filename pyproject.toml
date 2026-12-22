@@ -7,6 +7,8 @@ requires-python = ">= 3.12"
 dependencies = [
     "pandas>=2.0",
     "biopython>=1.88,<2",
+    "pyabpoa>=1.5,<2",
+    "pyhmmer>=0.12.3,<0.13",
     "pyranges1>=1.5.1,<2",
     "pyrangeyes[plotly,matplotlib]>=0.4.1,<0.5",
 ]

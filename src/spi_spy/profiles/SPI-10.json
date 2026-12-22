@@ -2,7 +2,7 @@
   "spi": "SPI-10",
   "insertion_sites": {
     "site_1": [
-      "leuX"
+      "tRNA-Leu"
     ],
     "site_2": [
       "HNH endonuclease"

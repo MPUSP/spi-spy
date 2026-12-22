@@ -2,7 +2,7 @@
   "spi": "SPI-5",
   "insertion_sites": {
     "site_1": [
-      "serT"
+      "tRNA-Ser"
     ],
     "site_2": [
       "copS"

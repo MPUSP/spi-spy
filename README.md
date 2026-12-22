@@ -46,12 +46,40 @@ Candidate anchors are searched using the following approach:
 2. Construct candidate intervals from matching anchor pairs, make a guess if just one anchor is found
 3. Filter intervals based on matching target criteria (length range, GC, range, enclosed virulence genes)
 
+#### ...matching feature name
+
+Systematic tRNA names (e.g. `tRNA-Ile2`) are used to match known tRNA families.
+Protein features are matched using their trivial gene names, for example `fhlA` and `mutS` for SPI-1.
+
+#### ...matching feature sequence
+
+By default, a **tRNA sequence** definition in FASTA format, downloaded from [GtRNAdb](https://gtrnadb.ucsc.edu/genomes/bacteria/Salm_ente_enterica_serovar_Typhimurium_LT2/Salm_ente_enterica_serovar_Typhimurium_LT2-summary.html), is provided with this tool.
+It contains a complete set of tRNA sequences from *S. enterica* strain LT2.
+
+However, you can also pass a custom list of tRNA sequences in FASTA format using the `--trna-reference` option.
+This file must have tRNAscan-SE-style identifiers containing the pattern 
+`tRNA-<family>-<anticodon>-`, as in the supplied file.
+
+tRNA sequences are grouped by amino acid, aligned with `pyabpoa`, and used to 
+build nucleotide profile HMMs with PyHMMER once per scan.
+Undetermined tRNAs are silently excluded.
+Singleton families produce single-sequence profiles.
+
+The HMMs search the strand-corrected genome sequence of **annotated GFF tRNAs**,
+not the entire genome. The best family is retained only if it has a score of
+at least 40 bits, E-value at most 0.01, at least 70% model coverage, and a
+5-bit lead over the next eligible family.
+A tRNA-family match complements name matching for anchors, so matching by name still takes precedence.
+That means, it is possible to have a differently named feature matched by sequence HMM and it will be used as a valid anchor under the HMM profile's name. A feature with a matching name on the other hand, but without matching HMM profile will also be used as anchor under the original name, which can be a source for false-positives.
+
+The same reasoning applies to protein features, where sequence-based HMM matching can complement or override name-based matching. Here, a protein reference can be supplied in FASTA format using the `--protein-reference` option, and entries must follow the naming pattern `<arbitrary_annotation>_<gene_name>`. The `gene_name` suffix is then matched against the target genome.
+
 ### Detection by virulence genes
 
 SPI candidates are filtered and possibly refined by --among others-- the virulence genes that are located within their boundaries.
 
 1. Virulence genes are matched by name, locus-tag or other aliases
-2. Virulence genes are matched by sequence embeddings (not yet implemented)
+2. Virulence genes are matched by sequence (not yet implemented)
 3. The more complete the set of enclosed virulence factors is, the higher the score
 
 Overlapping candidates on the same contig are treated as redundant when their
@@ -97,8 +125,9 @@ This option requires both `--gff` and `--output`; alternative candidates are not
 
 - SPI-Spy relies on reference SPI profiles and may not detect novel or highly divergent SPIs.
 - Accuracy depends on the quality of the input genome assembly and annotation.
-- Detection is currently based on matching gene names/aliases, and may miss SPIs in genomes where unconventional names are used. We can therefore expect a certain proportion of false-negatives (missed SPIs).
-- It is planned to incorporate additional methods for detecting SPIs, e.g. matching DNA/protein sequences or embeddings thereof.
+- Detection is mainly based on matching gene names/aliases, and may miss SPIs in genomes where unconventional names are used. We can therefore expect a certain proportion of false-negatives (missed SPIs).
+- A second layer of detection is added by matching tRNA or protein feature sequences of the anchors, using pyHMMER. However this depends highly on the input reference, which is currently limited to *Salmonella enterica* strain LT2.
+- Also, sequence profile detection does not carry out a de-novo search of possible featues, but only compares HMM profiles against the list of annotated features in the target genome. An anchor that is not annotated can not be found.
 
 ### All CLI parameters
 
@@ -113,7 +142,10 @@ Scans a genome for SPI candidates.
 | ---------------------- | ------------------------------------------------------- | ---------------- |
 | `--fasta`              | Input genome FASTA file. Required.                      | None             |
 | `--gff`                | Input GFF3/GFF annotation.                              | None             |
+| `--sources`            | Filter for GFF sources to import.                       | Genbank, RefSeq  |
+| `--features`           | Filter for GFF features to import.                      | CDS, mRNA, ...   |
 | `--profiles`           | Directory with parsed SPI profile JSON files.           | Bundled profiles |
+| `--trna-reference`     | tRNA reference FASTA for HMM anchor matching.           | Off              |
 | `--output`             | Output file prefix; Extensions are added automatically. | Standard output  |
 | `--format`             | One or more output formats: `tsv`, `json`, `gff`.       | `tsv`            |
 | `--top`                | Maximum number of candidates to report.                 | No limit         |

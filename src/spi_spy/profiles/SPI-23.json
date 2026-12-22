@@ -2,13 +2,7 @@
   "spi": "SPI-23",
   "insertion_sites": {
     "site_1": [
-      "asnT",
-      "asnU",
-      "asnV",
-      "asnW",
-      "asnX",
-      "asnY",
-      "asnZ"
+      "tRNA-Asn"
     ],
     "site_2": [
       "xerC"

@@ -17,7 +17,7 @@
       "type": "debugpy",
       "request": "launch",
       "module": "spi_spy.cli",
-      "args": ["parse", "--reference-dir", "data/tables", "--output", "data/profiles/SPI-"],
+      "args": ["parse", "--reference-dir", "data/tables", "--output", "src/spi_spy/profiles/SPI-"],
       "jinja": false,
       "justMyCode": true,
       "console": "integratedTerminal",

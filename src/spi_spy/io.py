@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import re
 from pathlib import Path
 from urllib.parse import quote
 
@@ -12,13 +13,16 @@ from .models import Feature, ScanResult
 def read_fasta(path: Path) -> dict[str, str]:
     records: dict[str, str] = {}
     for record in SeqIO.parse(path, "fasta"):
-        records[record.id] = str(record.seq).upper()
+        stripped_id = re.sub("^[a-z]+\\|", "", record.id)
+        records[stripped_id] = str(record.seq).upper()
     if not records:
         raise ValueError("FASTA contains no sequences")
     return records
 
 
-def read_gff(path: Path) -> tuple[list[Feature], dict[str, bool]]:
+def read_gff(
+    path: Path, gff_sources: list[str], gff_features: list[str]
+) -> tuple[list[Feature], dict[str, bool]]:
     features: list[Feature] = []
     circular: dict[str, bool] = {}
 
@@ -27,8 +31,7 @@ def read_gff(path: Path) -> tuple[list[Feature], dict[str, bool]]:
 
     # filter only relevant source Feature types
     gff_filtered = gff[
-        (gff.Source.isin(["RefSeq", "GenBank"]))
-        & (gff.Feature.isin(["CDS", "tRNA", "tmRNA", "ncRNA", "pseudogene", "region"]))
+        (gff.Source.isin(gff_sources)) & (gff.Feature.isin(gff_features))
     ]
 
     for _, row in gff_filtered.iterrows():

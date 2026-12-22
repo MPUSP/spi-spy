@@ -2,13 +2,7 @@
   "spi": "SPI-12",
   "insertion_sites": {
     "site_1": [
-      "proT",
-      "proU",
-      "proV",
-      "proW",
-      "proX",
-      "proY",
-      "proZ"
+      "tRNA-Pro"
     ],
     "site_2": [
       "narP"

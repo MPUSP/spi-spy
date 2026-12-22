@@ -31,6 +31,14 @@ class SPIProfile:
 
 
 @dataclass(frozen=True)
+class HmmMatch:
+    family: str
+    score: float
+    evalue: float
+    coverage: float
+
+
+@dataclass(frozen=True)
 class Candidate:
     candidate_id: str
     spi: str

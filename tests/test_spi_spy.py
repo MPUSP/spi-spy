@@ -21,6 +21,8 @@ from spi_spy.scanner import gc_percent, scan_genome
 ROOT = Path(__file__).resolve().parents[1]
 FASTA = ROOT / "data" / "genomes" / "genomic.fna"
 GFF = ROOT / "data" / "genomes" / "genomic.gff"
+GFF_SOURCES = ["RefSeq", "GenBank"]
+GFF_FEATURES = ["region", "CDS", "pseudogene", "ncRNA", "tmRNA", "tRNA"]
 
 
 @pytest.fixture
@@ -99,15 +101,15 @@ def test_insertion_sites_are_grouped_into_two_alias_lists():
     }
 
     assert profiles["SPI-3"].insertion_sites == {
-        "site_1": ["selC"],
+        "site_1": ["tRNA-Other", "tRNA-Sec"],
         "site_2": ["eamA", "yicL"],
     }
     assert profiles["SPI-11"].insertion_sites == {
-        "site_1": ["argT", "argU", "argV", "argW", "argX", "argY", "argZ"],
+        "site_1": ["tRNA-Arg"],
         "site_2": ["autotransporter domain", "icd", "kdsA"],
     }
     assert profiles["SPI-20"].insertion_sites == {
-        "site_1": ["aspV"],
+        "site_1": ["tRNA-Asp"],
         "site_2": [],
     }
 
@@ -119,7 +121,7 @@ def test_lt2_fasta_and_gff_parsing():
     assert len(sequence) == 4857450
     assert 52.0 < gc_percent(sequence) < 53.0
 
-    features, circular = read_gff(GFF)
+    features, circular = read_gff(GFF, GFF_SOURCES, GFF_FEATURES)
     gene_count = sum(
         feature.feature_type in ["CDS", "pseudogene", "ncRNA", "tmRNA"]
         for feature in features
@@ -132,7 +134,7 @@ def test_lt2_fasta_and_gff_parsing():
 
 def test_scan_lt2_genome():
     profiles = parse_profiles(Path("data") / "tables")
-    result = scan_genome(profiles, FASTA, GFF, top=100)
+    result = scan_genome(profiles, FASTA, GFF, GFF_SOURCES, GFF_FEATURES, top=100)
     assert result.candidates
     assert all(candidate.contig == "NC_003197.2" for candidate in result.candidates)
     assert all(candidate.length > 0 for candidate in result.candidates)
